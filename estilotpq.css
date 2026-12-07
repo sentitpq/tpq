@@ -1,0 +1,627 @@
+
+html {
+  scroll-behavior: smooth;
+}
+/* Frena cualquier elemento que intente salirse de la pantalla */
+img, iframe, video, table, div, section, article, aside {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Logo a la izquierda, menú a la derecha */
+  background-color: rgb(249, 243, 247);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 5%;
+}
+/* Esto pone el logo y el título uno al lado del otro y estira el bloque hacia el centro */
+.encabezado > nav:first-child {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.logo {
+  color: rgb(5, 106, 248);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.menu {
+  display: flex;
+  gap: 20px; /* Separa los enlaces de navegación */
+}
+
+.menu a {
+  color: rgb(139, 204, 245);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+/* Contenedor relativo para alinear el submenú */
+.menu-desplegable {
+  position: relative;
+  display: inline-block;
+}
+
+/* Caja desplegable oculta por defecto */
+.submenu-opciones {
+  display: none;
+  position: absolute;
+  top: 100%; /* Justo debajo de "Planificación" */
+  left: 0;
+  background-color: rgb(87, 5, 238); /* Mismo violeta de tu barra */
+  min-width: 240px;
+  border-radius: 8px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  padding: 8px 0;
+}
+
+/* Enlaces internos uno debajo del otro */
+.submenu-opciones a {
+  display: block;
+  padding: 10px 16px;
+  color: rgb(139, 204, 245);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Efecto al pasar el mouse sobre las opciones */
+.submenu-opciones a:hover {
+  background-color: rgb(110, 35, 250);
+  color: #ffffff;
+}
+
+/* Muestra la caja solo al pasar el cursor por "Planificación" */
+.menu-desplegable:hover .submenu-opciones {
+  display: block;
+}
+
+/* --- CORRECCIÓN DE TIPOGRAFÍA EN BODY --- */
+body {
+  background-color: rgb(79, 158, 248);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 20px;
+  margin: 15px;
+  padding: 0; 
+
+  background: linear-gradient(135deg, rgb(87, 5, 238), #5980ea);
+  background-attachment: fixed; /* Mantiene el degradado fijo mientras bajás por la página */
+  min-height: 100vh;            /* Asegura que cubra todo el alto de la pantalla */
+  margin: 0;
+}
+
+
+
+/* --- CORRECCIÓN DE CONTENEDOR Y TEXTO --- */
+.contenedor {
+  text-align: justify;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.texto {
+  flex: 1; 
+  text-align: justify;
+}
+
+.mi-imagen {
+  width: 70%;
+  height: auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mi-imagen:hover {
+  transform: scale(1.05);
+  box-shadow: 6px 6px 25px rgba(133, 8, 195, 0.6);
+}
+
+
+.desplegable-principal {
+  background-color: #10b3c9; 
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  margin: 20px 0;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Encabezados de los desplegables (Botones de control) */
+.desplegable-principal > summary {
+  padding: 18px 20px;
+  background-color: #adccf5; /* Tono sutilmente más oscuro para el botón principal */
+  font-size: 1.2rem;
+  color: #f2f6f6; /* Texto azul oscuro legible */
+  cursor: pointer;
+  user-select: none;
+  font-weight: bold;
+}
+
+/* Efecto Hover al pasar el mouse por encima */
+.desplegable-principal > summary:hover,
+.item-info > summary:hover {
+  background-color: #75ecb7;
+}
+
+/* Quitar la flecha fea por defecto del navegador */
+.desplegable-principal summary::-webkit-details-marker,
+.item-info summary::-webkit-details-marker {
+  display: none;
+}
+
+.desplegable-principal summary,
+.item-info summary {
+  list-style: none;
+}
+
+/* Añadir un indicador dinámico personalizado (Flecha integrada) */
+.desplegable-principal summary::after,
+.item-info summary::after {
+  content: ' ➔';
+  font-size: 0.9rem;
+  transition: transform 0.3s ease;
+  color: #0070f3; /* Color temático turístico */
+}
+
+/* Rotación de la flecha cuando el menú está ABIERTO ([open]) */
+.desplegable-principal[open] > summary::after,
+.item-info[open] > summary::after {
+  transform: rotate(90deg);
+}
+
+.sub-menus {
+  padding: 10px 20px;
+  background-color: #f8fafc;
+}
+
+.item-info {
+  border-left: 4px solid #0070f3; /* Línea de color para destacar el submenú */
+  margin: 10px 0;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.contenido-desplegable {
+  padding: 15px 20px;
+  border-top: 1px solid #edf2f7;
+}
+
+.contenido-desplegable p {
+  color: #4a5568;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.link-historia {
+  display: inline-block;
+  margin-top: 10px;
+  color: #0070f3;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.link-historia:hover {
+  color: #004bab;
+  text-decoration: underline;
+}
+
+/* --- ESTILOS PARA LAS TARJETAS DINÁMICAS (EFECTO ZOOM CORREGIDO) --- */
+
+.contenedor-grilla-lugares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.tarjeta-lugar-link {
+  text-decoration: none;
+  color: #333;
+  width: 320px;
+  display: block;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-lugar-link:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+}
+
+.ventana-img-zoom {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background-color: #cbd5e1;
+}
+
+.ventana-img-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* Aplica el zoom dinámico al pasar el mouse por la tarjeta */
+.tarjeta-lugar-link:hover .ventana-img-zoom img {
+  transform: scale(1.15);
+}
+
+.info-tarjeta {
+  padding: 15px;
+  background-color: #ffffff;
+}
+
+.info-tarjeta h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.3rem;
+  color: #10b3c9; 
+  transition: color 0.3s ease;
+}
+
+.tarjeta-lugar-link:hover .info-tarjeta h2 {
+  color: rgb(87, 5, 238); 
+}
+
+.info-tarjeta p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #4a5568;
+  line-height: 1.5;
+}
+
+.summary-boton {
+  background-color: rgb(87, 5, 238); /* El mismo violeta de tu encabezado */
+  color: white;                      /* Texto en blanco para resaltar */
+  padding: 14px 20px;                /* Espaciado interno para darle volumen de botón */
+  font-size: 1.1rem;                 /* Tamaño de letra legible e importante */
+  font-weight: 600;                  /* Letra semi-negrita */
+  border-radius: 30px;               /* Puntas totalmente redondeadas (estilo píldora) */
+  cursor: pointer;                   /* Cambia el cursor a la mano de clic */
+  outline: none;
+  transition: all 0.2s ease;         /* Transición suave para las animaciones */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra suave para darle relieve */
+  user-select: none;
+}
+
+/* Efecto al pasar el mouse por encima */
+.summary-boton:hover {
+  background-color: rgb(110, 35, 250); /* Un violeta un poco más claro al apuntar */
+  transform: translateY(-2px);         /* Sutil efecto de elevación */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); /* La sombra se vuelve más profunda */
+}
+
+/* Efecto cuando se hace clic (Pulsado) */
+.summary-boton:active {
+  transform: translateY(0px);          /* Vuelve a su posición original */
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilo opcional para la caja que contiene la respuesta de abajo */
+.detalles-contenedor {
+  background-color: rgba(203, 230, 178, 0.12);
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+/* Organización de los apartados */
+.seccion-lugares {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* Títulos */
+.seccion-lugares > h2 {
+    text-align: center;
+    font-size: 1.7rem;
+    padding: 15px;
+    margin-bottom: 25px;
+    color: #333;
+    border-bottom: 3px solid #75ecb7;
+}
+
+/* Fotografías equilibradas */
+.seccion-lugares img {
+    border-radius: 10px;
+}
+
+/* Imágenes en grupos */
+.seccion-lugares .galeria-equilibrada {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.seccion-lugares .galeria-equilibrada img {
+    width: 100%;
+    max-width: 280px;
+    height: 190px;
+    object-fit: cover;
+}
+/* =========================================
+   TARJETA PRINCIPAL
+========================================= */
+.tarjeta-tapalque {
+  width: 90%;            /* Deja siempre un margen del fondo azul visible a cada lado */
+  max-width: 1100px;      /* Reduce el límite de 1000px a 850px para que no sea tan ancha */
+  margin: 30px auto;     /* Centradas en la pantalla */
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  border-top: 6px solid #6B8E23;
+  box-sizing: border-box;
+}
+/* =========================================
+   COLUMNA DERECHA Y MAPA
+========================================= */
+.info-columna-mapa {
+  flex: 1;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mapa {
+  width: 100%;
+}
+
+.mi-imagen {
+  width: 280px !important;      /* Tamaño fijo controlado */
+  max-width: 100% !important;   /* Evita que se salga en celulares muy pequeños */
+  height: auto !important;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 10px auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mi-imagen:hover {
+  transform: scale(1.03);
+  box-shadow: 6px 6px 25px rgba(107, 142, 35, 0.5);
+}
+
+.btn-mapa {
+  margin-top: 15px;
+  display: inline-block;
+  text-decoration: none;
+  background-color: rgba(107, 142, 35, 1); /* Color de fondo verde pasto */
+  color: rgba(255, 255, 255, 1);          /* Color del texto blanco */
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Color cuando pasas el mouse por encima */
+.btn-mapa:hover {
+  background-color: rgba(85, 107, 47, 1);  /* Verde musgo seco más oscuro */
+  transform: translateY(-2px);             /* Pequeño efecto de elevación */
+}
+
+
+/* =========================================
+   ADAPTACIÓN A CELULARES
+========================================= */
+@media (max-width: 768px) {
+  .info-columna-mapa {
+    max-width: 100%;     /* En celular ocupa todo el ancho sin apretarse */
+  }
+}
+
+@media (max-width: 600px) {
+  .seccion-lugares .galeria-equilibrada img {
+    max-width: 100%;
+  }
+
+  .tarjeta-tapalque {
+    padding: 20px;       /* Reduce un poco el relleno interno en pantallas chicas */
+  }
+}
+/* Galería de fotos horizontal tipo carrusel */
+  .slider-hospedaje {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 10px;
+    padding: 15px;1
+    background: #1a1a1a;
+  }
+
+  .slider-hospedaje img {
+    scroll-snap-align: center;
+    height: 240px;
+    width: auto;
+    min-width: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+  }
+  /* Slider moderno y uniforme para Arquitectura Antigua y Moderna */
+  .slider-arquitectura {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    padding: 16px;
+    margin: 18px 0 24px 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    background: linear-gradient(180deg, #f4f7f5 0%, #e9efec 100%);
+    border: 1px solid #d8e2dc;
+    border-radius: 14px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Barra de desplazamiento moderna */
+  .slider-arquitectura::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .slider-arquitectura::-webkit-scrollbar-track {
+    background: rgba(27, 67, 50, 0.08);
+    border-radius: 999px;
+  }
+
+  .slider-arquitectura::-webkit-scrollbar-thumb {
+    background: #2d6a4f;
+    border-radius: 999px;
+  }
+
+  .slider-arquitectura::-webkit-scrollbar-thumb:hover {
+    background: #1b4332;
+  }
+
+  /* Imágenes unificadas */
+  .slider-arquitectura img {
+    flex: 0 0 280px;
+    width: 280px;
+    height: 195px;
+    object-fit: cover;
+    border-radius: 10px;
+    scroll-snap-align: start;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .slider-arquitectura img:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Ajuste en pantallas pequeñas */
+  @media (max-width: 600px) {
+    .slider-arquitectura img {
+      flex: 0 0 230px;
+      width: 230px;
+      height: 165px;
+    }
+  }
+  /* Imagen principal doble (2 fotos iguales lado a lado) */
+  .hero-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos columnas de exactamente el mismo ancho */
+    gap: 8px; /* Separación entre ambas fotos (poné 0 si las querés pegadas) */
+    width: 100%;
+    height: 300px; /* Altura fija para ambas */
+    overflow: hidden;
+    background-color: #1a1a1a;
+  }
+
+  .hero-doble img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recorta sin deformar para llenar exactamente la mitad */
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .hero-doble img:hover {
+    transform: scale(1.03);
+  }
+
+  /* En celulares, reduce un poco la altura para mantener buena proporción */
+  @media (max-width: 600px) {
+    .hero-doble {
+      height: 180px;
+      gap: 4px;
+    }
+  }
+/* Ajustamos el padding de la tarjeta para que la foto llegue a los bordes */
+.comercio-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden; /* Para que las esquinas redondeadas recorten la foto */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Estilo de la foto */
+.comercio-foto {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* Evita que la imagen se deforme */
+  display: block;
+}
+
+/* Contenedor interno para el texto y botones */
+.card-contenido {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+.marca-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-decoration: none;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.marca-textos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.marca-titulo {
+  font-size: 2.8rem !important; /* Asegura que mande sobre cualquier otro estilo */
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+
+.marca-destacado {
+  color: #e0c3fc;
+}
+
+.marca-subtitulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f3e8ff;
+  letter-spacing: 3.5px;
+  margin-top: 4px;
+}
+.tu-clase-logo {
+  width: 65px;       /* Ajustá al alto de tu barra */
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white; /* Opcional: le da un borde blanco prolijo que separa el logo del fondo violeta */
+}
+.logo-nav {
+  width: 95px;           /* Ancho del círculo */
+  height: 95px;          /* Alto igual al ancho para que sea redondo perfecto */
+  border-radius: 50%;    /* Convierte el cuadrado en círculo */
+  object-fit: cover;     /* Evita que se estire o aplaste */
+  border: 2px solid #ffffff; /* Borde blanco fino para que resalte sobre el violeta */
+}
