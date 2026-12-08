@@ -3950,158 +3950,425 @@ En el entorno del Complejo Termal Tapalqué y áreas recreativas cercanas al arr
 
   </div> <!-- CIERRA .comercios-grid -->
 </section> <!-- CIERRA #comercios -->
-<!-- SECCIÓN: EDUCACIÓN SUPERIOR Y OFICIOS (TARJETA CONTENEDORA ÚNICA) -->
-<section id="propuesta-educativa" class="tarjeta-tapalque" style="clear: both; width: calc(100% - 24px); max-width: 960px; margin: 50px auto; padding: clamp(20px, 5vw, 36px); box-sizing: border-box; background: #6ee6d3; border-radius: 20px; box-shadow: 0 12px 35px rgba(27, 67, 50, 0.14); border: 1px solid #4cc9b6; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow-wrap: break-word; word-wrap: break-word;">
 
-  <!-- ENCABEZADO E INTRODUCCIÓN (DENTRO DE LA MISMA TARJETA) -->
-  <div style="margin-bottom: 32px;">
-    <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 14px; max-width: 100%; box-sizing: border-box;">
+<!-- SECCIÓN: EDUCACIÓN SUPERIOR Y OFICIOS (TARJETA CONTENEDORA ÚNICA) -->
+<section id="propuesta-educativa" class="tarjeta-tapalque">
+  <style>
+    .tarjeta-tapalque {
+      clear: both;
+      display: block;
+      width: calc(100% - 24px);
+      max-width: 960px;
+      margin: 40px auto;
+      padding: clamp(22px, 5vw, 42px);
+      box-sizing: border-box;
+      background: linear-gradient(145deg, #74ebd8 0%, #5cd6c3 100%);
+      border-radius: 24px;
+      box-shadow: 0 16px 40px rgba(27, 67, 50, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1b4332;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .tarjeta-tapalque * {
+      box-sizing: border-box;
+    }
+
+    .tt-header {
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .tt-badge-main {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #1b4332;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      padding: 7px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 10px rgba(27, 67, 50, 0.08);
+    }
+
+    .tt-titulo-main {
+      font-size: clamp(1.4rem, 4.8vw, 2.15rem);
+      color: #123325;
+      margin: 0 0 10px 0;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .tt-subtitulo-main {
+      font-size: clamp(1rem, 3.2vw, 1.2rem);
+      color: #1f513b;
+      margin: 0;
+      font-weight: 600;
+      line-height: 1.4;
+      border: none;
+    }
+
+    .tt-divider {
+      width: 64px;
+      height: 4px;
+      background: #1b4332;
+      border-radius: 4px;
+      margin: 18px 0 22px 0;
+    }
+
+    .tt-intro {
+      font-size: 1.05rem;
+      color: #163024;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .contenedor-tres-tarjetas {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .tt-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(27, 67, 50, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-top: 5px solid #2d6a4f;
+      padding: clamp(20px, 4vw, 32px);
+      text-align: left;
+    }
+
+    .tt-card-badge {
+      display: inline-block;
+      background-color: #e8f3ee;
+      color: #2d6a4f;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+    }
+
+    .tt-card-title {
+      font-size: clamp(1.25rem, 3.8vw, 1.55rem);
+      color: #1b4332;
+      margin: 0 0 16px 0;
+      font-weight: 800;
+      line-height: 1.25;
+      border: none;
+    }
+
+    .tt-card p {
+      font-size: 0.98rem;
+      color: #2b3a34;
+      line-height: 1.65;
+      margin: 0 0 15px 0;
+    }
+
+    .tt-card-subtitle {
+      font-size: 1.05rem;
+      color: #1b4332;
+      margin: 22px 0 12px 0;
+      font-weight: 700;
+    }
+
+    .tt-details {
+      background: #f4f9f6;
+      border: 1px solid #d8e8df;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .tt-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #2d6a4f;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .tt-details-content {
+      padding-top: 12px;
+      font-size: 0.93rem;
+      color: #2b3a34;
+      line-height: 1.65;
+    }
+
+    .tt-details-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tt-list {
+      font-size: 0.96rem;
+      color: #2b3a34;
+      line-height: 1.65;
+      padding-left: 20px;
+      margin: 0 0 22px 0;
+    }
+
+    .tt-list li {
+      margin-bottom: 10px;
+    }
+
+    .tt-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .tt-cursos-box {
+      background-color: #f4f9f6;
+      border: 1px solid #d8e8df;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .tt-cursos-box h4 {
+      font-size: 1.05rem;
+      color: #1b4332;
+      margin: 0 0 14px 0;
+      font-weight: 700;
+    }
+
+    .tt-cursos-grid {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 0.94rem;
+      color: #2b3a34;
+      line-height: 1.55;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px 20px;
+    }
+
+    .tt-cursos-grid li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tt-info-box {
+      background-color: #f0f8f4;
+      border-left: 4px solid #2d6a4f;
+      border-radius: 10px;
+      padding: 15px 18px;
+    }
+
+    .tt-info-box p {
+      font-size: 0.9rem;
+      color: #2d4d3e;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* Centrado automático en celulares */
+    @media (max-width: 640px) {
+      .tarjeta-tapalque {
+        width: calc(100% - 20px);
+        margin: 24px auto;
+        padding: 24px 16px;
+        border-radius: 20px;
+      }
+
+      .tt-header {
+        text-align: center;
+      }
+
+      .tt-divider {
+        margin: 16px auto 20px auto;
+      }
+
+      .tt-intro {
+        text-align: center;
+        font-size: 0.98rem;
+      }
+
+      .tt-card {
+        padding: 22px 18px;
+        text-align: center;
+      }
+
+      .tt-card p,
+      .tt-card-subtitle,
+      .tt-cursos-box h4 {
+        text-align: center;
+      }
+
+      .tt-details-content p,
+      .tt-list,
+      .tt-cursos-grid,
+      .tt-info-box {
+        text-align: left;
+      }
+
+      .tt-list {
+        padding-left: 18px;
+      }
+
+      .tt-cursos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <!-- ENCABEZADO E INTRODUCCIÓN -->
+  <div class="tt-header">
+    <span class="tt-badge-main">
       EDUCACIÓN &bull; Pública, gratuita, inclusiva
     </span>
-    <h2 style="font-size: clamp(1.35rem, 5vw, 2rem); color: #1b4332; margin: 0 0 10px 0; font-weight: 800; line-height: 1.2;">
+    <h2 class="tt-titulo-main">
       CARRERAS UNIVERSITARIAS, TERCIARIAS, CURSOS Y OFICIOS
     </h2>
-    <h3 style="font-size: clamp(1rem, 3.5vw, 1.15rem); color: #2d6a4f; margin: 0; font-weight: 600; line-height: 1.4; border-bottom: none;">
+    <h3 class="tt-subtitulo-main">
       La oferta educativa superior en Tapalqué para el ciclo lectivo 2027
     </h3>
-    <div style="width: 64px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 2px; margin: 14px 0 20px 0;"></div>
-    <p style="font-size: 1.05rem; color: #2b3a34; line-height: 1.7; margin: 0;">
+    <div class="tt-divider"></div>
+    <p class="tt-intro">
       La ciudad de Tapalqué continúa ampliando y consolidando su oferta educativa superior para el <strong>ciclo lectivo 2027</strong>, con múltiples opciones para quienes desean iniciar o continuar sus estudios en el ámbito local. Esta expansión y diversificación representa un paso firme hacia la consolidación de la ciudad como un polo educativo regional, brindando mayor acceso y oportunidades para toda la comunidad.
     </p>
   </div>
 
-  <!-- CONTENEDOR DE TARJETAS -->
-  <div class="contenedor-tres-tarjetas" style="display: grid; grid-template-columns: 1fr; gap: 24px;">
-
-    <!-- TARJETA 1: CENTRO UNIVERSITARIO -->
-    <article id="centro-universitario" style="background: #f9fcfa; border-radius: 16px; box-shadow: 0 6px 18px rgba(27, 67, 50, 0.05); border: 1px solid #d8e8df; border-top: 4px solid #2d6a4f; padding: 28px;">
-      <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; padding: 5px 12px; border-radius: 50px; margin-bottom: 12px;">
+  <!-- APERTURA DEL CONTENEDOR DE LAS 3 TARJETAS -->
+  <div class="contenedor-tres-tarjetas">
+       <!-- TARJETA 1: CENTRO UNIVERSITARIO -->
+    <article id="centro-universitario" class="tt-card">
+      <span class="tt-card-badge">
         Nivel Universitario
       </span>
-      <h3 style="font-size: 1.5rem; color: #1b4332; margin: 0 0 14px 0; font-weight: 800; line-height: 1.25; border-bottom: none;">
+      <h3 class="tt-card-title">
         Centro Universitario de Tapalqué
       </h3>
       
-      <p style="font-size: 0.98rem; color: #2b3a34; line-height: 1.65; margin: 0 0 14px 0;">
+      <p>
         Desde su inauguración en mayo de 2025, Tapalqué cuenta con un Centro Universitario propio, equipado para el dictado presencial y semipresencial de carreras provenientes de universidades públicas nacionales y provinciales. Entre las opciones que se han impartido en el distrito se encuentran la <strong>Tecnicatura Universitaria en Hotelería y Turismo</strong> (Universidad Provincial de Ezeiza) y la <strong>Diplomatura en Producción y Gestión de Alimentos</strong> (Universidad Nacional Arturo Jauretche).
       </p>
 
-      <p style="font-size: 0.98rem; color: #2b3a34; line-height: 1.65; margin: 0 0 20px 0;">
+      <p>
         Además, en el marco de la Expoeducar local, se impulsan opciones de formación continua a través del espacio <strong>"Tapalqué Enseña"</strong>, resultado de la articulación con la Facultad de Ciencias Sociales de la Universidad Nacional del Centro de la Provincia de Buenos Aires (UNICEN), con inicio previsto para 2027. Esta propuesta se complementa con convenios universitarios que permiten la capacitación a distancia gracias al <strong>Programa Puentes</strong> y acuerdos con la UNICEN.
       </p>
 
-      <h4 style="font-size: 1.05rem; color: #1b4332; margin: 0 0 10px 0; font-weight: 700;">
+      <h4 class="tt-card-subtitle">
         Carreras y trayectos confirmados:
       </h4>
-      <ul style="font-size: 0.95rem; color: #2b3a34; line-height: 1.6; padding-left: 20px; margin: 0 0 20px 0;">
-        <li style="margin-bottom: 8px;"><strong>Tecnicatura Universitaria en Hotelería y Turismo:</strong> dictada por la Universidad Provincial de Ezeiza (UPE), con modalidad mixta y una duración de dos años y medio.</li>
-        <li style="margin-bottom: 8px;"><strong>Tecnicatura Universitaria en Programación:</strong> ofrecida por la Universidad Tecnológica Nacional (UTN – Facultad Regional General Pacheco), cuya primera cohorte de egresados ya obtuvo su título oficial en Tapalqué.</li>
-        <li style="margin-bottom: 0;"><strong>Trayecto de Formación Profesional en Desarrollo de Software:</strong> también a través de la UTN Facultad Regional General Pacheco, destinado a capacitación laboral en tecnología.</li>
+      <ul class="tt-list">
+        <li><strong>Tecnicatura Universitaria en Hotelería y Turismo:</strong> dictada por la Universidad Provincial de Ezeiza (UPE), con modalidad mixta y una duración de dos años y medio.</li>
+        <li><strong>Tecnicatura Universitaria en Programación:</strong> ofrecida por la Universidad Tecnológica Nacional (UTN – Facultad Regional General Pacheco), cuya primera cohorte de egresados ya obtuvo su título oficial en Tapalqué.</li>
+        <li><strong>Trayecto de Formación Profesional en Desarrollo de Software:</strong> también a través de la UTN Facultad Regional General Pacheco, destinado a capacitación laboral en tecnología.</li>
       </ul>
 
-      <div style="background-color: #f6faf8; border-top: 1px solid #e2ece7; border-radius: 12px; padding: 14px 16px;">
-        <p style="font-size: 0.88rem; color: #406354; line-height: 1.5; margin: 0;">
+      <div class="tt-info-box">
+        <p>
           <strong>Consultas e inscripción 2027:</strong> La apertura de cohortes en las carreras del Programa Puentes dependerá de los convenios anuales del Municipio. Acercate al Centro Universitario de lunes a viernes de 8:00 a 14:00 hs o consultá en el Facebook oficial de la Municipalidad de Tapalqué.
         </p>
       </div>
     </article>
+
     <!-- TARJETA 2: ISFDyT N° 91 -->
-    <article id="isfd-91" class="tarjeta-tapalque" style="background: #ffffff; border-radius: 20px; box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08); border: 1px solid #e2ece7; padding: clamp(18px, 5vw, 32px); box-sizing: border-box; width: 100%; max-width: 100%; overflow-wrap: break-word;">
-      <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; padding: 5px 12px; border-radius: 50px; margin-bottom: 12px;">
+    <article id="isfd-91" class="tt-card">
+      <span class="tt-card-badge">
         Nivel Terciario
       </span>
-      <h3 style="font-size: clamp(1.25rem, 4.5vw, 1.5rem); color: #1b4332; margin: 0 0 14px 0; font-weight: 800; line-height: 1.25;">
+      <h3 class="tt-card-title">
         Instituto Superior de Formación Docente y Técnica N° 91 (ISFDyT N° 91)
       </h3>
       
-      <p style="font-size: 0.98rem; color: #2b3a34; line-height: 1.65; margin: 0 0 18px 0;">
+      <p>
         El Instituto Superior de Formación Docente y Técnica N° 91 "Dr. René Favaloro" (Av. San Martín 97) ya abrió la preinscripción para diversas carreras, ofreciendo alternativas públicas y gratuitas tanto en educación como en áreas técnicas y de salud.
       </p>
 
-      <!-- HISTORIA EN DESPLEGABLE -->
-      <details style="background: #f6faf8; border: 1px solid #d8e8df; border-radius: 12px; padding: 14px 18px; margin-bottom: 20px;">
-        <summary style="cursor: pointer; font-weight: 700; color: #2d6a4f; font-size: 0.95rem;">
+      <details class="tt-details">
+        <summary>
           📖 Conocer la historia de la institución (desde 1988)
         </summary>
-        <div style="padding-top: 12px; font-size: 0.93rem; color: #2b3a34; line-height: 1.65;">
-          <p style="margin: 0 0 12px 0;">
+        <div class="tt-details-content">
+          <p>
             El Instituto nació en marzo de 1988 como un anexo del Instituto Superior de Formación Docente N° 2 de la ciudad de Azul. Su creación respondió a una necesidad fundamental de Tapalqué: contar con una institución pública de nivel terciario para que los jóvenes y adultos del distrito pudieran estudiar sin tener que desarraigarse. En 1991 el establecimiento logró su independencia, comenzando con carreras clave para la región como el Magisterio Especializado en Educación Primaria e Inicial y la Tecnicatura Superior en Administración Agropecuaria.
           </p>
-          <p style="margin: 0;">
+          <p>
             Con el tiempo, la institución adoptó el nombre del <strong>Dr. René Favaloro</strong>, en homenaje a su legado de compromiso social, vocación docente y defensa de la educación pública. A lo largo de más de tres décadas de trayectoria desde su sede en Av. San Martín 97, el instituto fue diversificando su oferta para acompañar las demandas laborales y educativas del distrito.
           </p>
         </div>
       </details>
 
-      <h4 style="font-size: 1.05rem; color: #1b4332; margin: 0 0 10px 0; font-weight: 700;">
+      <h4 class="tt-card-subtitle">
         Propuestas académicas vigentes:
       </h4>
-      <ul style="font-size: 0.95rem; color: #2b3a34; line-height: 1.6; padding-left: 20px; margin: 0 0 20px 0;">
-        <li style="margin-bottom: 8px;"><strong>Profesorado de Educación Primaria</strong></li>
-        <li style="margin-bottom: 8px;"><strong>Profesorado de Educación Inicial</strong></li>
-        <li style="margin-bottom: 8px;"><strong>Profesorado de Educación Física</strong></li>
-        <li style="margin-bottom: 8px;"><strong>Tecnicatura Superior en Enfermería</strong></li>
-        <li style="margin-bottom: 0;"><strong>Tecnicatura Superior en Acompañamiento Terapéutico</strong></li>
+      <ul class="tt-list">
+        <li><strong>Profesorado de Educación Primaria</strong></li>
+        <li><strong>Profesorado de Educación Inicial</strong></li>
+        <li><strong>Profesorado de Educación Física</strong></li>
+        <li><strong>Tecnicatura Superior en Enfermería</strong></li>
+        <li><strong>Tecnicatura Superior en Acompañamiento Terapéutico</strong></li>
       </ul>
 
-      <div style="background-color: #f6faf8; border-top: 1px solid #e2ece7; border-radius: 12px; padding: 14px 16px;">
-        <p style="font-size: 0.88rem; color: #406354; line-height: 1.5; margin: 0;">
+      <div class="tt-info-box">
+        <p>
           <strong>Consultas e inscripción 2027:</strong> Acercate a la sede en <strong>Av. San Martín 97</strong> de lunes a viernes de 18:00 a 21:30 hs, comunicate al (02283) 42-0976 o consultá en el Instagram oficial <strong>@instituto91tapalque</strong>.
         </p>
       </div>
     </article>
-        <!-- TARJETA 3: CENTRO DE FORMACIÓN PROFESIONAL N° 402 -->
-    <article id="cfp-402" style="background: #ffffff; border-radius: 16px; box-shadow: 0 6px 18px rgba(27, 67, 50, 0.08); border: 1px solid #d8e8df; border-top: 4px solid #2d6a4f; padding: 28px;">
-      <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; padding: 5px 12px; border-radius: 50px; margin-bottom: 12px;">
+          <!-- TARJETA 3: CFP N° 402 -->
+    <article id="cfp-402" class="tt-card">
+      <span class="tt-card-badge">
         Formación Profesional y Oficios
       </span>
-      <h3 style="font-size: 1.5rem; color: #1b4332; margin: 0 0 14px 0; font-weight: 800; line-height: 1.25; border-bottom: none;">
+      <h3 class="tt-card-title">
         Centro de Formación Profesional N° 402 (CFP N° 402)
       </h3>
       
-      <p style="font-size: 0.98rem; color: #2b3a34; line-height: 1.65; margin: 0 0 14px 0;">
+      <p>
         El Centro de Formación Profesional N° 402 continúa consolidando su rol en la formación técnica y laboral en el distrito, con cursos en distintas áreas estratégicas para la comunidad. En el área de <strong>Textil e Indumentaria</strong> se propone la confección de indumentaria y blancos (como sábanas y mantas), con prácticas en instituciones locales, entre ellas el Complejo de Adultos Mayores. En <strong>Construcción y Electricidad</strong> se dictan cursos de electricidad domiciliaria básica e instalaciones en inmuebles, en colaboración con programas locales como el de EDEA.
       </p>
 
-      <p style="font-size: 0.98rem; color: #2b3a34; line-height: 1.65; margin: 0 0 20px 0;">
+      <p>
         La oferta en <strong>Gastronomía y Alimentos</strong> incluye cursos de manipulación de alimentos, panadería y elaboración, mientras que en <strong>Administración e Informática</strong> se capacita en Operador de informática para administración y gestión, fortaleciendo así perfiles profesionales para el mercado laboral local.
       </p>
 
-      <div style="background-color: #f4f9f6; border: 1px solid #d8e8df; border-radius: 14px; padding: 20px;">
-        <h4 style="font-size: 1.05rem; color: #1b4332; margin: 0 0 12px 0; font-weight: 700;">
+      <div class="tt-cursos-box">
+        <h4>
           Oferta educativa para 2027 (Inscripción abierta):
         </h4>
-        <ul style="list-style: none; padding-left: 0; margin: 0; font-size: 0.95rem; color: #2b3a34; line-height: 1.65; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 20px;">
-          <li>🔹 Operador en Elaboración de Conservas de Frutas y Hortalizas.</li>
-          <li>🔹 Instalador y Reparador de Equipos de climatización.</li>
-          <li>🔹 Armador y montador de paneles y cielorrasos de placas de roca de yeso.</li>
-          <li>🔹 Capacitación en depilación.</li>
-          <li>🔹 Capacitación en manicuría.</li>
-          <li>🔹 Montador electricista domiciliario.</li>
-          <li>🔹 Instalador de sistemas de muy baja tensión.</li>
-          <li>🔹 Operador de máquina para la confección indumentaria.</li>
-          <li>🔹 Operador de cuidados de adultos mayores.</li>
-          <li>🔹 Pastelero.</li>
-          <li>🔹 Habilidades digitales.</li>
-          <li>🔹 Usuario de IA generativa.</li>
-          <li>🔹 Especialización profesional en administración de base de datos.</li>
-          <li>🔹 Especialización profesional en gestión de emprendimientos productivos.</li>
-          <li>🔹 Auxiliar en marketing de servicios.</li>
-          <li>🔹 Herrero.</li>
-          <li>🔹 Auxiliar administrativo de Pymes.</li>
+        <ul class="tt-cursos-grid">
+          <li><span>🔹</span> <span>Operador en Elaboración de Conservas de Frutas y Hortalizas.</span></li>
+          <li><span>🔹</span> <span>Instalador y Reparador de Equipos de climatización.</span></li>
+          <li><span>🔹</span> <span>Armador y montador de paneles y cielorrasos de placas de roca de yeso.</span></li>
+          <li><span>🔹</span> <span>Capacitación en depilación.</span></li>
+          <li><span>🔹</span> <span>Capacitación en manicuría.</span></li>
+          <li><span>🔹</span> <span>Montador electricista domiciliario.</span></li>
+          <li><span>🔹</span> <span>Instalador de sistemas de muy baja tensión.</span></li>
+          <li><span>🔹</span> <span>Operador de máquina para la confección indumentaria.</span></li>
+          <li><span>🔹</span> <span>Operador de cuidados de adultos mayores.</span></li>
+          <li><span>🔹</span> <span>Pastelero.</span></li>
+          <li><span>🔹</span> <span>Habilidades digitales.</span></li>
+          <li><span>🔹</span> <span>Usuario de IA generativa.</span></li>
+          <li><span>🔹</span> <span>Especialización profesional en administración de base de datos.</span></li>
+          <li><span>🔹</span> <span>Especialización profesional en gestión de emprendimientos productivos.</span></li>
+          <li><span>🔹</span> <span>Auxiliar en marketing de servicios.</span></li>
+          <li><span>🔹</span> <span>Herrero.</span></li>
+          <li><span>🔹</span> <span>Auxiliar administrativo de Pymes.</span></li>
         </ul>
       </div>
-            <div style="background-color: #f6faf8; border-top: 1px solid #e2ece7; border-radius: 12px; padding: 14px 16px;">
-        <p style="font-size: 0.88rem; color: #406354; line-height: 1.5; margin: 0;">
-          <strong>Consultas e inscripción 2027:</strong> Acercate a la sede en <strong>Gdor. Udaondo y 1° de Mayo</strong> de lunes a viernes de 17:00 a 21:30 hs, con fotocopia de DNI y certificado de estudios que acredite tu nivel educativo.</p>
+
+      <div class="tt-info-box">
+        <p>
+          <strong>Consultas e inscripción 2027:</strong> Acercate a la sede en <strong>Gdor. Udaondo y 1° de Mayo</strong> de lunes a viernes de 17:00 a 21:30 hs, con fotocopia de DNI y certificado de estudios que acredite tu nivel educativo.
+        </p>
+      </div>
     </article>
 
-  </div> <!-- CIERRA .contenedor-tres-tarjetas -->
-
-</section> <!-- CIERRA #propuesta-educativa -->
-
-
-</section> <!-- CIERRA TODA LA SECCIÓN EDUCACIÓN -->
+  </div> <!-- Cierra .contenedor-tres-tarjetas -->
+</section> <!-- Cierra .tarjeta-tapalque (TARJETA VERDE) -->
 
 <!-- ESTILOS CSS (Puedes poner esto en tu archivo .css o dentro de <head>) -->
 <style>
