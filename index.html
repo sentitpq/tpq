@@ -1233,10 +1233,14 @@
 </section>
 
 
-<!-- ESTILOS UNIFICADOS PARA EL CARRUSEL Y LOS ACORDEONES -->
+
+<!-- ====================================== -->
+<!-- ESTILOS PARA ESPACIOS VERDES -->
+<!-- ====================================== -->
+
 <style>
   .carrusel-contenedor {
-    margin: 20px 0 10px 0;
+    margin: 20px 0;
     width: 100%;
   }
 
@@ -1245,18 +1249,18 @@
     gap: 14px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    padding-bottom: 10px;
+    padding: 5px 3px 12px;
     scrollbar-width: thin;
-    scrollbar-color: #10b3c9 #d0edf4;
+    scrollbar-color: #2d6a4f #e8f3ee;
   }
 
   .carrusel-slide {
     flex: 0 0 280px;
     height: 190px;
     scroll-snap-align: start;
-    border-radius: 10px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   }
 
   .carrusel-slide img {
@@ -1269,23 +1273,24 @@
   .carrusel-ayuda {
     text-align: center;
     font-size: 0.85rem;
-    color: #087f91;
-    margin: 6px 0 0 0;
+    color: #2d6a4f;
+    margin: 8px 0;
     font-weight: 600;
   }
 
   .acordeon-balneario {
     background: #ffffff;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    border: 1px solid #bce4ee;
+    border-radius: 12px;
+    margin: 12px 0;
+    border: 1px solid #d8e8df;
     overflow: hidden;
+    box-shadow: 0 3px 10px rgba(27,67,50,0.08);
   }
 
   .acordeon-balneario summary {
-    padding: 14px 18px;
+    padding: 16px 20px;
     font-weight: 700;
-    color: #087f91;
+    color: #1b4332;
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -1299,8 +1304,9 @@
 
   .acordeon-balneario summary::after {
     content: "▼";
-    font-size: 0.8rem;
-    transition: transform 0.2s ease;
+    font-size: 0.75rem;
+    color: #2d6a4f;
+    transition: transform 0.2s;
   }
 
   .acordeon-balneario[open] summary::after {
@@ -1308,155 +1314,402 @@
   }
 
   .acordeon-cuerpo {
-    padding: 14px 18px 18px 18px;
-    border-top: 1px solid #eef8fa;
+    padding: 18px 20px;
+    border-top: 1px solid #e8f3ee;
+    line-height: 1.7;
+    color: #354b42;
+  }
+
+  @media (max-width: 600px) {
+    .carrusel-slide {
+      flex: 0 0 250px;
+      height: 180px;
+    }
   }
 </style>
 
-<!-- TARJETA PRINCIPAL CON CLASE TARJETA-TAPALQUE -->
-<div id="espacios-verdes" class="tarjeta-tapalque" style="border-top: 6px solid #2d6a4f; overflow: hidden;">
 
-  <!-- ENCABEZADO -->
-  <div style="margin-bottom: 26px;">
-    <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 10px;">
-      Espacios Verdes &bull; Naturaleza, Tranquilidad y Bienestar
+<!-- ====================================== -->
+<!-- SECCIÓN PRINCIPAL: ESPACIOS VERDES -->
+<!-- ====================================== -->
+
+<section id="espacios-verdes" class="tarjeta-tapalque"
+style="
+  border-top: 6px solid #2d6a4f;
+  overflow: hidden;
+">
+
+  <!-- ENCABEZADO ESPACIOS VERDES -->
+
+  <div style="margin-bottom:26px;">
+
+    <span style="
+      display:inline-block;
+      background:#e8f3ee;
+      color:#2d6a4f;
+      font-size:0.75rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:1.4px;
+      padding:7px 15px;
+      border-radius:50px;
+      margin-bottom:12px;
+    ">
+      ESPACIOS VERDES • NATURALEZA, TRANQUILIDAD Y BIENESTAR
     </span>
-    <h2 style="font-size: 2.1rem; color: #1b4332; margin: 0; font-weight: 800; line-height: 1.2;">
+
+    <h2 style="
+      font-size:2.1rem;
+      color:#1b4332;
+      margin:0;
+      font-weight:800;
+      line-height:1.2;
+    ">
       Espacios Verdes
     </h2>
-    <div style="width: 64px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 2px; margin-top: 12px;"></div>
+
+    <div style="
+      width:75px;
+      height:4px;
+      background:linear-gradient(90deg,#2d6a4f,#74c69d);
+      border-radius:3px;
+      margin-top:12px;
+    "></div>
+
   </div>
 
-  <!-- SUBSECCIÓN: EL BALNEARIO -->
-  <div id="seccion-balneario" class="atractivo-item">
-    <h3 style="font-size: 1.5rem; color: #1b4332; margin: 0 0 16px 0; font-weight: 700;">
-      El Balneario
+
+  <!-- ====================================== -->
+  <!-- TARJETA: BALNEARIO MUNICIPAL -->
+  <!-- ====================================== -->
+
+  <div style="
+    background:#ffffff;
+    border-radius:15px;
+    border-top:5px solid #2d6a4f;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(27,67,50,0.10);
+  ">
+
+    <!-- TÍTULO SIEMPRE VISIBLE -->
+
+    <h3 style="
+      color:#1b4332;
+      font-size:1.4rem;
+      margin:0;
+      padding:20px 20px 12px;
+    ">
+      🌳 Balneario Municipal
     </h3>
 
-    <!-- CAJA CELESTE UNIFICADA -->
-    <div style="width: 100%; box-sizing: border-box; padding: 28px 32px; background: #e1f5fa; border-left: 6px solid #10b3c9; border-radius: 12px; font-family: Arial, sans-serif; color: #354b55; line-height: 1.7; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);">
 
-      <p style="color: #333333; margin: 0 0 12px 0;">Fue construido en el año 1931 y habilitado en 1933, la construcción estuvo a cargo de Eduardo Gutiérrez.</p>
-      <p style="color: #333333; margin: 0 0 12px 0;">El Balneario Municipal de Tapalqué y sus alrededores tienen hermosos senderos para pasear y conectarte con la naturaleza.</p>
-      <p style="color: #333333; margin: 0 0 12px 0;">Este imponente parque que rodea al arroyo Tapalqué cuenta con fogones, parrillas, hornos de barro y mesas para compartir con amigos. También cuenta con juegos recreativos para niños, paseos, senderos y canchas de básquet, beach vóley, beach fútbol y bochas.</p>
-      <p style="color: #333333; margin: 0 0 20px 0;">En verano se realizan distintas propuestas de entretenimiento, actividades culturales y espectáculos públicos, entre los que se destaca la tradicional Fiesta de la Torta Negra, pero es un lugar que puede disfrutarse en cualquier momento del año.</p>
+    <!-- FOTOGRAFÍAS SIEMPRE VISIBLES -->
 
-      <p style="text-align: justify; margin: 0 0 20px 0;">
-        <strong style="color: #087f91; font-size: 1.08rem;">Un espacio de encuentro e identidad.</strong>
-        El Balneario Municipal de Tapalqué es un parque arbolado a orillas del arroyo Tapalqué con piletas, camping, senderos y áreas recreativas para disfrutar todo el año.
+    <div class="carrusel-contenedor">
+
+      <div class="carrusel-pista">
+
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario0.jpg" alt="Balneario Municipal">
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario2.webp" alt="Paisaje del balneario">
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario4.jpg" alt="Espacios verdes">
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario5.jpg" alt="Arboleda">
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario6.jpg" alt="Balneario de Tapalqué">
+        </div>
+
+      </div>
+
+      <p class="carrusel-ayuda">
+        ↔ Deslizá hacia los costados para ver más fotos ↔
       </p>
 
-      <!-- CARRUSEL GENERAL DEL BALNEARIO -->
-      <div class="carrusel-contenedor">
-        <div class="carrusel-pista">
-          <div class="carrusel-slide"><img src="lugares de tapalque/balneario/balneario0.jpg" alt="Balneario 0"></div>
-          <div class="carrusel-slide"><img src="lugares de tapalque/balneario/balneario2.webp" alt="Balneario 2"></div>
-          <div class="carrusel-slide"><img src="lugares de tapalque/balneario/balneario4.jpg" alt="Balneario 4"></div>
-          <div class="carrusel-slide"><img src="lugares de tapalque/balneario/balneario5.jpg" alt="Balneario 5"></div>
-          <div class="carrusel-slide"><img src="lugares de tapalque/balneario/balneario6.jpg" alt="Balneario 6"></div>
-        
-          </div>
-        <p class="carrusel-ayuda">↔ Deslizá hacia los costados para ver más fotos ↔</p>
-      </div>
-
-      <!-- SECCIÓN INTERACTIVA: ¿QUÉ ESPACIOS PODEMOS ENCONTRAR? -->
-      <div style="margin-top: 36px;">
-        <h4 style="font-size: 1.3rem; color: #087f91; margin: 0 0 16px 0; font-weight: 700;">
-          ¿Qué espacios podemos encontrar en el Balneario?
-        </h4>
-
-        <!-- DESPLEGABLE 1: COLONIA DE VACACIONES -->
-<details class="acordeon-balneario" open>
-  <summary>Colonia de Vacaciones "Eva Perón"</summary>
-  <div class="acordeon-cuerpo">
-    <p style="text-align: justify; margin: 0 0 12px 0;">
-      Ubicada en el predio del Balneario y el Camping Municipal.
-    </p>
-    <p style="text-align: justify; margin: 0 0 18px 0; color: #087f91; font-weight: 600;">
-      La Colonia de Vacaciones Eva Perón es un espacio pensado tanto para grupos familiares como para instituciones, clubes y organizaciones que desean disfrutar de una estadía al aire libre.
-    </p>
-    <ul style="margin: 0 0 18px 0; padding-left: 20px;">
-      <li style="margin-bottom: 6px;">Puede alojar hasta 50 personas cómodamente.</li>
-      <li style="margin-bottom: 6px;">Cuenta con 2 dormitorios generales para 22 personas cada uno (con baño) y otros 2 para los encargados de las delegaciones.</li>
-      <li style="margin-bottom: 6px;">Posee cocina, parrilla, comedor, TV, mobiliario, menaje y vajilla. También cuenta con calefacción (de tiro balanceado) y ventilación.</li>
-      <li>La colonia está abierta durante todo el año.</li>
-    </ul>
-
-    <!-- COLONIA -->
-    <div class="carrusel-contenedor">
-      <div class="carrusel-pista">
-        
-        <div class="carrusel-slide">
-          <img src="lugares de tapalque/balneario/colonia/colonia1.webp" alt="Colonia Eva Perón 1">
-        </div>
-        <div class="carrusel-slide">
-          <img src="lugares de tapalque/balneario/colonia/colonia1a.jpg" alt="Colonia Eva Perón 2">
-        </div>
-        <div class="carrusel-slide">
-          <img src="lugares de tapalque/balneario/colonia/colonia2.webp" alt="Colonia Eva Perón 3">
-        </div>
-        <div class="carrusel-slide">
-          <img src="lugares de tapalque/balneario/colonia/colonia3.jpg" alt="Colonia Eva Perón 4">
-        </div>
-        <div class="carrusel-slide">
-          <img src="lugares de tapalque/balneario/colonia/colonia 4.jpg" alt="Colonia Eva Perón 5">
-        </div>
-
-      </div> 
-    </div> 
-  
-    <p class="carrusel-ayuda">↔ Deslizá hacia los costados para ver más fotos ↔</p>
-  </div> <!-- cierra acordeon-cuerpo -->
-</details>
-
-  
-        
-          </div>
-        </details>
-
-        <!-- DESPLEGABLE 2: PILETAS Y AGUA -->
-        <details class="acordeon-balneario">
-          <summary>Piletas y agua</summary>
-          <div class="acordeon-cuerpo">
-            <ul style="margin: 0 0 18px 0; padding-left: 20px;">
-              <li style="margin-bottom: 8px;"><strong>Pileta principal:</strong> mide cerca de una cuadra de largo por 30 a 40 metros de ancho, con profundidad variable.</li>
-              <li style="margin-bottom: 8px;"><strong>Pileta climatizada:</strong> cubierta para invierno, con sistema semidomo que se abre en verano.</li>
-              <li><strong>Entorno:</strong> rodeado por el arroyo Tapalqué, con costanera arbolada, paseos y senderos para caminar.</li>
-            </ul>
-
-            <div class="carrusel-contenedor">
-              <div class="carrusel-pista">
-                <div class="carrusel-slide"><img src="lugares de tapalque/balneario/pileta0.jpg" alt="Pileta principal"></div>
-                <div class="carrusel-slide"><img src="lugares de tapalque/balneario/pileta1.webp" alt="Pileta climatizada"></div>
-              </div>
-                   </div>
-          </div>
-        </details>
-
-        <!-- DESPLEGABLE 3: CAMPING Y RECREACIÓN -->
-        <details class="acordeon-balneario">
-          <summary>Camping, Parrillas y Deportes</summary>
-          <div class="acordeon-cuerpo">
-            <p style="margin: 0;">
-              Sector de camping junto al arroyo con duchas de agua caliente, cambiadores, fogones, parrillas, hornos de barro, mesas, juegos infantiles y canchas de básquet, beach vóley, beach fútbol y bochas.
-            </p>
-           
-
-          </div>
-                      <div class="carrusel-contenedor">
-              <div class="carrusel-pista">
-                <div class="carrusel-slide"><img src="lugares de tapalque/balneario/camping1.jpg" alt="Pileta principal"></div>
-                <div class="carrusel-slide"><img src="lugares de tapalque/balneario/camping2.jpg" alt="Pileta climatizada"></div>
-              </div>
-           
-            </div>
-          </div>
-        </details>
-
-      </div>
     </div>
+
+
+    <!-- ====================================== -->
+    <!-- DESPLEGABLE GENERAL DE INFORMACIÓN -->
+    <!-- ====================================== -->
+
+    <details style="
+      margin:0 15px 15px;
+      border:1px solid #d8e8df;
+      border-radius:12px;
+      overflow:hidden;
+    ">
+
+      <summary style="
+        padding:17px;
+        color:#1b4332;
+        background:#e8f3ee;
+        font-weight:800;
+        cursor:pointer;
+      ">
+
+          <h2 style="
+            font-size:1.35rem;
+            color:#1b4332;
+            margin:0 0 18px;
+          ">
+            Conocé nuestro Balneario
+          </h2>
+      </summary>
+
+      <div class="acordeon-cuerpo">
+
+
+        <!-- HISTORIA DEL BALNEARIO -->
+
+        <span style="
+          display:inline-block;
+          background:#e8f3ee;
+          color:#2d6a4f;
+          padding:6px 13px;
+          border-radius:30px;
+          font-size:0.75rem;
+          font-weight:800;
+          letter-spacing:1px;
+        ">
+          HISTORIA Y NATURALEZA
+        </span>
+
+        <h3 style="
+          font-size:1.5rem;
+          color:#1b4332;
+          margin:15px 0;
+        ">
+          El Balneario
+        </h3>
+
+        <div style="
+          background:#e1f5fa;
+          padding:25px;
+          border-left:6px solid #10b3c9;
+          border-radius:12px;
+          color:#354b55;
+          line-height:1.7;
+          box-shadow:0 4px 12px rgba(0,0,0,0.10);
+        ">
+
+          <p>
+El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 bajo la dirección de Eduardo Gutiérrez.</p>
+<p> Es uno de los espacios más tradicionales y queridos de la comunidad. Desde sus orígenes, se convirtió en un punto de encuentro para las familias tapalquenses y en un lugar ideal para disfrutar de la naturaleza durante todo el año.</p> 
+
+<p><strong>A orillas del arroyo Tapalqué se extiende un amplio parque arbolado que invita a desconectar, descansar y vivir una estadía memorable al aire libre. Cuenta con senderos para caminar, mesas, fogones, tradicionales hornos de barro, parrillas y canchas para practicar básquet, beach vóley, beach fútbol y bochas. También dispone de una pileta climatizada y un sector de baño natural sobre el arroyo, con compuertas, que cada verano convoca a vecinos y visitantes.</strong></p>
+
+<p>La costanera ofrece un  recorrido sereno bordea el curso natural del arroyo, entre sauces llorones, totoras y fauna autóctona. Es el escenario elegido para disfrutar de caminatas al atardecer, observar aves, practicar pesca recreativa o simplemente compartir unos mates junto al agua.</p>
+
+<p>Durante la temporada de verano, el Balneario se llena de propuestas de entretenimiento, actividades culturales y espectáculos, entre los que se destaca la tradicional Fiesta de la Torta Negra. Para quienes desean prolongar su visita, ofrece una Colonia de Vacaciones, un sector de camping con tarifas accesibles y un extenso parque apto para motorhomes.</p>
+
+<h2>Mucho más que un lugar para visitar, el Balneario Municipal es un espacio de encuentro, naturaleza e identidad, donde la historia y los recuerdos de generaciones de tapalquenses se encuentran con el disfrute de quienes llegan a conocerlo.</h2>
+
+
+        </div>
+
+        <div style="margin-top:30px;">
+
+
+
+          <!-- 1. COLONIA DE VACACIONES -->
+
+          <details class="acordeon-balneario">
+
+            <summary>
+              🏡 Colonia de Vacaciones "Eva Perón"
+            </summary>
+
+            <div class="acordeon-cuerpo">
+
+              <p>
+                Ubicada en el predio del Balneario y el Camping Municipal.
+              </p>
+
+              <p style="color:#2d6a4f;font-weight:600;">
+                La Colonia de Vacaciones Eva Perón es un espacio
+                pensado tanto para grupos familiares como para
+                instituciones, clubes y organizaciones que desean
+                disfrutar de una estadía al aire libre.
+              </p>
+
+              <ul style="padding-left:22px;">
+
+                <li>Puede alojar hasta 50 personas cómodamente.</li>
+
+                <li>
+                  Cuenta con 2 dormitorios generales para 22 personas
+                  cada uno (con baño) y otros 2 para los encargados
+                  de las delegaciones.
+                </li>
+
+                <li>
+                  Posee cocina, parrilla, comedor, TV, mobiliario,
+                  menaje y vajilla. También cuenta con calefacción
+                  (de tiro balanceado) y ventilación.
+                </li>
+
+                <li>
+                  La colonia está abierta durante todo el año.
+                </li>
+
+              </ul>
+
+
+              <!-- FOTOS COLONIA -->
+
+              <div class="carrusel-contenedor">
+
+                <div class="carrusel-pista">
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia1.webp" alt="Colonia Eva Perón">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia1a.jpg" alt="Instalaciones de la colonia">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia2.webp" alt="Dormitorios">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia3.jpg" alt="Colonia de vacaciones">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia 4.jpg" alt="Colonia Eva Perón Tapalqué">
+                  </div>
+
+                </div>
+
+                <p class="carrusel-ayuda">
+                  ↔ Deslizá para ver más fotos ↔
+                </p>
+
+              </div>
+
+            </div>
+
+          </details>
+
+
+          <!-- 2. PILETAS Y AGUA -->
+
+          <details class="acordeon-balneario">
+
+            <summary>
+              🏊 Piletas y agua
+            </summary>
+
+            <div class="acordeon-cuerpo">
+
+              <ul style="padding-left:22px;">
+
+                <li style="margin-bottom:8px;">
+                  <strong>Pileta principal:</strong>
+                  mide cerca de una cuadra de largo por 30 a 40
+                  metros de ancho, con profundidad variable.
+                </li>
+
+                <li style="margin-bottom:8px;">
+                  <strong>Pileta climatizada:</strong>
+                  cubierta para invierno, con sistema semidomo
+                  que se abre en verano.
+                </li>
+
+                <li>
+                  <strong>Entorno:</strong>
+                  rodeado por el arroyo Tapalqué, con costanera
+                  arbolada, paseos y senderos para caminar.
+                </li>
+
+              </ul>
+
+
+              <!-- FOTOS PILETAS -->
+
+              <div class="carrusel-contenedor">
+
+                <div class="carrusel-pista">
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/pileta0.jpg" alt="Pileta principal">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/pileta1.webp" alt="Pileta climatizada">
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </details>
+
+
+          <!-- 3. CAMPING Y RECREACIÓN -->
+
+          <details class="acordeon-balneario">
+
+            <summary>
+              ⛺ Camping, parrillas y deportes
+            </summary>
+
+            <div class="acordeon-cuerpo">
+
+              <p>
+                Sector de camping junto al arroyo con duchas de agua
+                caliente, cambiadores, fogones, parrillas, hornos de
+                barro, mesas, juegos infantiles y canchas de básquet,
+                beach vóley, beach fútbol y bochas.
+              </p>
+
+
+              <!-- FOTOS CAMPING -->
+
+              <div class="carrusel-contenedor">
+
+                <div class="carrusel-pista">
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/camping1.jpg" alt="Camping municipal">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/camping2.jpg" alt="Instalaciones del camping">
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </details>
+
+        </div>
+
+      </div>
+
+    </details>
+
   </div>
-</div>
+
+</section>
+
         
 <!-- SECCIÓN: PLAZA ADOLFO ALSINA -->
 <section id="seccion-plazas" style="clear: both; width: 100%; max-width: 960px; margin: 50px auto; padding: 0 15px; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
