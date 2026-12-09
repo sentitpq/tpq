@@ -3653,7 +3653,6 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
 <!-- FIN DEL MENÚ DESPLEGABLE DE GASTRONOMÍA -->
 
 
-
 <!-- SECCIÓN PRINCIPAL: ACTIVIDADES RECREATIVAS -->
 <div class="tarjeta-tapalque">
   <section id="actividades-recreativas"
@@ -3688,8 +3687,9 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
         <section id="seccion-cabalgata" style="width: 100%; min-width: 0; margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif;">
           <details style="background: #ffffff; border-radius: 16px; box-shadow: 0 8px 24px rgba(27, 67, 50, 0.08); border: 1px solid #e2ece7; overflow: hidden;">
             <summary style="list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 16px; background: #ffffff;">
-              <img id="foto-cine" src="actividades/cabalgatas.webp" alt="Cabalgata"
-                style="width: 110px; height: 74px; flex-shrink: 0; border-radius: 12px; object-fit: cover; border: 1px solid #e2ece7; transition: opacity 0.25s ease;">
+              <!-- Imagen más grande en el encabezado -->
+              <img id="foto-cabalgata" src="actividades/cabalgatas.webp" alt="Cabalgata"
+                style="width: 145px; height: 98px; flex-shrink: 0; border-radius: 12px; object-fit: cover; border: 1px solid #e2ece7; transition: opacity 0.25s ease;">
               <div style="min-width: 0; flex: 1;">
                 <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; border-radius: 50px; margin-bottom: 6px;">
                   Aire libre, naturaleza, caballos
@@ -3705,6 +3705,10 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
 
             <div style="padding: 0 18px 20px; border-top: 1px solid #eef4f0;">
               <div style="width: 64px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 2px; margin: 14px 0;"></div>
+
+              <!-- Foto destacada al abrir el desplegable -->
+              <img src="actividades/cabalgatas.webp" alt="Recorrido a caballo en Tapalqué"
+                style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; display: block; border: 1px solid #e2ece7;">
 
               <div style="background-color: #f4f9f6; border-left: 4px solid #2d6a4f; padding: 16px 18px; border-radius: 0 12px 12px 0; margin-bottom: 18px;">
                 <p style="margin: 0 0 12px 0; font-size: 0.98rem; line-height: 1.65; color: #1f2d27;">
@@ -3762,39 +3766,79 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
                   Un espacio libre de estrés, conectado con la naturaleza y el bienestar. Cuenta con cuatro piscinas de aguas termales en el sector cubierto, en un cómodo espacio totalmente calefaccionado, equipado con hidromasaje, cuellos de cisne, ingresos accesibles, asientos dentro de las piscinas y vestuarios.
                 </p>
               </div>
-<style>
-  .slidertermas {
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-  }
 
-  .slidertermas img {
-    flex: 0 0 85%;
-    width: 85%;
-    height: 210px;
-    object-fit: cover;
-    border-radius: 10px;
-    scroll-snap-align: start;
-    display: block;
-  }
-</style>
-              <!-- GALERÍA DE FOTOS -->
-<div style="margin-bottom: 18px;">
-  <div class="slidertermas" style="border-radius: 12px; overflow-x: auto;">
-    <img src="lugares de tapalque/termas/termas0.jpg" alt="Termas Tapalqué vista general">
-    <img src="lugares de tapalque/termas/TERMAS 1.webp" alt="Piscinas termales cubiertas">
-    <img src="lugares de tapalque/termas/TERMAS 2.webp" alt="Área de relax en Termas Tapalqué">
-    <img src="lugares de tapalque/termas/TERMAS3.webp" alt="Interior de Termas Tapalqué">
-  </div>
-  <p style="text-align: center; color: #666; font-size: 0.82rem; margin: 8px 0 0;">
-    Deslizá las imágenes para recorrer la galería
-  </p>
-</div>
+              <style>
+                .slidertermas-wrap {
+                  position: relative;
+                  margin-bottom: 18px;
+                }
+
+                .slidertermas {
+                  display: flex;
+                  flex-direction: row;
+                  gap: 10px;
+                  overflow-x: auto;
+                  scroll-snap-type: x mandatory;
+                  scroll-behavior: smooth;
+                  -webkit-overflow-scrolling: touch;
+                  scrollbar-width: thin;
+                  border-radius: 12px;
+                }
+
+                .slidertermas img {
+                  flex: 0 0 85%;
+                  width: 85%;
+                  max-width: 100%;
+                  height: 220px;
+                  object-fit: cover;
+                  border-radius: 10px;
+                  scroll-snap-align: start;
+                  display: block;
+                }
+
+                .slidertermas-btn {
+                  position: absolute;
+                  top: 50%;
+                  transform: translateY(-50%);
+                  z-index: 2;
+                  width: 36px;
+                  height: 36px;
+                  border-radius: 50%;
+                  border: none;
+                  background: rgba(27, 67, 50, 0.85);
+                  color: #ffffff;
+                  font-size: 1.2rem;
+                  line-height: 1;
+                  cursor: pointer;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                }
+
+                .slidertermas-btn.prev { left: 8px; }
+                .slidertermas-btn.next { right: 8px; }
+              </style>
+
+              <!-- GALERÍA DE FOTOS CON CONTROLES -->
+              <div class="slidertermas-wrap">
+                <button type="button" class="slidertermas-btn prev" aria-label="Imagen anterior"
+                  onclick="this.nextElementSibling.scrollBy({ left: -280, behavior: 'smooth' })">‹</button>
+
+                <div class="slidertermas">
+                  <img src="lugares de tapalque/termas/termas0.jpg" alt="Termas Tapalqué vista general">
+                  <img src="lugares de tapalque/termas/TERMAS 1.webp" alt="Piscinas termales cubiertas">
+                  <img src="lugares de tapalque/termas/TERMAS 2.webp" alt="Área de relax en Termas Tapalqué">
+                  <img src="lugares de tapalque/termas/TERMAS3.webp" alt="Interior de Termas Tapalqué">
+                </div>
+
+                <button type="button" class="slidertermas-btn next" aria-label="Imagen siguiente"
+                  onclick="this.previousElementSibling.scrollBy({ left: 280, behavior: 'smooth' })">›</button>
+
+                <p style="text-align: center; color: #666; font-size: 0.82rem; margin: 8px 0 0;">
+                  Deslizá las imágenes o usá las flechas para recorrer la galería
+                </p>
+              </div>
+
               <!-- INFORMACIÓN ÚTIL DESPLEGABLE -->
               <details style="margin: 14px 0 0; background: #ffffff; border: 1px solid #d8e8df; border-radius: 12px; overflow: hidden;">
                 <summary style="cursor: pointer; padding: 15px; background: #f4f9f6; color: #1b4332; font-size: 1rem; font-weight: 800;">
@@ -3824,7 +3868,6 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
 
                   <!-- TARJETAS INFORMATIVAS -->
                   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;">
-                    <!-- BENEFICIOS -->
                     <div style="background: #f4f9f6; border: 1px solid #d8e8df; border-top: 4px solid #2d6a4f; border-radius: 12px; padding: 15px;">
                       <h5 style="margin: 0 0 8px; color: #1b4332; font-size: 0.98rem;">🌿 Beneficios de las aguas</h5>
                       <p style="margin: 0; font-size: 0.9rem; color: #2d3b34; line-height: 1.6;">
@@ -3832,7 +3875,6 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
                       </p>
                     </div>
 
-                    <!-- INSTALACIONES -->
                     <div style="background: #f4f9f6; border: 1px solid #d8e8df; border-top: 4px solid #40916c; border-radius: 12px; padding: 15px;">
                       <h5 style="margin: 0 0 8px; color: #1b4332; font-size: 0.98rem;">🏊 Instalaciones</h5>
                       <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem; color: #2d3b34; line-height: 1.6;">
@@ -3842,7 +3884,6 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
                       </ul>
                     </div>
 
-                    <!-- SERVICIOS -->
                     <div style="background: #f4f9f6; border: 1px solid #d8e8df; border-top: 4px solid #52b788; border-radius: 12px; padding: 15px;">
                       <h5 style="margin: 0 0 8px; color: #1b4332; font-size: 0.98rem;">🩺 Servicios al visitante</h5>
                       <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem; color: #2d3b34; line-height: 1.6;">
@@ -3853,7 +3894,6 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
                       </ul>
                     </div>
 
-                    <!-- PATIO COMERCIAL -->
                     <div style="background: #f4f9f6; border: 1px solid #d8e8df; border-top: 4px solid #2d6a4f; border-radius: 12px; padding: 15px;">
                       <h5 style="margin: 0 0 8px; color: #1b4332; font-size: 0.98rem;">☕ Plaza de Aguas</h5>
                       <p style="margin: 0; font-size: 0.9rem; color: #2d3b34; line-height: 1.6;">
@@ -3861,7 +3901,6 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
                       </p>
                     </div>
 
-                    <!-- HORARIOS -->
                     <div style="background: #f4f9f6; border: 1px solid #d8e8df; border-top: 4px solid #40916c; border-radius: 12px; padding: 15px;">
                       <h5 style="margin: 0 0 8px; color: #1b4332; font-size: 0.98rem;">🕒 Días y horarios</h5>
                       <p style="margin: 0 0 8px; font-size: 0.9rem; color: #2d3b34;">
@@ -3872,7 +3911,6 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
                       </p>
                     </div>
 
-                    <!-- TARIFAS -->
                     <div style="background: #f4f9f6; border: 1px solid #d8e8df; border-top: 4px solid #52b788; border-radius: 12px; padding: 15px;">
                       <h5 style="margin: 0 0 8px; color: #1b4332; font-size: 0.98rem;">🎟️ Tarifas</h5>
 
@@ -3979,7 +4017,7 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
       </div>
     </details>
   </section>
-</div>
+</div></div>
   <style>
   /* Contenedor principal del desplegable */
   .promo-hospedajes {
