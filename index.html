@@ -2301,60 +2301,81 @@
 </section>
 
 <!-- =========================================================
-     SECCIÓN: SHOWS EN TAPALQUÉ
+     SECCIÓN: SHOWS EN TAPALQUÉ (DESPLEGABLE EN 2 COLUMNAS)
      ========================================================= -->
 <section id="shows" style="margin-bottom: 40px;">
-  <!-- TARJETA CONTENEDORA PRINCIPAL -->
-  <div style="background: #ffffff; border-radius: 20px; box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08); border: 1px solid #e2ece7; overflow: hidden; padding: 36px;">
+  
+  <!-- TARJETA CONTENEDORA DESPLEGABLE -->
+  <details style="background: #ffffff; border-radius: 20px; box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08); border: 1px solid #e2ece7; overflow: hidden; padding: 36px;">
 
-    <!-- ENCABEZADO -->
-    <div class="encabezado-seccion" style="margin-bottom: 32px;">
+    <!-- ENCABEZADO CLICKEABLE (SUMMARY) -->
+    <summary style="list-style: none; position: relative; cursor: pointer; text-align: center; padding: 10px 30px; outline: none;">
+      
       <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 10px;">
         Música &amp; Nocturnidad
       </span>
-      <h2 style="font-size: 2.1rem; color: #1b4332; margin: 0; font-weight: 800; line-height: 1.2;">
+      
+      <h2 style="font-size: 2.1rem; color: #1b4332; margin: 0 0 8px 0; font-weight: 800; line-height: 1.2;">
         Shows en Tapalqué
       </h2>
-      <p style="margin: 8px 0 0 0; font-size: 1.05rem; color: #4a5d54;">
+      
+      <p style="margin: 0 auto 14px auto; font-size: 1.05rem; color: #4a5d54;">
         Gastronomía, música en vivo y propuestas para disfrutar la noche
       </p>
-      <div style="width: 64px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 2px; margin-top: 14px;"></div>
-    </div>
+      
+      <!-- Rayita verde decorativa -->
+      <div style="width: 64px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 2px; margin: 0 auto;"></div>
 
-    <!-- DESPLEGABLE 1: LA CLANDESTINA -->
-    <details style="background: #f4f9f6; padding: 16px 20px; border-radius: 12px; border: 1px solid #d8e8df; margin-bottom: 16px;">
-      <summary style="cursor: pointer; font-weight: 700; color: #1b4332; font-size: 1.1rem;">
-        La Clandestina Resto Bar
-      </summary>
-      <div style="margin-top: 14px;">
-        <p style="color: #4a5d54; margin-top: 0;">Una propuesta gastronómica y musical con estilo, ideal para disfrutar de la noche en Tapalqué.</p>
-        <img src="actividades/show/clandestina.webp" alt="La Clandestina" style="width: 100%; max-height: 350px; object-fit: cover; border-radius: 12px; margin: 12px 0;" />
-        <p style="margin-bottom: 0;">
-          <a href="https://www.instagram.com/laclandestinagastronomia/" target="_blank" rel="noopener noreferrer" style="color: #2d6a4f; font-weight: 700; text-decoration: none;">
-            Seguí a La Clandestina en Instagram &rarr;
-          </a>
-        </p>
-      </div>
-    </details>
+      <!-- Flechita alineada a la derecha -->
+      <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #1b4332; font-size: 1.1rem; font-weight: 700; font-family: sans-serif;">
+        v
+      </span>
 
-    <!-- DESPLEGABLE 2: EL VIEJO CORREO -->
-    <details style="background: #f4f9f6; padding: 16px 20px; border-radius: 12px; border: 1px solid #d8e8df; margin-bottom: 0;">
-      <summary style="cursor: pointer; font-weight: 700; color: #1b4332; font-size: 1.1rem;">
-        El Viejo Correo Pub
-      </summary>
-      <div style="margin-top: 14px;">
-        <p style="color: #4a5d54; margin-top: 0;">Ambiente cálido con shows en vivo, ideal para compartir con amigos y disfrutar de una cerveza artesanal.</p>
-        <img src="actividades/show/viejocorreo.webp" alt="El Viejo Correo Pub" style="width: 100%; max-height: 350px; object-fit: cover; border-radius: 12px; margin: 12px 0;" />
-        <img src="actividades/show/pub.webp" alt="Interior del Pub" style="width: 100%; max-height: 350px; object-fit: cover; border-radius: 12px; margin: 12px 0;" />
-        <p style="margin-bottom: 0;">
-          <a href="https://www.instagram.com/elviejocorreo_tpq/" target="_blank" rel="noopener noreferrer" style="color: #2d6a4f; font-weight: 700; text-decoration: none;">
+    </summary>
+
+    <!-- CONTENIDO DESPLEGABLE EN 2 COLUMNAS -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 32px; padding-top: 24px; border-top: 1px solid #e2ece7;">
+
+      <!-- COLUMNA 1: EL VIEJO CORREO PUB -->
+      <div style="background: #f4f9f6; padding: 24px; border-radius: 16px; border: 1px solid #d8e8df; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h3 style="font-weight: 800; color: #1b4332; font-size: 1.3rem; margin: 0 0 10px 0;">
+            El Viejo Correo Pub
+          </h3>
+          <p style="color: #4a5d54; font-size: 0.95rem; line-height: 1.6; margin: 0 0 16px 0;">
+            Ambiente cálido con shows en vivo, ideal para compartir con amigos y disfrutar de una cerveza artesanal.
+          </p>
+          <img src="actividades/show/viejocorreo.webp" alt="El Viejo Correo Pub" style="width: 100%; height: auto; max-height: 450px; object-fit: contain; display: block; border-radius: 12px; margin-bottom: 12px;" />
+          
+        </div>
+        <p style="margin: 0;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #2d6a4f; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; text-decoration: none;">
             Seguí a El Viejo Correo en Instagram &rarr;
           </a>
         </p>
       </div>
-    </details>
 
-  </div>
+      <!-- COLUMNA 2: LA CLANDESTINA RESTO BAR -->
+      <div style="background: #f4f9f6; padding: 24px; border-radius: 16px; border: 1px solid #d8e8df; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h3 style="font-weight: 800; color: #1b4332; font-size: 1.3rem; margin: 0 0 10px 0;">
+            La Clandestina Resto Bar
+          </h3>
+          <p style="color: #4a5d54; font-size: 0.95rem; line-height: 1.6; margin: 0 0 16px 0;">
+            Una propuesta gastronómica y musical con estilo, ideal para disfrutar de la noche en Tapalqué.
+          </p>
+          <img src="actividades/show/clandestina.webp" alt="La Clandestina" style="width: 100%; height: auto; max-height: 450px; object-fit: contain; display: block; border-radius: 12px; margin-bottom: 16px;" />
+        </div>
+        <p style="margin: 0;">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #2d6a4f; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; text-decoration: none;">
+            Seguí a La Clandestina en Instagram &rarr;
+          </a>
+        </p>
+      </div>
+
+    </div>
+
+  </details>
 </section>
 
          <!-- MENÚ DESPLEGABLE: GASTRONOMÍA -->
