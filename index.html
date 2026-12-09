@@ -1959,7 +1959,6 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
 
   <!-- TARJETA PRINCIPAL -->
   <div class="tarjeta-tapalque" style="background: #ffffff; border-radius: 20px; box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08); border: 1px solid #e2ece7; overflow: hidden; padding: 36px;">
-        
 
     <!-- ENCABEZADO -->
     <div style="margin-bottom: 24px;">
@@ -1974,7 +1973,7 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
 
     <!-- CARRUSEL ACORDEÓN INTEGRADO -->
     <div style="display: flex; width: 100%; height: 360px; gap: 10px; margin: 0 0 28px 0; overflow: hidden;">
-      
+
       <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
         <img src="lugares de tapalque/pista/1.jpg" alt="Pista de la Salud 1" style="width: 100%; height: 100%; object-fit: cover; display: block;">
       </div>
@@ -1991,60 +1990,63 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
         <img src="lugares de tapalque/pista/4.jpg" alt="Pista de la Salud 4" style="width: 100%; height: 100%; object-fit: cover; display: block;">
       </div>
 
-      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
-        <img src="lugares de tapalque/pista/5.jpg" alt="Pista de la Salud 5" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-      </div>
-
     </div>
 
     <!-- INTRODUCCIÓN DESTACADA -->
-    <div style="background-color: #f4f9f6; border-left: 4px solid #2d6a4f; padding: 18px 22px; border-radius: 0 12px 12px 0; margin-bottom: 26px;">
+    <div style="background-color: #f4f9f6; border-left: 4px solid #2d6a4f; padding: 18px 22px; border-radius: 0 12px 12px 0; margin-bottom: 24px;">
       <p style="margin: 0; font-size: 1.05rem; line-height: 1.65; color: #1f2d27;">
         Los parques y espacios verdes de Tapalqué son puntos de encuentro indispensables para una vida saludable. Inaugurada en <strong>2017</strong>, la <strong>Pista de Salud Municipal</strong> nació para fomentar el ejercicio al aire libre, mejorar el bienestar físico y fortalecer la motivación y autoestima de vecinos y visitantes.
       </p>
     </div>
-  
-    <!-- BLOQUES DE HISTORIA Y VALOR COMUNITARIO -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;">
 
-      <!-- Tarjeta 1 -->
-      <div style="background: #fafcfb; border: 1px solid #e6efe9; border-radius: 14px; padding: 20px;">
-        <div style="font-size: 1.4rem; margin-bottom: 8px;">🏃‍♂️</div>
-        <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; color: #1b4332; font-weight: 700;">
-          Una "No Inauguración"
-        </h3>
-        <p style="margin: 0; font-size: 0.93rem; line-height: 1.55; color: #4a5550;">
-          Apenas se instalaron las máquinas, los vecinos comenzaron a usarlas espontáneamente. Por eso, en lugar de un acto formal, se celebró con una jornada deportivo-recreativa abierta a todo el público.
-        </p>
+    <!-- DESPLEGABLE DE HISTORIA Y VALOR COMUNITARIO -->
+    <details style="margin-top: 12px;">
+      <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; background-color: #e8f3ee; color: #1b4332; font-weight: 700; font-size: 0.95rem; padding: 10px 18px; border-radius: 10px; margin-bottom: 18px; user-select: none;">
+        <span>📖 Conocé su historia y valor comunitario</span>
+      </summary>
+
+      <!-- BLOQUES DE HISTORIA Y VALOR COMUNITARIO -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 8px;">
+
+        <!-- Tarjeta 1 -->
+        <div style="background: #fafcfb; border: 1px solid #e6efe9; border-radius: 14px; padding: 20px;">
+          <div style="font-size: 1.4rem; margin-bottom: 8px;">🏃‍♂️</div>
+          <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; color: #1b4332; font-weight: 700;">
+            Una "No Inauguración"
+          </h3>
+          <p style="margin: 0; font-size: 0.93rem; line-height: 1.55; color: #4a5550;">
+            Apenas se instalaron las máquinas, los vecinos comenzaron a usarlas espontáneamente. Por eso, en lugar de un acto formal, se celebró con una jornada deportivo-recreativa abierta a todo el público.
+          </p>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div style="background: #fafcfb; border: 1px solid #e6efe9; border-radius: 14px; padding: 20px;">
+          <div style="font-size: 1.4rem; margin-bottom: 8px;">❤️</div>
+          <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; color: #1b4332; font-weight: 700;">
+            Salud y Prevención
+          </h3>
+          <p style="margin: 0; font-size: 0.93rem; line-height: 1.55; color: #4a5550;">
+            El equipo de Atención Primaria de la Salud (APS) del Hospital Municipal acompañó el lanzamiento con controles de tensión arterial y chequeos preventivos, junto a profesores que enseñaron el uso correcto de cada estación.
+          </p>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div style="background: #fafcfb; border: 1px solid #e6efe9; border-radius: 14px; padding: 20px;">
+          <div style="font-size: 1.4rem; margin-bottom: 8px;">🤝</div>
+          <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; color: #1b4332; font-weight: 700;">
+            Punto de Encuentro Activo
+          </h3>
+          <p style="margin: 0; font-size: 0.93rem; line-height: 1.55; color: #4a5550;">
+            Con el aporte de estudiantes y docentes de Educación Física del <strong>ISFDyT Nº 91</strong>, hoy es el lugar elegido por clubes, atletas locales, la Secretaría de Deportes y familias de toda la ciudad.
+          </p>
+        </div>
+
       </div>
+    </details>
 
-      <!-- Tarjeta 2 -->
-      <div style="background: #fafcfb; border: 1px solid #e6efe9; border-radius: 14px; padding: 20px;">
-        <div style="font-size: 1.4rem; margin-bottom: 8px;">❤️</div>
-        <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; color: #1b4332; font-weight: 700;">
-          Salud y Prevención
-        </h3>
-        <p style="margin: 0; font-size: 0.93rem; line-height: 1.55; color: #4a5550;">
-          El equipo de Atención Primaria de la Salud (APS) del Hospital Municipal acompañó el lanzamiento con controles de tensión arterial y chequeos preventivos, junto a profesores que enseñaron el uso correcto de cada estación.
-        </p>
-      </div>
-
-      <!-- Tarjeta 3 -->
-      <div style="background: #fafcfb; border: 1px solid #e6efe9; border-radius: 14px; padding: 20px;">
-        <div style="font-size: 1.4rem; margin-bottom: 8px;">🤝</div>
-        <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; color: #1b4332; font-weight: 700;">
-          Punto de Encuentro Activo
-        </h3>
-        <p style="margin: 0; font-size: 0.93rem; line-height: 1.55; color: #4a5550;">
-          Con el aporte de estudiantes y docentes de Educación Física del <strong>ISFDyT Nº 91</strong>, hoy es el lugar elegido por clubes, atletas locales, la Secretaría de Deportes y familias de toda la ciudad.
-        </p>
-      </div>
-
-    </div>
   </div>
-  
-</section>
 
+</section>
 <!-- INICIO DE TODA LA SECCIÓN ARQUITECTURA MODERNA -->
 <section id="arquitectura-moderna" style="clear: both; display: block; width: 100%; max-width: 960px; margin: 50px auto; padding: 0 15px; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
 
