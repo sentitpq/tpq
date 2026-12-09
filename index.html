@@ -468,258 +468,770 @@
     </div>
   </div>
 </section>
+<style>
+  /* --- VARIABLES Y ESTILOS GENERALES COMPARTIDOS --- */
+  :root {
+    --color-primario: #06ccee;
+    --color-primario-oscuro: #049cb6;
+    --color-texto-titulo: #1a202c;
+    --color-texto-cuerpo: #4a5568;
+    --color-fondo-contenedor: #ffffff;
+    --color-fondo-tarjeta: #f8fafc;
+    --color-fondo-imagen: #f2f6f8;
+    --color-fondo-detalle: #edf2f7;
+    --color-borde: #e2e8f0;
+    --sombra-contenedor: 0 12px 30px -8px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
+    --sombra-tarjeta: 0 4px 14px rgba(0, 0, 0, 0.05);
+    --radio-contenedor: 16px;
+    --radio-tarjeta: 12px;
+  }
 
-<!-- 2. TARJETA DE INFORMACIÓN GENERAL (CON EL MISMO ESTILO DE TODA LA WEB) -->
+  /* Contenedor principal unificado para ambas secciones */
+  .tarjeta-tapalque {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 38px 32px;
+    background-color: var(--color-fondo-contenedor);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-contenedor);
+    box-shadow: var(--sombra-contenedor);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  /* Encabezados de sección */
+  .encabezado-seccion {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .info-pill {
+    display: inline-block;
+    background: #e0f7fc;
+    color: #006d84;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .encabezado-seccion h2 {
+    margin: 0;
+    font-size: 2.05rem;
+    font-weight: 800;
+    color: var(--color-texto-titulo);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .encabezado-seccion p {
+    margin: 8px auto 0;
+    color: var(--color-texto-cuerpo);
+    font-size: 1.02rem;
+  }
+
+  .linea-decorativa {
+    width: 64px;
+    height: 4px;
+    background-color: var(--color-primario);
+    margin: 14px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Botón unificado de Google Maps */
+  .btn-mapa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-primario);
+    color: #0b2e36;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 11px 20px;
+    border-radius: 8px;
+    margin-top: 6px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    box-shadow: 0 2px 6px rgba(6, 204, 238, 0.28);
+  }
+
+  .btn-mapa:hover {
+    background-color: var(--color-primario-oscuro);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  /* Desplegables unificados */
+  .desplegable-historia {
+    margin-top: 18px;
+    border-top: 1px solid var(--color-borde);
+    padding-top: 14px;
+  }
+
+  .desplegable-historia summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #006d84;
+    background-color: #f4fbfd;
+    border: 1px solid #d4eef5;
+    border-left: 4px solid var(--color-primario);
+    padding: 12px 16px;
+    border-radius: 8px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+  }
+
+  .desplegable-historia summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .desplegable-historia summary::after {
+    content: '+';
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--color-primario-oscuro);
+  }
+
+  .desplegable-historia[open] summary::after {
+    content: '−';
+  }
+
+  .desplegable-historia summary:hover {
+    background-color: #e6f7fb;
+  }
+
+  .detalles-info {
+    padding: 16px 10px 4px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--color-texto-cuerpo);
+  }
+
+  .detalles-info h4 {
+    color: #005b6e;
+    font-size: 0.98rem;
+    margin: 18px 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-left: 3px solid var(--color-primario);
+    padding-left: 10px;
+  }
+
+  .detalles-info h4:first-child {
+    margin-top: 0;
+  }
+
+  .detalles-info h5 {
+    color: #005b6e;
+    font-size: 0.92rem;
+    margin: 16px 0 6px 0;
+    text-transform: uppercase;
+  }
+
+  .detalles-info ul {
+    padding-left: 20px;
+    margin: 8px 0;
+  }
+
+  .detalles-info li {
+    margin-bottom: 5px;
+  }
+
+  /* =========================================================
+     ESTILOS ESPECÍFICOS: INFORMACIÓN GENERAL
+     ========================================================= */
+  .info-destacados {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .dato-chip {
+    background: #f4fbfd;
+    border: 1px solid #d4eef5;
+    border-radius: 10px;
+    padding: 12px 14px;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .dato-chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primario);
+  }
+
+  .dato-numero {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #006d84;
+  }
+
+  .dato-etiqueta {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--color-texto-cuerpo);
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .grid-info-general {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  .bloque-ubicacion h3 {
+    color: #006d84;
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+  }
+
+  .bloque-ubicacion p {
+    margin: 0 0 14px;
+    line-height: 1.6;
+    color: #334155;
+  }
+
+  .hito-historico {
+    position: relative;
+    padding-left: 14px;
+    border-left: 2px solid #99e3f2;
+    margin-bottom: 14px;
+  }
+
+  .hito-anio {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #006d84;
+    background: #e0f7fc;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+
+  .hito-historico p {
+    margin: 2px 0 0;
+  }
+
+  .enlace-oficial {
+    margin-top: 12px;
+  }
+
+  .enlace-oficial a {
+    color: #007791;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .enlace-oficial a:hover {
+    text-decoration: underline;
+  }
+
+  .mapa-card {
+    background: var(--color-fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--sombra-tarjeta);
+  }
+
+  .mapa-marco {
+    overflow: hidden;
+    background: #eef6f8;
+  }
+
+  .mapa-marco img.mi-imagen {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .mapa-card:hover .mapa-marco img.mi-imagen {
+    transform: scale(1.03);
+  }
+
+  .mapa-pie {
+    padding: 16px;
+    text-align: center;
+  }
+
+  .mapa-pie p {
+    margin: 0 0 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  /* =========================================================
+     ESTILOS ESPECÍFICOS: LUGARES HISTÓRICOS
+     ========================================================= */
+  .lista-lugares-apilados {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .card-lugar-apilada {
+    background-color: var(--color-fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+    padding: 26px;
+    box-shadow: var(--sombra-tarjeta);
+  }
+
+  .card-lugar-apilada h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.45rem;
+    color: var(--color-texto-titulo);
+    border-bottom: 2px solid var(--color-primario);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .ficha-superior {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .ficha-foto {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background-color: var(--color-fondo-imagen);
+    border-radius: 10px;
+    border: 1px solid var(--color-borde);
+    overflow: hidden;
+  }
+
+  .ficha-foto > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .ficha-texto p {
+    margin: 0 0 14px 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-texto-cuerpo);
+  }
+
+  /* Carrusel Pulpería */
+  .carrusel-pulperia {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .carrusel-pulperia::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carrusel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .carrusel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .btn-carrusel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(26, 32, 44, 0.7);
+    color: #ffffff;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: background-color 0.2s;
+  }
+
+  .btn-carrusel:hover {
+    background: var(--color-primario);
+  }
+
+  .btn-carrusel.prev {
+    left: 10px;
+  }
+
+  .btn-carrusel.next {
+    right: 10px;
+  }
+
+  .indicador-deslizar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #475569;
+    margin: 0;
+    padding: 5px;
+    background: rgba(233, 239, 242, 0.92);
+    pointer-events: none;
+  }
+
+  /* --- RESPONSIVO --- */
+  @media (max-width: 900px) {
+    .info-destacados {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-info-general {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .tarjeta-tapalque {
+      padding: 22px 16px;
+      margin: 16px;
+    }
+
+    .card-lugar-apilada {
+      padding: 18px;
+    }
+
+    .ficha-superior {
+      grid-template-columns: 1fr;
+    }
+
+    .ficha-foto {
+      height: 250px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .info-destacados {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- =========================================================
+     1. TARJETA DE INFORMACIÓN GENERAL
+     ========================================================= -->
 <section id="informacion" class="tarjeta-tapalque">
-  <h2>INFORMACIÓN GENERAL</h2>
+  <header class="encabezado-seccion">
+    <span class="info-pill">Partido de Tapalqué · Bs. As.</span>
+    <h2>INFORMACIÓN GENERAL</h2>
+    <p>Distancias, localidades, raíces en mapudungún y cómo llegar</p>
+    <div class="linea-decorativa"></div>
+  </header>
+
+  <!-- Datos rápidos de escaneo inmediato -->
+  <div class="info-destacados">
+    <div class="dato-chip">
+      <span class="dato-numero">268 km</span>
+      <span class="dato-etiqueta">de CABA</span>
+    </div>
+    <div class="dato-chip">
+      <span class="dato-numero">287 km</span>
+      <span class="dato-etiqueta">de La Plata</span>
+    </div>
+    <div class="dato-chip">
+      <span class="dato-numero">5 límites</span>
+      <span class="dato-etiqueta">Olavarría, Azul, Bolívar, Las Flores y Gral. Alvear</span>
+    </div>
+    <div class="dato-chip">
+      <span class="dato-numero">Localidades</span>
+      <span class="dato-etiqueta">Velloso, Crotto · Parajes Covello y Yerbas</span>
+    </div>
+  </div>
 
   <div class="grid-info-general">
-    
-    <!-- Columna izquierda: Datos esenciales visibles + desplegables de historia -->
+
+    <!-- Columna izquierda: Ubicación + desplegables -->
     <div class="info-columna-texto">
-      <h3 style="color: #006d84; margin-bottom: 6px;">📍 Ubicación</h3>
-      <p style="margin-bottom: 18px;">
-        El partido de Tapalqué se encuentra a <strong>268 km de la Ciudad de Buenos Aires</strong> y a <strong>287 km de La Plata</strong>. Comparte límites con Olavarría, Azul, Bolívar, Las Flores y General Alvear. Su cabecera es la ciudad de Tapalqué (donde se halla el Palacio Municipal), e incluye las localidades de Velloso y Crotto y los parajes rurales Covello y Yerbas.
-      </p>
+      <div class="bloque-ubicacion">
+        <h3>📍 Ubicación y localidades</h3>
+        <p>
+          El partido de Tapalqué se encuentra a <strong>268 km de la Ciudad de Buenos Aires</strong> y a <strong>287 km de La Plata</strong>. Comparte límites con Olavarría, Azul, Bolívar, Las Flores y General Alvear. Su cabecera es la <strong>ciudad de Tapalqué</strong> (donde se halla el Palacio Municipal), e incluye las localidades de <strong>Velloso</strong> y <strong>Crotto</strong> y los parajes rurales <strong>Covello</strong> y <strong>Yerbas</strong>.
+        </p>
+      </div>
 
       <!-- Sub-desplegable 1: Toponimia -->
-      <details class="desplegable-historia" style="margin-top: 10px;">
+      <details class="desplegable-historia">
         <summary>🌿 Toponimia: ¿Qué significa "Tapalqué"?</summary>
         <div class="detalles-info">
-          <p>El nombre "Tapalqué" (en realidad "Tapalquén", como el arroyo que cruza el paraje) significa en idioma mapudungún <strong>"agua con totoras"</strong> o <strong>"totoral"</strong>, en referencia a las totoras que abundan en sus márgenes.</p>
+          <p>
+            El nombre "Tapalqué" (en realidad <strong>"Tapalquén"</strong>, como el arroyo que cruza el paraje) significa en idioma mapudungún <strong>"agua con totoras"</strong> o <strong>"totoral"</strong>, en referencia a las totoras que abundan en sus márgenes.
+          </p>
         </div>
       </details>
 
       <!-- Sub-desplegable 2: Nuestra Historia -->
-      <details class="desplegable-historia" style="margin-top: 12px;">
+      <details class="desplegable-historia">
         <summary>📖 Nuestra Historia</summary>
         <div class="detalles-info">
-          <p>El 2 de marzo de 1855 el Gobernador Pastor Obligado dispuso por decreto, a solicitud de los vecinos del Cantón Tapalqué Viejo, el traslado del pequeño centro de población a las puntas del arroyo Tapalqué (Olavarría actual). En 1863 se intentó crear un nuevo poblado a pocos kilómetros del primitivo, sobre la misma margen del arroyo. El 7 de noviembre de 1863 el Gobernador Mariano Saavedra decretó su fundación en campos de propiedad pública denominados "Juarra".</p>
-          <p>Luego de la caída del gobierno de Rosas, Namuncurá organizó una sublevación general junto a Pincén, Baigorrita y Catriel. En octubre de 1855 atacaron el poblado en formación y obligaron a los vecinos a retirarse hacia Azul con 250 bajas.</p>
-          <p>Más tarde, el Ministro de Guerra Adolfo Alsina organizó la contraofensiva de 1876 y construyó en 1877 la Zanja de Alsina (374 km entre Carhué y Laguna del Monte), aliviando la situación de la frontera hasta la campaña de 1879.</p>
-          <p style="margin-top: 10px;">
-            <a href="https://www.municipiodetapalque.gob.ar/historia" target="_blank" style="color: #007791; font-weight: bold;">🔗 Leer reseña oficial: Historia... Tierra de Totoras</a>
+          <div class="hito-historico">
+            <span class="hito-anio">1855</span>
+            <p>El 2 de marzo el Gobernador Pastor Obligado dispuso por decreto, a solicitud de los vecinos del Cantón Tapalqué Viejo, el traslado del pequeño centro de población a las puntas del arroyo Tapalqué (Olavarría actual).</p>
+          </div>
+          <div class="hito-historico">
+            <span class="hito-anio">1863</span>
+            <p>Se intentó crear un nuevo poblado a pocos kilómetros del primitivo, sobre la misma margen del arroyo. El 7 de noviembre de 1863 el Gobernador Mariano Saavedra decretó su fundación en campos de propiedad pública denominados "Juarra".</p>
+          </div>
+          <div class="hito-historico">
+            <span class="hito-anio">1855 – 1879</span>
+            <p>Luego de la caída del gobierno de Rosas, Namuncurá organizó una sublevación general junto a Pincén, Baigorrita y Catriel. En octubre de 1855 atacaron el poblado en formación y obligaron a los vecinos a retirarse hacia Azul con 250 bajas. Más tarde, el Ministro de Guerra Adolfo Alsina organizó la contraofensiva de 1876 y construyó en 1877 la Zanja de Alsina (374 km entre Carhué y Laguna del Monte), aliviando la situación de la frontera hasta la campaña de 1879.</p>
+          </div>
+          <p class="enlace-oficial">
+            <a href="https://www.municipiodetapalque.gob.ar/historia" target="_blank" rel="noopener noreferrer">
+              🔗 Leer reseña oficial: Historia... Tierra de Totoras
+            </a>
           </p>
         </div>
       </details>
     </div>
 
- <!-- Columna derecha: Mapa y botón de cómo llegar -->
-<div id="como-llegar" class="info-columna-mapa">
-  <div class="mapa">
-    <img src="mapa/mapa.webp" alt="Mapa de ubicación en Tapalqué" class="mi-imagen">
-    <p>Ubicación en la Provincia de Buenos Aires</p>
-  </div>
-  <a href="https://maps.app.goo.gl/16CiX9FLBmGQzkBn6" target="_blank" class="btn-mapa">
-    🗺️ Cómo llegar en Google Maps
-  </a>
-</div>
+    <!-- Columna derecha: Mapa y botón de cómo llegar -->
+    <div id="como-llegar" class="info-columna-mapa">
+      <div class="mapa-card">
+        <div class="mapa-marco">
+          <img src="mapa/mapa.webp" alt="Mapa de ubicación en Tapalqué" class="mi-imagen">
+        </div>
+        <div class="mapa-pie">
+          <p>Ubicación en la Provincia de Buenos Aires</p>
+          <a href="https://maps.app.goo.gl/16CiX9FLBmGQzkBn6" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+            🗺️ Cómo llegar en Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
 
   </div>
 </section>
 
-
-<style>
-  /* Diseño de 2 columnas (foto a la izquierda, texto a la derecha) */
-  .ficha-superior {
-    display: flex;
-    flex-wrap: wrap; /* En celular se pone uno debajo del otro */
-    gap: 25px;
-    align-items: center;
-    margin-top: 20px;
-  }
-
-  .ficha-foto {
-    flex: 1 1 320px; /* Ocupa aprox. la mitad del ancho */
-    max-width: 420px; /* Límite para que nunca quede gigante */
-    margin: 0 auto;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    background: #fff;
-  }
-
-.ficha-foto img {
-    width: 100%;
-    height: auto; /* Muestra la foto del Cantón 100% ENTERA sin recortar */
-    display: block;
-  }
-  .ficha-texto {
-    flex: 1 1 300px; /* Ocupa el resto del espacio a la derecha */
-  }
-
-  /* Botón moderno para Google Maps */
-  .btn-mapa {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 10px 18px;
-    background-color: #06ccee;
-    color: #0b2e36;
-    font-weight: bold;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: background 0.2s, transform 0.1s;
-    box-shadow: 0 2px 6px rgba(6, 204, 238, 0.3);
-  }
-
-  .btn-mapa:hover {
-    background-color: #05b3d1;
-    transform: translateY(-1px);
-  }
-
-  /* Desplegable elegante */
-  .desplegable-historia {
-    margin-top: 25px;
-    background: #f4fbfd;
-    padding: 16px 20px;
-    border-radius: 10px;
-    border-left: 4px solid #06ccee;
-  }
-
-  .desplegable-historia summary {
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1.05rem;
-    color: #006d84;
-  }
-
-  .desplegable-historia .detalles-info {
-    margin-top: 15px;
-    line-height: 1.6;
-    color: #333;
-  }
-
-  .desplegable-historia h3, .desplegable-historia h4 {
-    color: #005b6e;
-    margin-top: 18px;
-    margin-bottom: 6px;
-  }
-</style>
-
-<!-- SECCIÓN 2: ATRACTIVOS - LUGARES HISTÓRICOS -->
+<!-- =========================================================
+     2. SECCIÓN: ATRACTIVOS - LUGARES HISTÓRICOS
+     ========================================================= -->
 <section id="lugares-historicos" class="tarjeta-tapalque">
 
-  <!-- ENCABEZADO PRINCIPAL DE LA SECCIÓN -->
-  <div style="text-align: center; margin-bottom: 30px;">
-    <h1 style="margin: 0; font-size: 2rem; color: #222; letter-spacing: 1px;">LUGARES HISTÓRICOS</h1>
-    <p style="margin: 8px 0 0; color: #666; font-size: 1rem;">Patrimonio cultural y raíces del Partido de Tapalqué</p>
+  <header class="encabezado-seccion">
+    <h2>Lugares Históricos</h2>
+    <p>Patrimonio cultural y raíces del Partido de Tapalqué</p>
+    <div class="linea-decorativa"></div>
+  </header>
+
+  <div class="lista-lugares-apilados">
+
+    <!-- TARJETA 1: CANTÓN TAPALQUÉ VIEJO -->
+    <article class="card-lugar-apilada">
+      <h3>Cantón Tapalqué Viejo</h3>
+
+      <div class="ficha-superior">
+        <div class="ficha-foto">
+          <img src="lugares de tapalque/canton/canton1.webp"
+               alt="Cantón Tapalqué Viejo"
+               loading="lazy">
+        </div>
+
+        <div class="ficha-texto">
+          <p>
+            Lugar donde se encontraba el fuerte más importante en la
+            <strong>Línea de Frontera Sur</strong>.
+          </p>
+
+          <p>
+            Fue habitado permanentemente desde 1831 hasta 1855,
+            cuando se decidió trasladar la población y fundar el
+            Nuevo Fortín Tapalqué, a 17 kilómetros al norte,
+            donde actualmente se halla la ciudad.
+          </p>
+
+          <a href="https://www.google.com/maps/place/Cant%C3%B3n+Tapalqu%C3%A9+Viejo/data=!4m2!3m1!1s0x0:0x77f8b930b28bb054?sa=X&ved=1t:2428&ictx=111"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-mapa">
+            📍 Cómo llegar en Google Maps
+          </a>
+        </div>
+      </div>
+
+      <!-- DESPLEGABLE HISTORIA CANTÓN -->
+      <details class="desplegable-historia">
+        <summary>📖 ¿Querés conocer más sobre la historia de Tapalqué Viejo?</summary>
+
+        <div class="detalles-info">
+          <h4>Ubicación</h4>
+          <p>
+            El sitio histórico y arqueológico Cantón Tapalqué Viejo o
+            Guardia del Tapalqué, está ubicado en la estancia
+            “La María”, establecimiento ganadero de 2250 hectáreas,
+            propiedad de la entidad benéfica "Patronato de la Infancia",
+            en el Partido de Tapalqué (Provincia de Buenos Aires, Argentina).
+          </p>
+
+          <h4>Historia del Cantón Tapalqué Viejo</h4>
+          <p>
+            La Historia destaca al Cantón Tapalqué Viejo por dos batallas:
+            la de octubre de 1836, un enfrentamiento entre vorogas,
+            indígenas provenientes de Chile, y tropas acantonadas,
+            y la de 1839, un ataque al cantón ejecutado por Calfucurá.
+          </p>
+
+          <p>
+            Fue una fortificación del período preformativo del Estado
+            argentino y conformó la denominada “Línea de Fuertes y
+            Fortines de la Frontera Sur de la Provincia de Buenos Aires”.
+          </p>
+
+          <p>
+            Fue declarado Lugar Histórico por la Comisión Nacional de
+            Lugares Históricos. Fue fundado en noviembre de 1831 por
+            el gobernador Juan Manuel de Rosas, en tierras otorgadas
+            al Gral. Marcos Balcarce.
+          </p>
+
+          <h4>La identidad local, ganadería y agricultura como legado</h4>
+          <p>
+            El Cantón Tapalqué no se limitó a la ocupación del espacio
+            de la fortificación, sino que abarcó un área común para el
+            desarrollo de actividades de sociedades. La investigación
+            en el Cantón Tapalqué Viejo aborda el estudio de dicha
+            interacción, la del pasado y la del presente.
+          </p>
+
+          <p>
+            El recurso agrícola estuvo influenciado por la cultura de
+            los pueblos originarios. Se cultivaban hortalizas, frutas,
+            y se criaban animales de todo tipo. Este lugar histórico
+            permite conocer nuestro legado cultural, cómo la agricultura
+            y la ganadería ofrecieron un recurso vital para la permanencia
+            y desarrollo del asentamiento.
+          </p>
+
+          <h5>Investigación Arqueológica</h5>
+          <p>
+            Se llevó a cabo un Proyecto de Investigación Arqueológico,
+            con el cual se pudo recopilar información sobre la vida
+            en el fuerte. Las investigaciones muestran evidencia de
+            producción ganadera. Según el modelo de tipo
+            probabilístico-estratificado, los estratos considerados
+            fueron los siguientes:
+          </p>
+
+          <ul>
+            <li>Áreas de basural.</li>
+            <li>Áreas de elevaciones o montículos.</li>
+            <li>Áreas de zanjas.</li>
+            <li>Áreas de potreros y/o quintas.</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+
+    <!-- TARJETA 2: PULPERÍA SAN GERVASIO -->
+    <article class="card-lugar-apilada">
+      <h3>Pulpería San Gervasio</h3>
+
+      <div class="ficha-superior">
+        <div class="ficha-foto">
+          <button type="button" class="btn-carrusel prev" aria-label="Foto anterior" onclick="moverCarrusel(-1)">&#10094;</button>
+
+          <div class="carrusel-pulperia" id="carruselPulperia">
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia1.webp" alt="Pulpería San Gervasio" loading="lazy">
+            </div>
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia02.webp" alt="Pulpería 2" loading="lazy">
+            </div>
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia 01.webp" alt="Pulpería 1" loading="lazy">
+            </div>
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia3.webp" alt="Pulpería 4" loading="lazy">
+            </div>
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia4.webp" alt="Pulpería 5" loading="lazy">
+            </div>
+          </div>
+
+          <button type="button" class="btn-carrusel next" aria-label="Foto siguiente" onclick="moverCarrusel(1)">&#10095;</button>
+          <p class="indicador-deslizar">↔ Usá las flechas o deslizá para ver más ↔</p>
+        </div>
+
+        <div class="ficha-texto">
+          <p>
+            Antigua posta fundacional de <strong>1850</strong> ubicada en el paraje Campodónico, sobre la Ruta Provincial 50.
+          </p>
+
+          <p>
+            Conservada intacta en plena llanura pampeana, permite viajar al pasado, disfrutar de picadas criollas, artesanías regionales y conocer la historia viva del límite entre Tapalqué y Azul.
+          </p>
+
+          <a href="https://www.google.com/maps/place/Pulper%C3%ADa+San+Gervasio/data=!4m2!3m1!1s0x0:0x9d6a8ed5757e86f7?sa=X&ved=1t:2428&ictx=111"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-mapa">
+            📍 Cómo llegar en Google Maps
+          </a>
+        </div>
+      </div>
+
+      <!-- DESPLEGABLE HISTORIA PULPERÍA -->
+      <details class="desplegable-historia">
+        <summary>📖 ¿Querés conocer más sobre la historia de la Pulpería?</summary>
+
+        <div class="detalles-info">
+          <h4>Historia</h4>
+          <p>
+            El lugar fue una posta a la que en carretas, diligencias y carros, llegaban los hombres y los materiales con los que rehicieron el pueblo en su ubicación actual.
+          </p>
+          <p>
+            Fundada alrededor del año 1850, se conserva intacta y forma parte del patrimonio histórico de la zona.
+          </p>
+          <p>
+            Ubicada en el paraje Campodónico, sobre la Ruta Provincial 50 y en el límite entre los partidos de Azul y Tapalqué, ofrece un atractivo viaje al pasado donde, además de observar la flora y fauna autóctona, se puede recorrer un comercio repleto de tradiciones.
+          </p>
+        </div>
+      </details>
+    </article>
+
   </div>
 
-  <!-- TARJETA 1: CANTÓN TAPALQUÉ VIEJO -->
-  <article style="margin-bottom: 35px;">
-    <h2 style="margin: 0; color: #1a1a1a; border-bottom: 2px solid #06ccee; padding-bottom: 10px;">CANTÓN TAPALQUÉ VIEJO</h2>
-
-    <!-- Foto a la izquierda + Resumen y botón a la derecha -->
-    <div class="ficha-superior">
-      <div class="ficha-foto">
-        <img src="lugares de tapalque/canton/canton1.webp" alt="Cantón Tapalqué Viejo">
-      </div>
-
-      <div class="ficha-texto">
-        <p style="margin-top: 0; font-size: 1.05rem; line-height: 1.5; color: #333;">
-          Lugar donde se encontraba el fuerte más importante en la <strong>Línea de Frontera Sur</strong>.
-        </p>
-        <p style="line-height: 1.5; color: #444;">
-          Fue habitado permanentemente desde 1831 hasta 1855, cuando se decidió trasladar la población y fundar el Nuevo Fortín Tapalqué, a 17 kilómetros al norte, donde actualmente se halla la ciudad.
-        </p>
-        <a href="https://www.google.com/maps/place/Cant%C3%B3n+Tapalqu%C3%A9+Viejo/data=!4m2!3m1!1s0x0:0x77f8b930b28bb054?sa=X&ved=1t:2428&ictx=111" target="_blank" class="btn-mapa">
-          📍 Cómo llegar en Google Maps
-        </a>
-      </div>
-    </div>
-
-    <!-- Desplegable con la historia completa -->
-    <details class="desplegable-historia">
-      <summary>📖 ¿Querés conocer más sobre la historia de Tapalqué Viejo?</summary>
-      
-      <div class="detalles-info">
-        <h3>UBICACIÓN</h3>
-        <p>El sitio histórico y arqueológico Cantón Tapalqué Viejo o Guardia del Tapalqué, está ubicado en la estancia “La María”, establecimiento ganadero de 2250 hectáreas, propiedad de la entidad benéfica "Patronato de la Infancia", en el Partido de Tapalqué (Provincia de Buenos Aires, Argentina).</p>
-        
-        <h3>HISTORIA DEL CANTÓN TAPALQUÉ VIEJO</h3>
-        <p>La Historia destaca al Cantón Tapalqué Viejo por dos batallas: la de octubre de 1836, un enfrentamiento entre vorogas, indígenas provenientes de Chile, y tropas acantonadas, y la de 1839, un ataque al cantón ejecutado por Calfucurá.</p>  
-        <p>Fue una fortificación del período preformativo del Estado argentino y conformó la denominada “Línea de Fuertes y Fortines de la Frontera Sur de la Provincia de Buenos Aires”.</p>
-        <p>Fue declarado Lugar Histórico por la Comisión Nacional de Lugares Históricos. Fue fundado en noviembre de 1831 por el gobernador Juan Manuel de Rosas, en tierras otorgadas al Gral. Marcos Balcarce.</p>
-        
-        <h3>LA IDENTIDAD LOCAL, GANADERÍA Y AGRICULTURA COMO LEGADO</h3>
-        <p>El Cantón Tapalqué no se limitó a la ocupación del espacio de la fortificación, sino que abarcó un área común para el desarrollo de actividades de sociedades. La investigación en el Cantón Tapalqué Viejo aborda el estudio de dicha interacción, la del pasado y la del presente.</p>
-        <p>El recurso agrícola estuvo influenciado por la cultura de los pueblos originarios. Se cultivaban hortalizas, frutas, y se criaban animales de todo tipo. Este lugar histórico permite conocer nuestro legado cultural, cómo la agricultura y la ganadería ofrecieron un recurso vital para la permanencia y desarrollo del asentamiento.</p>
-        
-        <h4>INVESTIGACIÓN ARQUEOLÓGICA</h4>
-        <p>Se llevó a cabo un Proyecto de Investigación Arqueológico, con el cual se pudo recopilar información sobre la vida en el fuerte. Las investigaciones muestran evidencia de producción ganadera. Según el modelo de tipo probabilístico-estratificado, los estratos considerados fueron los siguientes:</p>
-        <ul>
-          <li>Áreas de basural.</li>
-          <li>Áreas de elevaciones o montículos.</li>
-          <li>Áreas de zanjas.</li>
-          <li>Áreas de potreros y/o quintas.</li>
-        </ul>
-      </div>
-    </details>
-
-  </article>
-
-  <!-- TARJETA 2: PULPERÍA SAN GERVASIO -->
-  <article style="background: #ffffff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.12); margin-bottom: 35px;">
-    
-    <h2 style="margin: 0; color: #1a1a1a; border-bottom: 2px solid #06ccee; padding-bottom: 10px;">PULPERÍA SAN GERVASIO</h2>
-
-    <!-- Carrusel a la izquierda + Resumen y botón a la derecha -->
-    <div class="ficha-superior">
-      <div class="ficha-foto">
-        <div style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; background: #f2f6f8;">
-          
-          <div style="flex: 0 0 100%; scroll-snap-align: start; height: 320px; display: flex; align-items: center; justify-content: center;">
-            <img src="lugares de tapalque/pulperia/pulperia1.webp" alt="Pulpería San Gervasio" style="width: 100%; height: 100%; object-fit: contain; display: block;">
-          </div>
-          
-          <div style="flex: 0 0 100%; scroll-snap-align: start; height: 320px; display: flex; align-items: center; justify-content: center;">
-            <img src="lugares de tapalque/pulperia/pulperia02.webp" alt="Pulpería 2" style="width: 100%; height: 100%; object-fit: contain; display: block;">
-          </div>
-          
-          <div style="flex: 0 0 100%; scroll-snap-align: start; height: 320px; display: flex; align-items: center; justify-content: center;">
-            <img src="lugares de tapalque/pulperia/pulperia 01.webp" alt="Pulpería 1" style="width: 100%; height: 100%; object-fit: contain; display: block;">
-          </div>
-          
-          <div style="flex: 0 0 100%; scroll-snap-align: start; height: 320px; display: flex; align-items: center; justify-content: center;">
-            <img src="lugares de tapalque/pulperia/pulperia3.webp" alt="Pulpería 4" style="width: 100%; height: 100%; object-fit: contain; display: block;">
-          </div>
-          
-          <div style="flex: 0 0 100%; scroll-snap-align: start; height: 320px; display: flex; align-items: center; justify-content: center;">
-            <img src="lugares de tapalque/pulperia/pulperia4.webp" alt="Pulpería 5" style="width: 100%; height: 100%; object-fit: contain; display: block;">
-          </div>
-
-        </div>
-        <p style="text-align: center; font-size: 0.8rem; color: #555; margin: 0; padding: 6px; background: #e9eff2;">↔ Deslizá la foto para ver más ↔</p>
-      </div>
-
-
-      <div class="ficha-texto">
-        <p style="margin-top: 0; font-size: 1.05rem; line-height: 1.5; color: #333;">
-          Antigua posta fundacional de <strong>1850</strong> ubicada en el paraje Campodónico, sobre la Ruta Provincial 50.
-        </p>
-        <p style="line-height: 1.5; color: #444;">
-          Conservada intacta en plena llanura pampeana, permite viajar al pasado, disfrutar de picadas criollas, artesanías regionales y conocer la historia viva del límite entre Tapalqué y Azul.
-        </p>
-        <a href="https://www.google.com/maps/place/Pulper%C3%ADa+San+Gervasio/data=!4m2!3m1!1s0x0:0x9d6a8ed5757e86f7?sa=X&ved=1t:2428&ictx=111" target="_blank" class="btn-mapa">
-          📍 Cómo llegar en Google Maps
-        </a>
-      </div>
-    </div>
-
-    <!-- Desplegable con la historia completa -->
-    <details class="desplegable-historia">
-      <summary>📖 ¿Querés conocer más sobre la historia de la Pulpería?</summary>
-      <div class="detalles-info">
-        <h3>HISTORIA</h3>
-        <p>El lugar fue una posta a la que en carretas, diligencias y carros, llegaban los hombres y los materiales con los que rehicieron el pueblo en su ubicación actual.</p>
-        <p>Fundada alrededor del año 1850, se conserva intacta y forma parte del patrimonio histórico de la zona.</p>
-        <p>Ubicada en el paraje Campodónico, sobre la Ruta Provincial 50 y en el límite entre los partidos de Azul y Tapalqué, ofrece un atractivo viaje al pasado donde, además de observar la flora y fauna autóctona, se puede recorrer un comercio repleto de tradiciones.</p>
-      </div>
-    </details>
-
-  </article>
-
 </section>
+
 
 <!-- ESTILOS UNIFICADOS PARA EL CARRUSEL Y LOS ACORDEONES -->
 <style>
