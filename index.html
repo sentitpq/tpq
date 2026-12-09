@@ -2356,36 +2356,102 @@
 
   </div>
 </section>
-                         <!-- SECCIÓN: GASTRONOMÍA -->
-<section id="gastronomia" class="seccion-lugares" style="clear: both; width: 100%; max-width: 960px; margin: 50px auto; padding: 0 15px; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
+      <!-- MENÚ DESPLEGABLE: GASTRONOMÍA -->
+<details id="gastronomia" style="
+  background:#ffffff;
+  border:1px solid #e2ece7;
+  border-radius:20px;
+  margin:25px 0;
+  box-shadow:0 12px 35px rgba(27,67,50,0.08);
+  overflow:hidden;
+">
 
-  <!-- TARJETA CONTENEDORA PRINCIPAL -->
-  <div style="background: #ffffff; border-radius: 20px; box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08); border: 1px solid #e2ece7; overflow: hidden; padding: 36px;">
+  <!-- ENCABEZADO QUE SE DESPLIEGA -->
+  <summary style="
+    cursor:pointer;
+    padding:30px 25px;
+    list-style-position:inside;
+    background:#ffffff;
+  ">
 
-    <!-- ENCABEZADO -->
-    <div class="encabezado-seccion" style="margin-bottom: 32px;">
-      <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 10px;">
+    <div style="text-align:center;">
+
+      <span style="
+        display:inline-block;
+        background:#e8f3ee;
+        color:#2d6a4f;
+        font-size:0.75rem;
+        font-weight:700;
+        text-transform:uppercase;
+        letter-spacing:1.4px;
+        padding:6px 14px;
+        border-radius:50px;
+        margin-bottom:10px;
+      ">
         Sabores locales
       </span>
-      <h2 style="font-size: 2.1rem; color: #1b4332; margin: 0; font-weight: 800; line-height: 1.2;">
+
+      <h2 style="
+        font-size:2.1rem;
+        color:#1b4332;
+        margin:0;
+        font-weight:800;
+        line-height:1.2;
+      ">
         Gastronomía Tradicional
       </h2>
-      <p style="margin: 8px 0 0 0; font-size: 1.05rem; color: #4a5d54;">
+
+      <p style="
+        margin:8px 0 0;
+        font-size:1.05rem;
+        color:#4a5d54;
+      ">
         Disfrutá los sabores regionales y la cocina típica de Tapalqué
       </p>
-      <div style="width: 64px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 2px; margin-top: 14px;"></div>
-    </div>
 
-    <!-- ========================================== -->
-    <!-- BLOQUE 1: RESTAURANTES, BODEGONES Y PARRILLAS -->
-    <!-- ========================================== -->
-    <h3 style="font-size: 1.35rem; color: #1b4332; margin: 0 0 20px 0; font-weight: 700;">
+      <!-- LÍNEA DECORATIVA VERDE -->
+      <div style="
+        width:64px;
+        height:4px;
+        background:linear-gradient(90deg,#2d6a4f,#74c69d);
+        border-radius:2px;
+        margin:18px auto 0;
+      "></div>
+
+    </div>
+  </summary>
+
+  <!-- CONTENIDO DESPLEGABLE -->
+  <div style="padding:10px 25px 30px;">
+
+    <p style="
+      text-align:center;
+      color:#2d6a4f;
+      margin:10px 0 25px;
+    ">
+      Descubrí los sabores, restaurantes y propuestas gastronómicas
+      que ofrece nuestra ciudad.
+    </p>
+
+    <h3 style="
+      font-size:1.35rem;
+      color:#1b4332;
+      margin:0 0 20px;
+      font-weight:700;
+    ">
       🍽️ Restaurantes, Bodegones y Parrillas
     </h3>
 
-    <div style="display: flex; flex-direction: column; gap: 26px; margin-bottom: 40px;">
+    <!-- AQUÍ COMIENZAN LAS TRES COLUMNAS -->
+    <div style="
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:22px;
+      align-items:stretch;
+    ">
 
-      <!-- TARJETA 1: BODEGÓN 1887 -->
+    <!-- AQUÍ PEGÁS LAS TRES TARJETAS GASTRONÓMICAS -->
+<!-- TARJETA 1: BODEGÓN 1887 -->
       <article style="background: #f4f9f6; border: 1px solid #d8e8df; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(27, 67, 50, 0.04);">
         
         <div style="padding: 20px 20px 0 20px; text-align: center;">
@@ -2422,7 +2488,11 @@
 
           <div style="padding-top: 16px; border-top: 1px solid #d8e8df; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
             <a href="tel:2281313062" style="font-size: 0.95rem; color: #1b4332; text-decoration: none; font-weight: 600;">
-              📞 Delivery y reservas: 2281 313062
+              📞 Delivery y reservas: 2281 313062- Restaurante & Bodegón
+              <ul>🕰️jue y vie: cena
+🕰️sáb: almuerzo y cena
+🕰️dom: almuerzo
+</ul>
             </a>
             <a href="https://www.instagram.com/bodegon1887/" target="_blank" rel="noopener noreferrer"
                style="display: inline-flex; align-items: center; gap: 6px; background-color: #2d6a4f; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 10px 20px; border-radius: 50px;">
@@ -2458,18 +2528,28 @@
             Parrilla y resto bar con opciones como:
           </p>
 
-          <ul style="margin: 0 0 20px 0; padding-left: 20px; font-size: 0.94rem; color: #2d3b34; line-height: 1.65;">
-            <li>Picadas</li>
-            <li>Parrilladas, chinchulines, mollejas y chorizos</li>
-            <li>Asados: pollo, cordero, cerdo y ternera</li>
-            <li>Hamburguesas de carne y veggie</li>
-            <li>Guarnición: papas fritas y ensalada</li>
-            <li>Postres: flan, queso y dulce</li>
-          </ul>
+<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;">
+
+  <span style="background:#ffffff; border:1px solid #cfe3d8; color:#1f2d27; font-size:0.85rem; padding:5px 12px; border-radius:8px;">Picadas</span>
+
+  <span style="background:#ffffff; border:1px solid #cfe3d8; color:#1f2d27; font-size:0.85rem; padding:5px 12px; border-radius:8px;">Parrilladas</span>
+
+  <span style="background:#ffffff; border:1px solid #cfe3d8; color:#1f2d27; font-size:0.85rem; padding:5px 12px; border-radius:8px;">Chinchulines, mollejas y chorizos</span>
+
+  <span style="background:#ffffff; border:1px solid #cfe3d8; color:#1f2d27; font-size:0.85rem; padding:5px 12px; border-radius:8px;">Asados: pollo, cordero, cerdo y ternera</span>
+
+  <span style="background:#ffffff; border:1px solid #cfe3d8; color:#1f2d27; font-size:0.85rem; padding:5px 12px; border-radius:8px;">Hamburguesas de carne y veggie</span>
+
+  <span style="background:#ffffff; border:1px solid #cfe3d8; color:#1f2d27; font-size:0.85rem; padding:5px 12px; border-radius:8px;">Papas fritas y ensaladas</span>
+
+  <span style="background:#ffffff; border:1px solid #cfe3d8; color:#1f2d27; font-size:0.85rem; padding:5px 12px; border-radius:8px;">Flan, queso y dulce</span>
+
+</div>
 
           <div style="padding-top: 16px; border-top: 1px solid #d8e8df; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
             <a href="tel:2281597414" style="font-size: 0.95rem; color: #1b4332; text-decoration: none; font-weight: 600;">
-              📞 Delivery y reservas: 2281 597414
+              📞 Delivery y reservas: 2281 597414-
+              <ul>🕰️Abierto sabados a la noche y domingos a mediodía.</ul> 
             </a>
             <a href="https://www.instagram.com/parrillalodelpelado/" target="_blank" rel="noopener noreferrer"
                style="display: inline-flex; align-items: center; gap: 6px; background-color: #2d6a4f; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 10px 20px; border-radius: 50px;">
@@ -2481,113 +2561,239 @@
 
     </div>
 
-<!-- ========================================== -->
-<!-- BLOQUE 2: MERIENDAS Y CAFETERÍA            -->
-<!-- ========================================== -->
-<h3 style="font-size: 1.35rem; color: #1b4332; margin: 0 0 20px 0; font-weight: 700; padding-top: 28px; border-top: 1px solid #e2ece7;">
-  ☕ Meriendas, Cafetería y Casas de Té
-</h3>
-
-<div style="display: flex; flex-direction: column; gap: 26px;">
-
-  <!-- TARJETA 3: UN LUGAR LLAMADO TAPALQUÉ -->
-  <article style="width: 100%; box-sizing: border-box; background: #f4f9f6; border: 1px solid #d8e8df; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(27, 67, 50, 0.04);">
-    
-    <div style="padding: 20px 20px 0 20px;">
-      <img src="actividades/gastronomia/casa de te/casadete.jpg" alt="Salón de té Un Lugar Llamado Tapalqué"
-           style="width: 100%; height: 260px; object-fit: cover; border-radius: 12px; display: block;">
-    </div>
-
-    <div style="padding: 24px;">
-      <span style="display: inline-block; background: #e8f3ee; color: #2d6a4f; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 10px; border-radius: 50px; margin-bottom: 8px;">
-        Salón de Té &amp; Cafetería
-      </span>
-      <h4 style="margin: 0 0 8px 0; font-size: 1.4rem; color: #1b4332; font-weight: 800;">
-        Un Lugar Llamado Tapalqué
-      </h4>
-
-      <a href="https://google.com.ar"
-         target="_blank" rel="noopener noreferrer"
-         style="display: inline-block; color: #2d6a4f; font-size: 0.95rem; font-weight: 600; text-decoration: none; margin-bottom: 14px;">
-        📍 Adolfo Gómez 152, esq. Av. 9 de Julio (Ver en mapa)
-      </a>
-
-      <p style="margin: 0 0 10px 0; font-size: 0.98rem; color: #2d3b34; font-style: italic;">
-        "Una taza de té como punto de encuentro para charlas infinitas."
-      </p>
-
-      <ul style="margin: 0 0 18px 0; padding-left: 20px; font-size: 0.94rem; color: #2d3b34; line-height: 1.65;">
-        <li><strong>Pastelería artesanal:</strong> cheesecakes, brownies, cookies, carrot cake, croissants y macarons.</li>
-        <li><strong>Infusiones y bebidas:</strong> variedad de tés en hebras, café, jugos e infusiones naturales.</li>
-      </ul>
-
-      <div style="background: #e8f3ee; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.92rem; color: #1b4332;">
-        🕒 <strong>Días y horarios:</strong> Jueves a domingo, de 8:00 a 11:00 hs y de 16:00 a 20:00 hs.
-      </div>
-
-      <div style="padding-top: 16px; border-top: 1px solid #d8e8df; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
-        <a href="tel:2281505972" style="font-size: 0.95rem; color: #1b4332; text-decoration: none; font-weight: 600;">
-          📞 Teléfono / WhatsApp: 2281 505972
-        </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-           style="display: inline-flex; align-items: center; gap: 6px; background-color: #2d6a4f; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 10px 20px; border-radius: 50px;">
-          📷 Instagram: @unlugarllamadotpq
-        </a>
-      </div>
-    </div>
-  </article>
-
-  <!-- TARJETA 4: DON CHITO CAFÉ (MISMA DIMENSIÓN EXACTA) -->
-  <article style="width: 100%; box-sizing: border-box; background: #f4f9f6; border: 1px solid #d8e8df; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(27, 67, 50, 0.04);">
-    
-<div style="padding: 20px 20px 0 20px;">
-  <div style="width: 100%; height: 260px; background-color: #e8f3ee; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-    <img src="actividades/gastronomia/don chito/bandadonchito.webp" alt="Cafetería: Don Chito Café"
-         style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;">
-  </div>
+<!-- CIERRE DEL CONTENEDOR DE RESTAURANTES -->
 </div>
 
-    <div style="padding: 24px;">
-      <span style="display: inline-block; background: #e8f3ee; color: #2d6a4f; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 10px; border-radius: 50px; margin-bottom: 8px;">
-        Cafetería &amp; Pastelería
-      </span>
-      <h4 style="margin: 0 0 8px 0; font-size: 1.4rem; color: #1b4332; font-weight: 800;">
-        Don Chito Café
-      </h4>
+<!-- ========================================== -->
+<!-- BLOQUE 2: MERIENDAS Y CAFETERÍAS           -->
+<!-- ========================================== -->
 
-      <a href="https://google.com.ar"
-         target="_blank" rel="noopener noreferrer"
-         style="display: inline-block; color: #2d6a4f; font-size: 0.95rem; font-weight: 600; text-decoration: none; margin-bottom: 14px;">
-        📍 Av. 9 de Julio 485, entre Rivadavia y Belgrano (Ver en mapa)
-      </a>
+<div style="margin-top:40px; padding-top:30px; border-top:2px solid #e2ece7;">
 
-      <p style="margin: 0 0 10px 0; font-size: 0.98rem; color: #2d3b34; font-style: italic;">
-        "El café que te conecta..."
-      </p>
+  <!-- ENCABEZADO DEL BLOQUE -->
+  <div style="text-align:center; margin-bottom:30px;">
 
-      <ul style="margin: 0 0 18px 0; padding-left: 20px; font-size: 0.94rem; color: #2d3b34; line-height: 1.65;">
-        <li><strong>Pastelería y dulces:</strong> muffins, croissants de Nutella, tiramisú, macarons, tortas y postres.</li>
-        <li><strong>Cafetería e infusiones:</strong> espresso, latte, cappuccino, macchiato, café con leche, cortado, submarino y tés (negro, verde, blanco y herbales).</li>
-        <li><strong>Bebidas frías:</strong> frappés, batidos, smoothies, café frío y refrescos.</li>
-      </ul>
+    <span style="
+      display:inline-block;
+      background:#e8f3ee;
+      color:#2d6a4f;
+      font-size:0.75rem;
+      font-weight:700;
+      text-transform:uppercase;
+      letter-spacing:1.4px;
+      padding:7px 15px;
+      border-radius:50px;
+      margin-bottom:12px;">
+      GASTRONOMÍA • Cafeterías, pastelería, tardes dulces
+    </span>
 
-      <div style="background: #e8f3ee; border-radius: 10px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.92rem; color: #1b4332;">
-        🕒 <strong>Días y horarios:</strong> Lunes a domingo, de 8:00 a 12:00 hs y de 16:00 a 20:00 hs.
-      </div>
+    <h3 style="
+      font-size:1.8rem;
+      color:#1b4332;
+      margin:0 0 12px;
+      font-weight:800;
+      line-height:1.25;">
+      ☕ Meriendas, cafeterías y casas de té en Tapalqué
+    </h3>
 
-      <div style="padding-top: 16px; border-top: 1px solid #d8e8df; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
-        <a href="tel:2281360890" style="font-size: 0.95rem; color: #1b4332; text-decoration: none; font-weight: 600;">
-          📞 Delivery y consultas: 2281 360890
-        </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
-           style="display: inline-flex; align-items: center; gap: 6px; background-color: #2d6a4f; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 10px 20px; border-radius: 50px;">
-          📷 Instagram: @donchitocafe
-        </a>
-      </div>
+    <p style="
+      max-width:750px;
+      margin:0 auto;
+      font-size:1rem;
+      line-height:1.6;
+      color:#4a5d54;">
+      Una recorrida por los mejores rincones de la ciudad
+      para disfrutar de un buen café, cosas ricas y una tarde tranquila.
+    </p>
+
+    <div style="
+      width:64px;
+      height:4px;
+      background:linear-gradient(90deg,#2d6a4f,#74c69d);
+      border-radius:2px;
+      margin:18px auto 0;">
     </div>
-  </article>
 
-</div></section>
+  </div>
+
+  <!-- CONTENEDOR DE TARJETAS -->
+  <div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
+    align-items:stretch;">
+
+    <!-- TARJETA 3: UN LUGAR LLAMADO TAPALQUÉ -->
+    <article style="
+      background:#f4f9f6;
+      border:1px solid #d8e8df;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 4px 14px rgba(27,67,50,0.06);">
+
+      <div style="padding:20px 20px 0;">
+        <img src="actividades/gastronomia/casa de te/casadetebanda.jpg"
+             alt="Salón de té Un Lugar Llamado Tapalqué"
+             style="width:100%;height:240px;object-fit:cover;border-radius:12px;display:block;">
+      </div>
+
+      <div style="padding:24px;">
+
+        <span style="
+          display:inline-block;
+          background:#e8f3ee;
+          color:#2d6a4f;
+          font-size:0.72rem;
+          font-weight:700;
+          text-transform:uppercase;
+          letter-spacing:0.8px;
+          padding:4px 10px;
+          border-radius:50px;
+          margin-bottom:8px;">
+          Salón de Té &amp; Cafetería
+        </span>
+
+        <h4 style="margin:0 0 10px;font-size:1.35rem;color:#1b4332;font-weight:800;">
+          Un Lugar Llamado Tapalqué
+        </h4>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Adolfo+Gomez+152+Tapalque"
+           target="_blank" rel="noopener noreferrer"
+           style="display:inline-block;color:#2d6a4f;font-size:0.92rem;font-weight:600;text-decoration:none;margin-bottom:14px;">
+          📍 Adolfo Gómez 152, esq. Av. 9 de Julio (Ver en mapa)
+        </a>
+
+        <p style="margin:0 0 14px;font-size:0.98rem;color:#2d3b34;font-style:italic;">
+          "Una taza de té como punto de encuentro para charlas infinitas."
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Pastelería artesanal</span>
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Cheesecakes y brownies</span>
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Cookies y macarons</span>
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Tés en hebras</span>
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Café e infusiones</span>
+        </div>
+
+        <div style="background:#e8f3ee;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:0.9rem;color:#1b4332;">
+          🕒 <strong>Días y horarios:</strong><br>
+          Jueves a domingo, de 8:00 a 11:00 hs y de 16:00 a 20:00 hs.
+        </div>
+
+        <div style="padding-top:16px;border-top:1px solid #d8e8df;display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+
+          <a href="tel:2281505972"
+             style="font-size:0.9rem;color:#1b4332;text-decoration:none;font-weight:600;">
+            📞 Teléfono / WhatsApp: 2281 505972
+          </a>
+
+          <a href="https://www.instagram.com/unlugarllamadotpq/"
+             target="_blank" rel="noopener noreferrer"
+             style="display:inline-flex;align-items:center;gap:6px;background:#2d6a4f;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:10px 16px;border-radius:50px;">
+            📷 Instagram
+          </a>
+
+        </div>
+      </div>
+    </article>
+
+    <!-- TARJETA 4: DON CHITO CAFÉ -->
+    <article style="
+      background:#f4f9f6;
+      border:1px solid #d8e8df;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 4px 14px rgba(27,67,50,0.06);">
+
+      <div style="padding:20px 20px 0;">
+        <div style="
+          width:100%;
+          height:240px;
+          background:#e8f3ee;
+          border-radius:12px;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          overflow:hidden;">
+
+          <img src="actividades/gastronomia/don chito/bandadonchito.webp"
+               alt="Cafetería Don Chito Café"
+               style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;">
+        </div>
+      </div>
+
+      <div style="padding:24px;">
+
+        <span style="
+          display:inline-block;
+          background:#e8f3ee;
+          color:#2d6a4f;
+          font-size:0.72rem;
+          font-weight:700;
+          text-transform:uppercase;
+          letter-spacing:0.8px;
+          padding:4px 10px;
+          border-radius:50px;
+          margin-bottom:8px;">
+          Cafetería &amp; Pastelería
+        </span>
+
+        <h4 style="margin:0 0 10px;font-size:1.35rem;color:#1b4332;font-weight:800;">
+          Don Chito Café
+        </h4>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.+9+de+Julio+485+Tapalque"
+           target="_blank" rel="noopener noreferrer"
+           style="display:inline-block;color:#2d6a4f;font-size:0.92rem;font-weight:600;text-decoration:none;margin-bottom:14px;">
+          📍 Av. 9 de Julio 485, entre Rivadavia y Belgrano (Ver en mapa)
+        </a>
+
+        <p style="margin:0 0 14px;font-size:0.98rem;color:#2d3b34;font-style:italic;">
+          "El café que te conecta..."
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Muffins y croissants</span>
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Tortas y postres</span>
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Café y especialidades</span>
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Tés e infusiones</span>
+          <span style="background:#fff;border:1px solid #cfe3d8;color:#1f2d27;font-size:0.84rem;padding:5px 10px;border-radius:8px;">Frappés y smoothies</span>
+        </div>
+
+        <div style="background:#e8f3ee;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:0.9rem;color:#1b4332;">
+          🕒 <strong>Días y horarios:</strong><br>
+          Lunes a domingo, de 8:00 a 12:00 hs y de 16:00 a 20:00 hs.
+        </div>
+
+        <div style="padding-top:16px;border-top:1px solid #d8e8df;display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+
+          <a href="tel:2281360890"
+             style="font-size:0.9rem;color:#1b4332;text-decoration:none;font-weight:600;">
+            📞 Delivery y consultas: 2281 360890
+          </a>
+
+          <a href="https://www.instagram.com/donchitocafe/"
+             target="_blank" rel="noopener noreferrer"
+             style="display:inline-flex;align-items:center;gap:6px;background:#2d6a4f;color:#fff;text-decoration:none;font-weight:600;font-size:0.85rem;padding:10px 16px;border-radius:50px;">
+            📷 Instagram
+          </a>
+
+        </div>
+      </div>
+    </article>
+
+  </div>
+  <!-- FIN DE LAS TARJETAS DE MERIENDAS -->
+
+</div>
+<!-- FIN DEL BLOQUE 2 -->
+
+</div>
+<!-- FIN DEL CONTENIDO GENERAL DE GASTRONOMÍA -->
+
+</details>
+<!-- FIN DEL MENÚ DESPLEGABLE DE GASTRONOMÍA -->
+
 
 
   <section id="actividades-recreativas" style="clear: both; width: 100%; max-width: 960px; margin: 50px auto 0 auto; padding: 0 15px; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
