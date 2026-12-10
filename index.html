@@ -2368,19 +2368,124 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
     </details>
   </div>
   </section>
-  
+
+<!-- ========================================================= -->
 <!-- SECCIÓN: ARQUITECTURA ANTIGUA                             -->
 <!-- ========================================================= -->
 <section id="arquitectura-antigua" style="clear: both; display: block; width: 100%; max-width: 960px; margin: 50px auto; padding: 0 15px; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; position: relative;">
 
+  <style>
+    /* Estética patrimonial para Arquitectura Antigua */
+    #arquitectura-antigua .ant-gal-h {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 4px 2px 10px 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    #arquitectura-antigua .ant-gal-h::-webkit-scrollbar {
+      height: 6px;
+    }
+    #arquitectura-antigua .ant-gal-h::-webkit-scrollbar-thumb {
+      background: rgba(122, 92, 56, 0.4);
+      border-radius: 10px;
+    }
+    #arquitectura-antigua .ant-gal-h img {
+      flex: 0 0 90%;
+      max-width: 420px;
+      height: 235px;
+      object-fit: cover;
+      border-radius: 12px;
+      scroll-snap-align: center;
+      display: block;
+      box-shadow: 0 4px 12px rgba(62, 50, 38, 0.14);
+      border: 1px solid #e3d5be;
+    }
+    @media (min-width: 768px) {
+      #arquitectura-antigua .ant-gal-h img {
+        flex: 0 0 380px;
+        max-width: 380px;
+        height: 250px;
+      }
+    }
+
+    /* Desplegables con estética histórica/patrimonial */
+    #arquitectura-antigua details.ant-details {
+      margin-top: 12px;
+      background: #faf6ef;
+      border: 1px solid #dfd0b8;
+      border-left: 4px solid #8c6239;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    #arquitectura-antigua details.ant-details[open] {
+      background: #f5efe4;
+    }
+    #arquitectura-antigua details.ant-details summary {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #4a3520;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    #arquitectura-antigua details.ant-details summary::-webkit-details-marker {
+      display: none;
+    }
+    #arquitectura-antigua details.ant-details summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #8c6239;
+    }
+    #arquitectura-antigua details.ant-details[open] summary::after {
+      content: "−";
+    }
+    #arquitectura-antigua details.ant-details .ant-contenido {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e2d5c1;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: #2f261d;
+      text-align: justify;
+    }
+    #arquitectura-antigua details.ant-details ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+    #arquitectura-antigua details.ant-details li {
+      margin-bottom: 10px;
+    }
+
+    /* Fila horizontal de cierre para ubicación */
+    #arquitectura-antigua .ant-ubicacion-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #f8f3ea;
+      border: 1px solid #dfd0b8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+
   <!-- ENCABEZADO EN TARJETA: ARQUITECTURA ANTIGUA -->
-  <div style="background-color: rgba(255, 255, 255, 0.94); border-radius: 20px; padding: 30px 24px; margin-bottom: 35px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); text-align: center;">
-    
-    <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 12px;">
+  <div class="tarjeta-tapalque" style="background: linear-gradient(180deg, #fffdf9 0%, #f7f1e5 100%); border-radius: 20px; padding: 30px 24px; margin-bottom: 35px; border: 1px solid #dfd0b8; box-shadow: 0 8px 24px rgba(62, 50, 38, 0.12); text-align: center;">
+
+    <span style="display: inline-block; background-color: #efe5d5; color: #6e4c29; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 12px; border: 1px solid #d5c1a2;">
       Edificios antiguos · Historia, religión, tradición
     </span>
 
-    <h1 style="font-size: 2.3rem; color: #1b4332; margin: 0 0 18px 0; font-weight: 800;">
+    <h1 style="font-size: 2.3rem; color: #3d2b1a; margin: 0 0 18px 0; font-weight: 800;">
       ARQUITECTURA ANTIGUA
     </h1>
 
@@ -2393,463 +2498,315 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
 
     <!-- BOTONES DE ACCESO RÁPIDO -->
     <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
-      <a href="#san-gabriel" style="text-decoration: none; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #cce3d8;">Parroquia San Gabriel Arcángel</a>
-      <a href="#ferrocarril" style="text-decoration: none; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #cce3d8;">Estación de Ferrocarril</a>
-      <a href="#museo-crotto" style="text-decoration: none; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #cce3d8;">Museo Comunitario de Crotto</a>
-      <a href="#rural" style="text-decoration: none; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #cce3d8;">Sociedad Rural</a>
+      <a href="#san-gabriel" style="text-decoration: none; background-color: #efe5d5; color: #5a3d20; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #d5c1a2;">Parroquia San Gabriel Arcángel</a>
+      <a href="#museo-crotto" style="text-decoration: none; background-color: #efe5d5; color: #5a3d20; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #d5c1a2;">Museo Comunitario de Crotto</a>
+      <a href="#ferrocarril" style="text-decoration: none; background-color: #efe5d5; color: #5a3d20; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #d5c1a2;">Estación de Ferrocarril</a>
+      <a href="#rural" style="text-decoration: none; background-color: #efe5d5; color: #5a3d20; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #d5c1a2;">Sociedad Rural</a>
     </div>
 
   </div>
 
-  <!-- TARJETA INDEPENDIENTE: PARROQUIA -->
-  <section id="san-gabriel" style="background: #ffffff; max-width: 1000px; margin: 30px auto; padding: 30px; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.12);">
+  <!-- 1. TARJETA INDEPENDIENTE: PARROQUIA -->
+  <section id="san-gabriel" class="tarjeta-tapalque" style="background: #fffdf9; max-width: 1000px; margin: 30px auto; padding: 30px; border-radius: 16px; border: 1px solid #e3d5be; box-shadow: 0 6px 20px rgba(62, 50, 38, 0.1);">
 
-    <h2 style="color: rgb(87, 5, 238); margin-top: 0; margin-bottom: 16px; font-size: 1.8rem;">
+    <h2 style="color: #6e4c29; margin-top: 0; margin-bottom: 16px; font-size: 1.8rem; font-weight: 800;">
       Parroquia San Gabriel Arcángel
     </h2>
 
-    <div style="line-height: 1.75; color: #333; text-align: justify;">
-      <p style="margin-bottom: 14px;">
-        Fue creada por decisión de la Corporación Municipal. En 1867 se firmó un contrato para dar comienzo a los trabajos de construcción de la iglesia. Iniciada esta obra a principios de 1868, quedó terminada a fines de julio de 1869 y se transformó en un verdadero edificio monumental para su época. La iglesia se inauguró el 24 de octubre de 1869. Luego se realizaron refacciones y esta segunda iglesia fue inaugurada el 24 de marzo de 1947.
-      </p>
-
-      <p style="margin-bottom: 14px;">
-        La nueva iglesia, de estilo romano en su frente, cuenta con techos de teja estilo colonial; pisos de granito pulido y lustrado a plomo; puertas de lapacho e iluminación difusa con reflectores hacia el altar mayor, sobre planos del ingeniero civil y arquitecto José Castigliones. Las pilas del agua son de ónix de San Luis; el altar mayor, de mármol de Carrara y ónix con placa de bronce representando la Última Cena; el púlpito, de mármol de Carrara y ónix; así como también el comulgatorio, cuya puerta es de bronce y representa “El Cesto de los Panes” y “El Pelícano”.
-      </p>
-
-      <p style="margin-bottom: 20px;">
-        Los vitraux representan a los doce apóstoles, a San Gabriel, a San Pascual, a la Virgen de Luján, a Santa Cecilia, al Sagrado Corazón de Jesús y a Santa Teresa. El costo total de la obra ascendió a 300.000 pesos aproximadamente. El vecindario también contribuyó y queda su recuerdo grabado en los bancos que ocupan su interior.
+    <!-- PRIMERO: FOTOS -->
+    <div style="margin-bottom: 18px;">
+      <div class="ant-gal-h">
+        <img src="lugares de tapalque/parroquia/3.jpg" alt="Parroquia 3" />
+        <img src="lugares de tapalque/parroquia/2.jpg" alt="Parroquia 2" />
+        <img src="lugares de tapalque/parroquia/7.jpg" alt="Parroquia 7" />
+        <img src="lugares de tapalque/parroquia/5.jpg" alt="Parroquia 5" />
+        <img src="lugares de tapalque/parroquia/6.jpg" alt="Parroquia 6" />
+      </div>
+      <p style="text-align: center; color: #6e5c49; font-size: 0.82rem; margin: 6px 0 0 0;">
+        &harr; Deslizá las fotos hacia la izquierda o la derecha &harr;
       </p>
     </div>
 
-    <div class="slider-arquitectura">
-     <img src="lugares de tapalque/parroquia/3.jpg" alt="Parroquia 3" />
-     <img src="lugares de tapalque/parroquia/2.jpg" alt="Parroquia 6" />
-     <img src="lugares de tapalque/parroquia/7.jpg" alt="Parroquia 7" />
-     <img src="lugares de tapalque/parroquia/5.jpg" alt="Parroquia 5" />
-     <img src="lugares de tapalque/parroquia/6.jpg" alt="Parroquia 6" />
+    <!-- SEGUNDO: DESPLEGABLES DE INFORMACIÓN -->
+    <details class="ant-details">
+      <summary>Origen e inauguraciones (1869 y 1947)</summary>
+      <div class="ant-contenido">
+        <p style="margin: 0;">
+          Fue creada por decisión de la Corporación Municipal. En 1867 se firmó un contrato para dar comienzo a los trabajos de construcción de la iglesia. Iniciada esta obra a principios de 1868, quedó terminada a fines de julio de 1869 y se transformó en un verdadero edificio monumental para su época. La iglesia se inauguró el 24 de octubre de 1869. Luego se realizaron refacciones y esta segunda iglesia fue inaugurada el 24 de marzo de 1947.
+        </p>
+      </div>
+    </details>
+
+    <details class="ant-details">
+      <summary>Estilo arquitectónico, materiales y detalles interiores</summary>
+      <div class="ant-contenido">
+        <p style="margin: 0 0 12px 0;">
+          La nueva iglesia, de estilo romano en su frente, cuenta con techos de teja estilo colonial; pisos de granito pulido y lustrado a plomo; puertas de lapacho e iluminación difusa con reflectores hacia el altar mayor, sobre planos del ingeniero civil y arquitecto José Castigliones. Las pilas del agua son de ónix de San Luis; el altar mayor, de mármol de Carrara y ónix con placa de bronce representando la Última Cena; el púlpito, de mármol de Carrara y ónix; así como también el comulgatorio, cuya puerta es de bronce y representa “El Cesto de los Panes” y “El Pelícano”.
+        </p>
+        <p style="margin: 0;">
+          Los vitraux representan a los doce apóstoles, a San Gabriel, a San Pascual, a la Virgen de Luján, a Santa Cecilia, al Sagrado Corazón de Jesús y a Santa Teresa. El costo total de la obra ascendió a 300.000 pesos aproximadamente. El vecindario también contribuyó y queda su recuerdo grabado en los bancos que ocupan su interior.
+        </p>
+      </div>
+    </details>
+
+    <!-- ÚLTIMO: UBICACIÓN REAL DE GOOGLE MAPS -->
+    <div class="ant-ubicacion-box">
+      <div>
+        <strong style="color: #4a3520; display: block; margin-bottom: 2px;">Ubicación</strong>
+        <span style="font-size: 0.92rem; color: #3f3326;">Parroquia San Gabriel Arcángel, Tapalqué, Provincia de Buenos Aires.</span>
+      </div>
+      <a href="https://maps.app.goo.gl/48o1pxU9qW4ofg7y6"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn-promo btn-maps">
+        Cómo llegar a la Parroquia (Google Maps)
+      </a>
     </div>
-<a href="https://maps.app.goo.gl/48o1pxU9qW4ofg7y6"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="btn-promo btn-maps">
-      Cómo llegar al la Parroquia (Google Maps)
-    </a>
 
   </section>
-<!-- TARJETA INDEPENDIENTE: MUSEO CROTTO -->
-<section id="museo-crotto" style="background: #ffffff; max-width: 1000px; margin: 30px auto; padding: 30px; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.12); overflow: hidden;">
 
-<article class="hotel-card">
+  <!-- 2. TARJETA INDEPENDIENTE: MUSEO CROTTO -->
+  <section id="museo-crotto" class="tarjeta-tapalque" style="background: #fffdf9; max-width: 1000px; margin: 30px auto; padding: 30px; border-radius: 16px; border: 1px solid #e3d5be; box-shadow: 0 6px 20px rgba(62, 50, 38, 0.1); overflow: hidden;">
 
-<!-- IMAGEN PRINCIPAL -->
-<div class="slider-arquitectura">
-  <img src="lugares de tapalque/museo crotto/portadacrotto.jpg" alt="Vista principal 1 del Museo Crotto" />
-  <img src="lugares de tapalque/museo crotto/portadacrotto1.jpg" alt="Vista principal 2 del Museo Crotto" />
-  <img src="lugares de tapalque/museo crotto/museocrotto0.jpg" alt="Vista interior del Museo Crotto" />
-  <img src="lugares de tapalque/museo crotto/portadacrotto3.jpg" alt="Vista exterior 3 del Museo Crotto" />
-  <img src="lugares de tapalque/museo crotto/crotto4.jpg" alt="Vista exterior 4 del Museo Crotto" />
-</div>
+    <h2 style="color: #6e4c29; margin-top: 0; margin-bottom: 16px; font-size: 1.8rem; font-weight: 800;">
+      Museo Comunitario de Crotto
+    </h2>
 
-  <!-- INFORMACIÓN DEL COMPLEJO -->
-  <div class="hotel-content">
-    <!-- título, descripción, servicios y botones -->
-  </div>
-</article>
-  <h2>Museo Comunitario de Crotto</h2>
- <div style="background: linear-gradient(135deg, #f6f2ff 0%, #ede7ff 100%); border-left: 5px solid rgb(87, 5, 238); padding: 20px 24px; border-radius: 12px; margin: 22px 0; box-shadow: 0 2px 8px rgba(87, 5, 238, 0.08);">
-    <p style="margin: 0; text-align: justify; line-height: 1.75; font-size: 1.18rem; font-weight: 500; color: #1f1635;">
- Se inauguró en el año 2019, los vecinos comenzaron a reunirse para ver reconvertir la vieja estación y convertirla en museo comunitario para que la historia no se borre.</p>
-  <p>Se recuperó el edificio con un trabajo muy importante para mantener la impronta del lugar, y los vecinos de Crotto donaron objetos, vestimentas, aportaron fotos, anécdotas y recuerdos para mantener viva la historia de la comunidad, un hermoso legado para las generaciones futuras y para todos los visitantes de este hermoso pueblo rural.
-
-
- </p>
-  </div>
-
-  <details>
-    <summary>¿Quiénes somos, de donde venimos, hacia adonde vamos?</summary>
-    <ul>
-      <li>En sus distintas salas el Museo Comunitario de Crotto, guarda las vivencias y vida cotidiana de los habitantes e instituciones de la localidad.</li>
-      <li>Es Municipal, ya que fue la gestión municipal quien tomó la decisión política de hacerlo posible y lo sostiene económicamente.</li>
-      <li>Y es comunitario porque cada objeto, frase en la pared, foto o imagen ha sido entregada por la comunidad y recuperada en largas charlas informales o talleres de intercambio.</li>
-      <li>
-        <strong>Acción Cultural</strong>
-        <p>Además de las visitas de locales y turistas, se dictan talleres culturales gratuitos, abiertos a la comunidad. Se realizan actividades compartidas con las instituciones educativas y el Centro de Jubilados; y es sede de muestras fotográficas o exposiciones de los talleres.</p>
-      </li>
-    </ul>
-  </details>           
-     
-  <details>
-    <summary>Días y Horarios de Atención</summary>
-    <p>Lunes a Domingos</p>
-    <ul> 
-      <li>9:00 a 12:00 hs</li>
-      <li>15:00 a 18:30 hs.</li>
-    </ul>
-  </details>
-
-  <details>
-    <summary>¿Querés saber más de la localidad de Crotto?</summary>
-    <ul>
-      <li>
-        <p>Ubicación: Crotto se encuentra a 30 km de Tapalqué y a la vera de las vías del Ferrocarril Roca.</p>
-      </li>
-      <li>
-        Cómo llegar:
-        <a href="https://www.google.com/maps/place/Crotto,+Provincia+de+Buenos+Aires/@-36.5764273,-60.1935167,14z/data=!3m1!4b1!4m6!3m5!1s0x9595c9913ea4fead:0x525405c8310003cf!8m2!3d-36.5763321!4d-60.1722257!16s%2Fg%2F122g3tvl?authuser=0&entry=ttu&g_ep=EgoyMDI1MDUxMy4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Vení a Crotto</a>
-      </li>
-      <li>
-        <h3>CONOCÉ NUESTRA HISTORIA</h3> 
-        <p>• La localidad de Crotto en el partido de Tapalqué, provincia de Buenos Aires, ha sido declarada "Pueblo Turístico". Esta declaración se hizo oficial en septiembre de 2024 y reconoce el valor cultural, natural y humano de este pueblo. La declaración reconoce la importancia del patrimonio cultural, natural y la calidad humana de Crotto. Nos ofrece paisajes naturales, actividades rurales y la posibilidad de conocer la cultura local.</p>
-        <p>Fue el 23 de octubre de 1914 cuando el pago se fundó oficialmente, pero los primeros pobladores se asentaron en 1911, con la llegada del ferrocarril. Crotto debe su denominación a la familia de igual apellido, hacendados de la estancia San Enrique, quienes eran propietarios de las tierras.</p>
-        <p>“El tren circuló por primera vez en 1910 y funcionó hasta 1980. Como transportaba correspondencia, maquinarias, animales, alimentos de la zona, diarios, revistas, maestros, médicos y amores, hay registros que lo califican como el ‘dador de vida al pueblo’, detallaron desde el municipio.</p>
-        <p>El servicio de pasajeros dejó de circular en 1975. El proceso de desguace del ferrocil había comenzado en la década del ‘60 y se concretó definitivamente en los ‘90.</p>
-        <p>La antigua estación fue recuperada y convertida en Museo Municipal Comunitario, con colecciones de objetos y relatos sobre la historia local.</p>
-      </li>
-    </ul>
-  </details>
-
-  <!-- GALERÍA ADENTRO DE LA TARJETA -->
-  <div class="slider-arquitectura" style="margin-top: 24px;">
-    <img src="lugares de tapalque/museo crotto/museocrotto6.jpg" alt="Museo Crotto 8" />
-    <img src="lugares de tapalque/museo crotto/museocrotto5.jpg" alt="Museo Crotto 6" />
-    <img src="lugares de tapalque/museo crotto/museocrotto1.jpg" alt="Museo Crotto 2" />
-    <img src="lugares de tapalque/museo crotto/museocrotto2.jpg" alt="Museo Crotto 3" />
-    <img src="lugares de tapalque/museo crotto/museocrooto3.jpg" alt="Museo Crotto 4" />
-   
-    
-  </div>
-
-</section>
-
-<style>
-  .galeria-carrusel {
-    display: flex;
-    gap: 15px;
-    overflow-x: auto; /* Permite deslizar hacia los costados */
-    scroll-snap-type: x mandatory; /* Hace que las fotos "encajen" al deslizar */
-    padding: 20px 5%;
-    scrollbar-width: thin; /* Barra de desplazamiento discreta */
-  }
-
-  .tarjeta-foto {
-    flex: 0 0 260px; /* Ancho fijo de cada tarjeta vertical */
-    scroll-snap-align: start;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-    background: #fff;
-  }
-
-  .tarjeta-foto img {
-    width: 100%;
-    height: 380px; /* Altura mayor al ancho para respetar el formato vertical */
-    object-fit: cover; /* Evita que la foto se deforme o estire */
-    display: block;
-  }
-
-  .tarjeta-foto p {
-    padding: 10px;
-    margin: 0;
-    text-align: center;
-    font-weight: bold;
-    color: #333;
-  }
-</style>
-
-<!-- TARJETA INDEPENDIENTE: estacion de tren-->
-<section id="ferrocarril" style="background: #ffffff; max-width: 1000px; margin: 30px auto; padding: 30px; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.12);">
-
-<h2>LA ESTACIÓN DE FERROCARRIL</h2>
-
-<div class="slider-arquitectura">
-    <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea1.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea2.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea3.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea5.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea6.webp" alt="estacion">
-</div>
-    
-
-<div style="background: linear-gradient(135deg, #f6f2ff 0%, #ede7ff 100%); border-left: 5px solid rgb(87, 5, 238); padding: 20px 24px; border-radius: 12px; margin: 22px 0; box-shadow: 0 2px 8px rgba(87, 5, 238, 0.08);">
-    <p style="margin: 0; text-align: justify; line-height: 1.75; font-size: 1.18rem; font-weight: 500; color: #1f1635;">
- <p>La llegada del ferrocarril a Tapalqué se produjo en 1910, cumpliéndose un largo anhelo de la población.</p>
-<p>El Ferrocarril del Sud, extendió sus líneas desde General Alvear hasta Tapalqué y desde aquí hasta Olavarría. </p>
-<p>Luego de la nacionalización de los ferrocarriles paso a pertenecer Ferrocarriles Argentinos, ramal General Roca, desde la Estación Cañuelas hasta la estación Olavarría. Fue clausurado en el año 1990, durante la presidencia de Carlos Menem. Actualmente no presta servicios de pasajeros,sus vías están concesionadas a la empresa privada de cargas Ferrosur Roca, que se dedica a transportes de cargas.Allí se puede apreciar toda la maquinaria antigua y sus instalaciones.</p>
- </p>
-  </div>
-<div>
-<p>En 2006 comenzó a funcionar en sus instalaciones la una Escuela de Educación Estética.</p>
-<p>La Estación conserva los carteles y el mobiliario tradicional, pero utilizándolos con un nuevo propósito. También se pueden observar los galpones de acopio, un vagón de tren intervenido artísticamente por los alumnos de la escuela. Se conservan en buen estado las casas del capataz y del señalero, el tanque de agua,el cargador que se utilizaba para transportar ganado y el cartel nomenclador.</p>
-</div>
-    <div class="slider-arquitectura">
-    <img src="lugares de tapalque/estacion de ferrocarril/via/1.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/via/2.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/via/3.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/via/4.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/via/5.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/via/6.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/via/7.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/via/8.webp" alt="estacion">
-    <img src="lugares de tapalque/estacion de ferrocarril/via/9.webp" alt="estacion">
-    
-  </div>
-    
-  
-    </section>
-
-<style>
-  /* Fondo azul profundo y tipografía general */
-  .rural-page {
-    background: linear-gradient(180deg, #0b2545 0%, #133c68 100%);
-    color: #f8fafc;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    padding: 40px 20px;
-    margin: 0;
-    line-height: 1.7;
-  }
-
-  .rural-container {
-    max-width: 920px;
-    margin: 0 auto;
-  }
-
-  /* Título Principal Hero */
-  .rural-hero-title {
-    text-align: center;
-    font-size: 2.3rem;
-    font-weight: 800;
-    color: #ffffff;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 10px;
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-  }
-
-  .rural-hero-title::after {
-    content: "";
-    display: block;
-    width: 90px;
-    height: 4px;
-    background: #f59e0b; /* Acento dorado institucional */
-    margin: 14px auto 35px auto;
-    border-radius: 2px;
-  }
-
-  /* Tarjetas de contenido sobre el fondo azul */
-  .rural-section {
-    background: #ffffff;
-    color: #1e293b;
-    border-radius: 16px;
-    padding: 30px;
-    margin-bottom: 30px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-  }
-
-  /* Títulos de sección bien destacados */
-  .rural-section-title {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #0b2545;
-    margin-top: 0;
-    margin-bottom: 20px;
-    padding-left: 14px;
-    border-left: 5px solid #f59e0b;
-    display: flex;
-    align-items: center;
-  }
-
-  /* Proporciones agradables para imágenes y videos */
-  .media-wrapper {
-    width: 100%;
-    max-width: 760px;
-    margin: 22px auto;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 6px 18px rgba(11, 37, 69, 0.18);
-    background-color: #0f172a;
-  }
-
-  .media-wrapper img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9; /* Mantiene proporción panorámica elegante */
-    object-fit: cover;    /* Recorta sin estirar ni deformar */
-    transition: transform 0.35s ease;
-  }
-
-  .media-wrapper img:hover {
-    transform: scale(1.02);
-  }
-
-  .media-wrapper video {
-    display: block;
-    width: 100%;
-    max-height: 450px;
-    aspect-ratio: 16 / 9;
-    background: #000000;
-  }
-
-  .media-caption {
-    background: #f1f5f9;
-    color: #475569;
-    font-size: 0.85rem;
-    padding: 8px 14px;
-    text-align: center;
-    font-style: italic;
-  }
-
-  /* Datos clave destacados */
-  .datos-destacados {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-    margin: 20px 0;
-  }
-
-  .dato-box {
-    background: #eff6ff;
-    border: 1px solid #bfdbfe;
-    border-radius: 10px;
-    padding: 15px;
-    text-align: center;
-  }
-
-  .dato-box strong {
-    display: block;
-    font-size: 1.3rem;
-    color: #0b2545;
-  }
-
-  .dato-box span {
-    font-size: 0.9rem;
-    color: #334155;
-  }
-
-  /* Desplegable estilizado para Destrezas Criollas */
-  .rural-details {
-    background: #ffffff;
-    color: #1e293b;
-    border-radius: 16px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    overflow: hidden;
-    margin-bottom: 30px;
-  }
-
-  .rural-details summary {
-    background: #1d4ed8;
-    color: #ffffff;
-    padding: 20px 28px;
-    font-size: 1.35rem;
-    font-weight: 700;
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .rural-details summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .rural-details summary::after {
-    content: "▼";
-    font-size: 0.95rem;
-    transition: transform 0.3s ease;
-  }
-
-  .rural-details[open] summary::after {
-    transform: rotate(180deg);
-  }
-
-  .rural-details-content {
-    padding: 28px;
-  }
-
-  .rural-list {
-    padding-left: 20px;
-    margin-bottom: 20px;
-  }
-
-  .rural-list li {
-    margin-bottom: 12px;
-  }
-</style>
-</section>
-
-<!-- TARJETA INDEPENDIENTE:RURAL -->
-<section id="rural" style="background: #ffffff; max-width: 1000px; margin: 30px auto; padding: 30px; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,0.12);">
-
-
-<div class="rural-page">
-  <div class="rural-container">
-
-    <h1 class="rural-hero-title">La Sociedad Rural de Tapalqué</h1>
-
-    <!-- SECCIÓN 1: HISTORIA -->
-    <section class="rural-section">
-      <h2 class="rural-section-title">Historia</h2>
-
-      <div class="mi-imagen:hoover" style="display: flex; flex-direction: column; align-items: center; margin: 0 auto; text-align: center;">
-  <img src="lugares de tapalque/sociedad rural de tapalque/lanusse.jpg" alt="Inauguración de la Sociedad Rural de Tapalqué" style="max-width: 100%; height: auto; display: block;">
-  <div class="media-caption" style="margin-top: 8px;">Inauguración oficial del predio en 1972 junto al Presidente Alejandro Lanusse.</div>
-</div>
-
-
-      <p>La Sociedad Rural de Tapalqué se fundó el <strong>8 de octubre de 1838</strong> con el objetivo de defender y promover los intereses del sector agropecuario tapalquense.</p>
-      <p>En 1970 adquirió el predio ubicado en <strong>Josué Casares y Circunvalación Pedro Ramos</strong>, el cual fue inaugurado en 1972 con la presencia del Presidente de la Nación, Alejandro Lanusse.</p>
-    </section>
-
-    <!-- SECCIÓN 2: CARACTERÍSTICAS EDILICIAS -->
-    <section class="rural-section">
-      <h2 class="rural-section-title">Características Edilicias</h2>
-
-      <div class="media-wrapper">
-        <img src="lugares de tapalque/sociedad rural de tapalque/2.jpg" alt="Fachada colonial de la Sociedad Rural Tapalqué">
-        <div class="media-caption">Secretaría de estilo colonial restaurada y antiguo aljibe tradicional.</div>
+    <!-- PRIMERO: FOTOS -->
+    <div style="margin-bottom: 18px;">
+      <div class="ant-gal-h">
+        <img src="lugares de tapalque/museo crotto/portadacrotto.jpg" alt="Vista principal 1 del Museo Crotto" />
+        <img src="lugares de tapalque/museo crotto/portadacrotto1.jpg" alt="Vista principal 2 del Museo Crotto" />
+        <img src="lugares de tapalque/museo crotto/museocrotto0.jpg" alt="Vista interior del Museo Crotto" />
+        <img src="lugares de tapalque/museo crotto/portadacrotto3.jpg" alt="Vista exterior 3 del Museo Crotto" />
+        <img src="lugares de tapalque/museo crotto/crotto4.jpg" alt="Vista exterior 4 del Museo Crotto" />
+        <img src="lugares de tapalque/museo crotto/museocrotto6.jpg" alt="Museo Crotto 6" />
+        <img src="lugares de tapalque/museo crotto/museocrotto5.jpg" alt="Museo Crotto 5" />
+        <img src="lugares de tapalque/museo crotto/museocrotto1.jpg" alt="Museo Crotto 1" />
+        <img src="lugares de tapalque/museo crotto/museocrotto2.jpg" alt="Museo Crotto 2" />
+        <img src="lugares de tapalque/museo crotto/museocrooto3.jpg" alt="Museo Crotto 3" />
       </div>
+      <p style="text-align: center; color: #6e5c49; font-size: 0.82rem; margin: 6px 0 0 0;">
+        &harr; Deslizá las fotos hacia la izquierda o la derecha para recorrer el Museo de Crotto &harr;
+      </p>
+    </div>
 
-      <p>La Secretaría, de estilo colonial, ha sido restaurada conservando su encanto natural y características tradicionales. Su fachada de ladrillos, techo de tejas, ventanas decorativas con rejas de hierro forjado y el antiguo aljibe son verdaderos tesoros que evocan el pasado y fascinan a los visitantes.</p>
-      <p>Actualmente, el predio cuenta con un Predio Ferial, corrales, balanza, tribunas y un salón de eventos con capacidad para 100 personas, donde se realizan remates feria mensuales, exposiciones de caballos criollos y actividades afines.</p>
-      <p>También dispone de otro salón con capacidad para 700 personas para bodas, cumpleaños, reuniones corporativas, bailes populares y peñas folklóricas. Su área verde alberga árboles autóctonos, un salón para artesanos regionales y quinchos comerciales durante la Exposición Rural anual.</p>
-    </section>
- <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #d8e6df;">
-  <p style="margin: 0 0 8px 0;">
-    <a href="https://youtu.be/gBHomHfIkgs" target="_blank" rel="noopener noreferrer"
-       style="display: inline-flex; align-items: center; gap: 8px; background-color: #2d6a4f; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 11px 22px; border-radius: 50px; box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2);">
-        ▶ Ver instalaciones de la Sociedad Rural de Tapalqué en YouTube
- 
-    </a>
-  </p>
-</div>
-    <!-- SECCIÓN 3: DESTREZAS CRIOLLAS (Desplegable) -->
-    <details class="rural-details" open>
-      <summary>Destrezas Criollas y Campo de Jineteada</summary>
-      <div class="rural-details-content">
-        <ul class="rural-list">
+    <!-- SEGUNDO: DESPLEGABLES DE INFORMACIÓN -->
+    <details class="ant-details">
+      <summary>Reconversión de la vieja estación e inauguración (2019)</summary>
+      <div class="ant-contenido">
+        <p style="margin: 0 0 12px 0;">
+          Se inauguró en el año 2019, los vecinos comenzaron a reunirse para ver reconvertir la vieja estación y convertirla en museo comunitario para que la historia no se borre.
+        </p>
+        <p style="margin: 0;">
+          Se recuperó el edificio con un trabajo muy importante para mantener la impronta del lugar, y los vecinos de Crotto donaron objetos, vestimentas, aportaron fotos, anécdotas y recuerdos para mantener viva la historia de la comunidad, un hermoso legado para las generaciones futuras y para todos los visitantes de este hermoso pueblo rural.
+        </p>
+      </div>
+    </details>
+
+    <details class="ant-details">
+      <summary>¿Quiénes somos, de dónde venimos, hacia adónde vamos?</summary>
+      <div class="ant-contenido">
+        <ul>
+          <li>En sus distintas salas el Museo Comunitario de Crotto, guarda las vivencias y vida cotidiana de los habitantes e instituciones de la localidad.</li>
+          <li>Es Municipal, ya que fue la gestión municipal quien tomó la decisión política de hacerlo posible y lo sostiene económicamente.</li>
+          <li>Y es comunitario porque cada objeto, frase en la pared, foto o imagen ha sido entregada por la comunidad y recuperada en largas charlas informales o talleres de intercambio.</li>
+          <li>
+            <strong>Acción Cultural:</strong> Además de las visitas de locales y turistas, se dictan talleres culturales gratuitos, abiertos a la comunidad. Se realizan actividades compartidas con las instituciones educativas y el Centro de Jubilados; y es sede de muestras fotográficas o exposiciones de los talleres.
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="ant-details">
+      <summary>Días y Horarios de Atención</summary>
+      <div class="ant-contenido">
+        <p style="margin: 0 0 6px 0;"><strong>Lunes a Domingos</strong></p>
+        <ul style="margin: 0;">
+          <li>9:00 a 12:00 hs</li>
+          <li>15:00 a 18:30 hs.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="ant-details">
+      <summary>Historia de la localidad de Crotto y el ferrocarril</summary>
+      <div class="ant-contenido">
+        <p style="margin: 0 0 10px 0;"><strong>Ubicación local:</strong> Crotto se encuentra a 30 km de Tapalqué y a la vera de las vías del Ferrocarril Roca.</p>
+        <p style="margin: 0 0 10px 0;">• La localidad de Crotto en el partido de Tapalqué, provincia de Buenos Aires, ha sido declarada "Pueblo Turístico". Esta declaración se hizo oficial en septiembre de 2024 y reconoce el valor cultural, natural y humano de este pueblo. La declaración reconoce la importancia del patrimonio cultural, natural y la calidad humana de Crotto. Nos ofrece paisajes naturales, actividades rurales y la posibilidad de conocer la cultura local.</p>
+        <p style="margin: 0 0 10px 0;">Fue el 23 de octubre de 1914 cuando el pago se fundó oficialmente, pero los primeros pobladores se asentaron en 1911, con la llegada del ferrocarril. Crotto debe su denominación a la familia de igual apellido, hacendados de la estancia San Enrique, quienes eran propietarios de las tierras.</p>
+        <p style="margin: 0 0 10px 0;">“El tren circuló por primera vez en 1910 y funcionó hasta 1980. Como transportaba correspondencia, maquinarias, animales, alimentos de la zona, diarios, revistas, maestros, médicos y amores, hay registros que lo califican como el ‘dador de vida al pueblo’, detallaron desde el municipio.</p>
+        <p style="margin: 0 0 10px 0;">El servicio de pasajeros dejó de circular en 1975. El proceso de desguace del ferrocarril había comenzado en la década del ‘60 y se concretó definitivamente en los ‘90.</p>
+        <p style="margin: 0;">La antigua estación fue recuperada y convertida en Museo Municipal Comunitario, con colecciones de objetos y relatos sobre la historia local.</p>
+      </div>
+    </details>
+
+    <!-- ÚLTIMO: UBICACIÓN REAL DE GOOGLE MAPS -->
+    <div class="ant-ubicacion-box">
+      <div>
+        <strong style="color: #4a3520; display: block; margin-bottom: 2px;">Ubicación</strong>
+        <span style="font-size: 0.92rem; color: #3f3326;">Localidad de Crotto (a 30 km de Tapalqué, vías del Ferrocarril Roca), Provincia de Buenos Aires.</span>
+      </div>
+      <a href="https://www.google.com/maps/place/Crotto,+Provincia+de+Buenos+Aires/@-36.5764273,-60.1935167,14z/data=!3m1!4b1!4m6!3m5!1s0x9595c9913ea4fead:0x525405c8310003cf!8m2!3d-36.5763321!4d-60.1722257!16s%2Fg%2F122g3tvl?authuser=0&entry=ttu&g_ep=EgoyMDI1MDUxMy4xIKXMDSoASAFQAw%3D%3D"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn-promo btn-maps">
+        Cómo llegar a Crotto (Google Maps)
+      </a>
+    </div>
+
+  </section>
+
+  <!-- 3. TARJETA INDEPENDIENTE: ESTACIÓN DE TREN -->
+  <section id="ferrocarril" class="tarjeta-tapalque" style="background: #fffdf9; max-width: 1000px; margin: 30px auto; padding: 30px; border-radius: 16px; border: 1px solid #e3d5be; box-shadow: 0 6px 20px rgba(62, 50, 38, 0.1);">
+
+    <h2 style="color: #6e4c29; margin-top: 0; margin-bottom: 16px; font-size: 1.8rem; font-weight: 800;">
+      LA ESTACIÓN DE FERROCARRIL
+    </h2>
+
+    <!-- PRIMERO: FOTOS (EDIFICIO + VÍAS) -->
+    <div style="margin-bottom: 18px;">
+      <div class="ant-gal-h">
+        <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea1.webp" alt="Estación de ferrocarril 1">
+        <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea2.webp" alt="Estación de ferrocarril 2">
+        <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea3.webp" alt="Estación de ferrocarril 3">
+        <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea5.webp" alt="Estación de ferrocarril 5">
+        <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea6.webp" alt="Estación de ferrocarril 6">
+        <img src="lugares de tapalque/estacion de ferrocarril/via/1.webp" alt="Vías y predio ferroviario 1">
+        <img src="lugares de tapalque/estacion de ferrocarril/via/2.webp" alt="Vías y predio ferroviario 2">
+        <img src="lugares de tapalque/estacion de ferrocarril/via/3.webp" alt="Vías y predio ferroviario 3">
+        <img src="lugares de tapalque/estacion de ferrocarril/via/4.webp" alt="Vías y predio ferroviario 4">
+        <img src="lugares de tapalque/estacion de ferrocarril/via/5.webp" alt="Vías y predio ferroviario 5">
+        <img src="lugares de tapalque/estacion de ferrocarril/via/6.webp" alt="Vías y predio ferroviario 6">
+        <img src="lugares de tapalque/estacion de ferrocarril/via/7.webp" alt="Vías y predio ferroviario 7">
+        <img src="lugares de tapalque/estacion de ferrocarril/via/8.webp" alt="Vías y predio ferroviario 8">
+        <img src="lugares de tapalque/estacion de ferrocarril/via/9.webp" alt="Vías y predio ferroviario 9">
+      </div>
+      <p style="text-align: center; color: #6e5c49; font-size: 0.82rem; margin: 6px 0 0 0;">
+        &harr; Deslizá las fotos hacia la izquierda o la derecha para recorrer la Estación y las vías &harr;
+      </p>
+    </div>
+
+    <!-- SEGUNDO: DESPLEGABLES DE INFORMACIÓN -->
+    <details class="ant-details">
+      <summary>Historia ferroviaria (1910 - 1990) y actualidad</summary>
+      <div class="ant-contenido">
+        <p style="margin: 0 0 10px 0;">La llegada del ferrocarril a Tapalqué se produjo en 1910, cumpliéndose un largo anhelo de la población.</p>
+        <p style="margin: 0 0 10px 0;">El Ferrocarril del Sud, extendió sus líneas desde General Alvear hasta Tapalqué y desde aquí hasta Olavarría.</p>
+        <p style="margin: 0;">Luego de la nacionalización de los ferrocarriles pasó a pertenecer a Ferrocarriles Argentinos, ramal General Roca, desde la Estación Cañuelas hasta la estación Olavarría. Fue clausurado en el año 1990, durante la presidencia de Carlos Menem. Actualmente no presta servicios de pasajeros, sus vías están concesionadas a la empresa privada de cargas Ferrosur Roca, que se dedica a transportes de cargas. Allí se puede apreciar toda la maquinaria antigua y sus instalaciones.</p>
+      </div>
+    </details>
+
+    <details class="ant-details">
+      <summary>Escuela de Educación Estética (2006) e instalaciones conservadas</summary>
+      <div class="ant-contenido">
+        <p style="margin: 0 0 10px 0;">En 2006 comenzó a funcionar en sus instalaciones una Escuela de Educación Estética.</p>
+        <p style="margin: 0;">La Estación conserva los carteles y el mobiliario tradicional, pero utilizándolos con un nuevo propósito. También se pueden observar los galpones de acopio, un vagón de tren intervenido artísticamente por los alumnos de la escuela. Se conservan en buen estado las casas del capataz y del señalero, el tanque de agua, el cargador que se utilizaba para transportar ganado y el cartel nomenclador.</p>
+      </div>
+    </details>
+
+    <!-- ÚLTIMO: UBICACIÓN REAL DE GOOGLE MAPS -->
+    <div class="ant-ubicacion-box">
+      <div>
+        <strong style="color: #4a3520; display: block; margin-bottom: 2px;">Ubicación</strong>
+        <span style="font-size: 0.92rem; color: #3f3326;">Estación de Ferrocarril Tapalqué, Provincia de Buenos Aires.</span>
+      </div>
+      <a href="https://maps.google.com/?q=Estacion+Tapalque,+Buenos+Aires,+Argentina"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn-promo btn-maps">
+        Cómo llegar a la Estación (Google Maps)
+      </a>
+    </div>
+
+  </section>
+
+<!-- 4. TARJETA INDEPENDIENTE: SOCIEDAD RURAL -->
+  <section id="rural" class="tarjeta-tapalque" style="background: #fffdf9; max-width: 1000px; margin: 30px auto; padding: 30px; border-radius: 16px; border: 1px solid #e3d5be; box-shadow: 0 6px 20px rgba(62, 50, 38, 0.1);">
+
+    <h2 style="color: #6e4c29; margin-top: 0; margin-bottom: 16px; font-size: 1.8rem; font-weight: 800;">
+      La Sociedad Rural de Tapalqué
+    </h2>
+
+    <!-- PORTADA PRINCIPAL: EDIFICIO DE LA SOCIEDAD RURAL -->
+    <div style="margin-bottom: 18px;">
+      <img src="lugares de tapalque/sociedad rural de tapalque/2.jpg"
+           alt="Fachada colonial de la Sociedad Rural de Tapalqué"
+           style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; display: block; border: 1px solid #e3d5be; box-shadow: 0 4px 12px rgba(62, 50, 38, 0.14);">
+      <p style="text-align: center; color: #6e5c49; font-size: 0.82rem; margin: 6px 0 0 0; font-style: italic;">
+        Secretaría de estilo colonial restaurada y antiguo aljibe tradicional
+      </p>
+    </div>
+
+    <!-- DESPLEGABLE 1: HISTORIA (CON PORTADA DE LANUSSE ADENTRO) -->
+    <details class="ant-details">
+      <summary>Historia (1838 - 1972)</summary>
+      <div class="ant-contenido">
+        <div style="margin-bottom: 14px; text-align: center;">
+          <img src="lugares de tapalque/sociedad rural de tapalque/lanusse.jpg"
+               alt="Inauguración oficial del predio en 1972 junto al Presidente Alejandro Lanusse"
+               style="width: 100%; max-width: 680px; max-height: 320px; object-fit: cover; border-radius: 10px; display: block; margin: 0 auto; border: 1px solid #dfd0b8; box-shadow: 0 4px 10px rgba(62, 50, 38, 0.12);">
+          <p style="font-size: 0.82rem; color: #6e5c49; font-style: italic; margin: 6px 0 0 0; text-align: center;">
+            Inauguración oficial del predio en 1972 junto al Presidente Alejandro Lanusse.
+          </p>
+        </div>
+
+        <p style="margin: 0 0 10px 0;">La Sociedad Rural de Tapalqué se fundó el <strong>8 de octubre de 1838</strong> con el objetivo de defender y promover los intereses del sector agropecuario tapalquense.</p>
+        <p style="margin: 0 0 12px 0;">En 1970 adquirió el predio ubicado en <strong>Josué Casares y Circunvalación Pedro Ramos</strong>, el cual fue inaugurado en 1972 con la presencia del Presidente de la Nación, Alejandro Lanusse.</p>
+        <p style="margin: 0;">
+          <a href="https://youtu.be/gBHomHfIkgs" target="_blank" rel="noopener noreferrer"
+             style="display: inline-flex; align-items: center; gap: 8px; background-color: #6e4c29; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 10px 18px; border-radius: 50px; box-shadow: 0 4px 12px rgba(110, 76, 41, 0.2);">
+            ▶ Ver instalaciones de la Sociedad Rural de Tapalqué en YouTube
+          </a>
+        </p>
+      </div>
+    </details>
+
+    <!-- DESPLEGABLE 2: CARACTERÍSTICAS EDILICIAS -->
+    <details class="ant-details">
+      <summary>Características Edilicias, Salones y Predio</summary>
+      <div class="ant-contenido">
+        <p style="margin: 0 0 10px 0;">La Secretaría, de estilo colonial, ha sido restaurada conservando su encanto natural y características tradicionales. Su fachada de ladrillos, techo de tejas, ventanas decorativas con rejas de hierro forjado y el antiguo aljibe son verdaderos tesoros que evocan el pasado y fascinan a los visitantes.</p>
+        <p style="margin: 0 0 10px 0;">Actualmente, el predio cuenta con un Predio Ferial, corrales, balanza, tribunas y un salón de eventos con capacidad para 100 personas, donde se realizan remates feria mensuales, exposiciones de caballos criollos y actividades afines.</p>
+        <p style="margin: 0;">También dispone de otro salón con capacidad para 700 personas para bodas, cumpleaños, reuniones corporativas, bailes populares y peñas folklóricas. Su área verde alberga árboles autóctonos, un salón para artesanos regionales y quinchos comerciales durante la Exposición Rural anual.</p>
+      </div>
+    </details>
+
+    <!-- DESPLEGABLE 3: DESTREZAS CRIOLLAS -->
+    <details class="ant-details">
+      <summary>Destrezas Criollas, Campo de Jineteada y Equinoterapia</summary>
+      <div class="ant-contenido">
+        <ul>
           <li><strong>Campo de jineteada:</strong> Es el único espacio en la ciudad con las condiciones adecuadas para estos eventos, ofreciendo seguridad a los jinetes y comodidad al público. Cuenta con cerco perimetral, corrales, manga, escenarios, cantina y baños públicos independientes.</li>
           <li><strong>Actividades tradicionales:</strong> Se realizan pialada de terneros, "arréglese como pueda", pruebas de riendas, entrevero de tropillas, jineteada a crina limpia, con bastos y encimera, y gurupa sureña, acompañadas por payadores y el Fogón Criollo.</li>
           <li><strong>Compromiso social:</strong> Todos los sábados se lleva a cabo la actividad de equinoterapia organizada por la Asociación Civil <em>"Vamos Juntos a la Par"</em>.</li>
         </ul>
-<div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #d8e6df;">
-  <p style="margin: 0 0 8px 0;">
-    <a href="https://youtu.be/M2BRs8o3kpM" target="_blank" rel="noopener noreferrer"
-       style="display: inline-flex; align-items: center; gap: 8px; background-color: #2d6a4f; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 11px 22px; border-radius: 50px; box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2);">
-        ▶ Conocé las destrezas criollas que se realizan en  Sociedad Rural de Tapalqué en YouTube
- 
-    </a>
-  </p>
-</div>
+        <p style="margin: 12px 0 0 0;">
+          <a href="https://youtu.be/M2BRs8o3kpM" target="_blank" rel="noopener noreferrer"
+             style="display: inline-flex; align-items: center; gap: 8px; background-color: #6e4c29; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 10px 18px; border-radius: 50px; box-shadow: 0 4px 12px rgba(110, 76, 41, 0.2);">
+            ▶ Conocé las destrezas criollas que se realizan en Sociedad Rural de Tapalqué en YouTube
+          </a>
+        </p>
       </div>
     </details>
 
-  </div>
-</div>
-</section>  
- 
+    <!-- ÚLTIMO: UBICACIÓN REAL DE GOOGLE MAPS -->
+    <div class="ant-ubicacion-box">
+      <div>
+        <strong style="color: #4a3520; display: block; margin-bottom: 2px;">Ubicación</strong>
+        <span style="font-size: 0.92rem; color: #3f3326;">Josué Casares y Circunvalación Pedro Ramos, Tapalqué, Provincia de Buenos Aires.</span>
+      </div>
+      <a href="https://maps.google.com/?q=Josue+Casares+y+Circunvalacion+Pedro+Ramos,+Tapalque,+Buenos+Aires,+Argentina"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn-promo btn-maps">
+        Cómo llegar a la Sociedad Rural (Google Maps)
+      </a>
+    </div>
 
+  </section>
 
+<section>
 <div style="max-width: 700px; margin: 20px auto; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
   
   <!-- Tarjeta Encabezado con fondo lavanda -->
@@ -3166,6 +3123,7 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
 
   </article>
 </section>
+
   </details>
 </div>
 </div>
