@@ -4319,54 +4319,156 @@ El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 
 </section>
 
 <section id="Planificacion" class="tarjeta-tapalque">
-  <h2>Planificación de Ruta</h2>
+  <style>
+    #Planificacion .tarjeta-tapalque.acordeon-estaciones {
+      background-color: #ffffff;
+      border: 1px solid #dce8e1;
+      border-left: 4px solid #2d6a4f;
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.05);
+    }
+
+    #Planificacion .resumen-estaciones {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      color: #1b4332;
+      font-weight: 700;
+    }
+
+    #Planificacion .resumen-estaciones::-webkit-details-marker {
+      display: none;
+    }
+
+    #Planificacion .flecha-desplegable {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #2d6a4f;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease, background-color 0.25s ease;
+    }
+
+    #Planificacion .resumen-estaciones:hover .flecha-desplegable {
+      background-color: #1b4332;
+    }
+
+    #Planificacion .acordeon-estaciones.esta-abierto .flecha-desplegable,
+    #Planificacion .acordeon-estaciones[open] .flecha-desplegable {
+      transform: rotate(180deg);
+    }
+
+    #Planificacion .titulo-con-icono {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    #Planificacion .titulo-con-icono h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1b4332;
+      line-height: 1.2;
+    }
+
+    #Planificacion .icono-surtidor {
+      flex-shrink: 0;
+      color: #2d6a4f;
+    }
+
+    #Planificacion .contenedor-tarjetas {
+      margin-top: 1.15rem;
+    }
+  </style>
 
   <div id="estaciones-de-servicio">
-    <h3>Estaciones de Servicio</h3>
 
-    <div class="contenedor-tarjetas">
-      <!-- TARJETA 1: YPF -->
-      <div class="tarjeta" data-estacion="ypf-tapalque" data-gnc="no">
-        <img src="estaciones de servicio/ypf.jpg" alt="Estación YPF Tapalqué">
-        <div class="tarjeta-contenido">
-          <h4>YPF</h4>
-          <p><strong>Ubicación:</strong> Ruta Nacional 51, km 270, 7303 Tapalqué, Provincia de Buenos Aires</p>
-          <p><strong>Combustibles:</strong> Nafta Súper, Nafta Infinia, Diésel 500 e Infinia Diésel</p>
-          <p><strong>Servicios:</strong> Tienda Full (24 hs) con cafetería y comidas rápidas, baños públicos, agua caliente gratuita para el mate, venta de hielo, aire para neumáticos, estacionamiento amplio (apto camiones), juegos infantiles y recambio de garrafas (YPF Gas).</p>
-          <p><strong>Horario:</strong> 24 hs</p>
-          <a href="https://maps.app.goo.gl/y22czm9quUAArnzq9" target="_blank" rel="noopener noreferrer" class="boton-maps">Ver en Maps</a>
+    <details id="detalles-estaciones" class="tarjeta-tapalque acordeon-estaciones">
+      <summary class="resumen-estaciones">
+        <span class="flecha-desplegable" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+
+        <span class="titulo-con-icono">
+          <svg class="icono-surtidor" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 22h12" />
+            <path d="M4 9h10" />
+            <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" />
+            <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5" />
+          </svg>
+          <h2>Estaciones de Servicio</h2>
+        </span>
+      </summary>
+
+      <div class="contenedor-tarjetas">
+
+        <div class="tarjeta" data-estacion="ypf-tapalque" data-gnc="no">
+          <img src="estaciones de servicio/ypf.jpg" alt="Estación YPF Tapalqué">
+          <div class="tarjeta-contenido">
+            <h3>YPF</h3>
+            <p><strong>Ubicación:</strong> Ruta Nacional 51, km 270, 7303 Tapalqué, Provincia de Buenos Aires</p>
+            <p><strong>Combustibles:</strong> Nafta Súper, Nafta Infinia, Diésel 500 e Infinia Diésel</p>
+            <p><strong>Servicios:</strong> Tienda Full (24 hs) con cafetería y comidas rápidas, baños públicos, agua caliente gratuita para el mate, venta de hielo, aire para neumáticos, estacionamiento amplio (apto camiones), juegos infantiles y recambio de garrafas (YPF Gas).</p>
+            <p><strong>Horario:</strong> 24 hs</p>
+            <a href="https://maps.app.goo.gl/y22czm9quUAArnzq9" target="_blank" rel="noopener noreferrer" class="boton-maps">Ver en Maps</a>
+          </div>
         </div>
+
+        <div class="tarjeta" data-estacion="gulf-tpq" data-gnc="no">
+          <img src="estaciones de servicio/gulf.jpg" alt="Estación Gulf Tapalqué">
+          <div class="tarjeta-contenido">
+            <h3>Gulf</h3>
+            <p><strong>Ubicación:</strong> 9 De Julio, J. Cazenave Mirande Y, B7303 Tapalqué, Provincia de Buenos Aires</p>
+            <p><strong>Combustibles:</strong> Nafta Súper, Nafta Premium, Gasoil (Diésel) común y Gasoil Premium</p>
+            <p><strong>Servicios:</strong> Tienda Gulf Store (cafetería, bebidas y kiosco), baños, aire y agua para vehículos, y venta de lubricantes.</p>
+            <p><strong>Horario:</strong> 6:00 a 22:00 hs.</p>
+            <a href="https://maps.app.goo.gl/CaaZG1dFrTt6vMPy5" target="_blank" rel="noopener noreferrer" class="boton-maps">Ver en Maps</a>
+          </div>
+        </div>
+
+        <div class="tarjeta" data-estacion="pumatpq" data-gnc="si">
+          <img src="estaciones de servicio/puma.jpg" alt="Estación Puma Tapalqué">
+          <div class="tarjeta-contenido">
+            <h3>Puma</h3>
+            <p><strong>Ubicación:</strong> RP 51 y Avenida Ricardo Romera</p>
+            <p><strong>Combustibles:</strong> Nafta Súper, Max Premium, Diésel común, Ion Diésel y GNC</p>
+            <p><strong>Servicios:</strong> Shop Súper 7 (de 6:00 a 22:00 hs) con cafetería y kiosco, Pago Fácil (lunes a viernes de 6:00 a 11:00 y de 17:00 a 21:00 hs), baños, aire para neumáticos, playa de estacionamiento y recambio de garrafas.</p>
+            <p><strong>Horario:</strong> 24 hs</p>
+            <a href="https://maps.app.goo.gl/vHjV8N8YmTkp5cpK7" target="_blank" rel="noopener noreferrer" class="boton-maps">Ver en Maps</a>
+          </div>
+        </div>
+
       </div>
 
-      <!-- TARJETA 2: Gulf -->
-      <div class="tarjeta" data-estacion="gulf-tpq" data-gnc="no">
-        <img src="estaciones de servicio/gulf.jpg" alt="Estación Gulf Tapalqué">
-        <div class="tarjeta-contenido">
-          <h4>Gulf</h4>
-          <p><strong>Ubicación:</strong> 9 De Julio, J. Cazenave Mirande Y, B7303 Tapalqué, Provincia de Buenos Aires</p>
-          <p><strong>Combustibles:</strong> Nafta Súper, Nafta Premium, Gasoil (Diésel) común y Gasoil Premium</p>
-          <p><strong>Servicios:</strong> Tienda Gulf Store (cafetería, bebidas y kiosco), baños, aire y agua para vehículos, y venta de lubricantes.</p>
-          <p><strong>Horario:</strong> 6:00 a 22:00 hs.</p>
-          <a href="https://maps.app.goo.gl/CaaZG1dFrTt6vMPy5" target="_blank" rel="noopener noreferrer" class="boton-maps">Ver en Maps</a>
-        </div>
-      </div>
+    </details>
 
-      <!-- TARJETA 3: Puma -->
-      <div class="tarjeta" data-estacion="pumatpq" data-gnc="si">
-        <img src="estaciones de servicio/puma.jpg" alt="Estación Puma Tapalqué">
-        <div class="tarjeta-contenido">
-          <h4>Puma</h4>
-          <p><strong>Ubicación:</strong> RP 51 y Avenida Ricardo Romera</p>
-          <p><strong>Combustibles:</strong> Nafta Súper, Max Premium, Diésel común, Ion Diésel y GNC</p>
-          <p><strong>Servicios:</strong> Shop Súper 7 (de 6:00 a 22:00 hs) con cafetería y kiosco, Pago Fácil (lunes a viernes de 6:00 a 11:00 y de 17:00 a 21:00 hs), baños, aire para neumáticos, playa de estacionamiento y recambio de garrafas.</p>
-          <p><strong>Horario:</strong> 24 hs</p>
-          <a href="https://maps.app.goo.gl/vHjV8N8YmTkp5cpK7" target="_blank" rel="noopener noreferrer" class="boton-maps">Ver en Maps</a>
-        </div>
-      </div>
-    </div>
   </div>
-</section>
 
+  <script>
+    (function () {
+      const detalles = document.getElementById("detalles-estaciones");
+      if (!detalles) return;
+
+      function actualizarEstado() {
+        detalles.classList.toggle("esta-abierto", detalles.open);
+      }
+
+      actualizarEstado();
+      detalles.addEventListener("toggle", actualizarEstado);
+    })();
+  </script>
+</section>
 
 <style>
   
