@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquitectura Antigua | Sentí TPQ - Turismo &amp; Info</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      color: #1a1a2e;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.7;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* BARRA SUPERIOR DE PROGRESO DE LECTURA */
+    .barra-progreso-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 4px;
+      background: rgba(34, 3, 124, 0.25);
+    }
+
+    .barra-progreso {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #52b788, #06ccee);
+      transition: width 0.12s ease-out;
+    }
+
+    /* ENCABEZADO ADAPTABLE (RESPONSIVE) */
+    .encabezado {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 10px 5%;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .marca-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 68px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .marca-texto {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu a:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .menu a.btn-inicio-nav {
+      background-color: #52b788;
+      color: #0f291e;
+    }
+
+    .menu a.btn-inicio-nav:hover {
+      background-color: #74c69d;
+    }
+
+  /* ESTILO UNIFICADO PARA TARJETAS */
+    .tarjeta-tapalque {
+      background: #fffdf9;
+      width: 100%;
+      max-width: 1000px;
+      margin: 28px auto;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(62, 50, 38, 0.12);
+      border: 1px solid #e3d5be;
+      box-sizing: border-box;
+    }
+
+    .encabezado-ficha {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e6d7be;
+    }
+
+    .encabezado-ficha h2 {
+      color: #6e4c29;
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .acciones-ficha {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      background: #f5efe4;
+      color: #5a3d20;
+      border: 1px solid #d5c1a2;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-mini:hover {
+      background: #e9decb;
+    }
+
+    /* BOTONES GOOGLE MAPS */
+    .btn-promo.btn-maps {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #2d6a4f;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 50px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 3px 10px rgba(45, 106, 79, 0.22);
+    }
+
+    .btn-promo.btn-maps:hover {
+      background-color: #1b4332;
+      transform: translateY(-1px);
+    }
+
+   .pie-seccion {
+      max-width: 1000px;
+      margin: 34px auto 50px auto;
+      padding: 24px;
+      box-sizing: border-box;
+      background: #fffdf9;
+      border: 1px solid #dfd0b8;
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(62, 50, 38, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-volver-inicio {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgb(34, 3, 124);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(34, 3, 124, 0.25);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-volver-inicio:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-subir {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #efe5d5;
+      color: #4a3520;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid #d5c1a2;
+    }
+
+    @media (max-width: 600px) {
+      .encabezado {
+        justify-content: center;
+        text-align: center;
+      }
+      .menu {
+        justify-content: center;
+        width: 100%;
+      }
+      .tarjeta-tapalque,
+      .pie-seccion {
+        margin: 20px 12px;
+        padding: 20px;
+      }
+      .pie-seccion {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="barra-progreso-wrap" aria-hidden="true">
+    <div class="barra-progreso" id="barraProgreso"></div>
+  </div>
+
+  <header class="encabezado" id="arriba">
+    <a href="index.html" class="marca-header">
+      <img src="iconotpq.png" alt="Logo Sentí TPQ" class="logo-img">
+      <span class="marca-texto">Sentí TPQ | Turismo &amp; Info</span>
+    </a>
+
+    <nav class="menu" aria-label="Navegación principal">
+      <a href="index.html" class="btn-inicio-nav">← Volver a inicio</a>
+      <a href="#san-gabriel">Parroquia</a>
+      <a href="#museo-crotto">Museo Crotto</a>
+      <a href="#ferrocarril">Ferrocarril</a>
+      <a href="#rural">Sociedad Rural</a>
+    </nav>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- SECCIÓN: ARQUITECTURA ANTIGUA                             -->
+  <!-- ========================================================= -->
+  <section id="arquitectura-antigua" style="clear: both; display: block; width: 100%; max-width: 960px; margin: 36px auto 20px auto; padding: 0 15px; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; position: relative;">
+
+    <style>
+      #arquitectura-antigua .ant-gal-h {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 4px 2px 10px 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      #arquitectura-antigua .ant-gal-h::-webkit-scrollbar {
+        height: 6px;
+      }
+      #arquitectura-antigua .ant-gal-h::-webkit-scrollbar-thumb {
+        background: rgba(122, 92, 56, 0.4);
+        border-radius: 10px;
+      }
+      #arquitectura-antigua .ant-gal-h img {
+        flex: 0 0 90%;
+        max-width: 420px;
+        height: 235px;
+        object-fit: cover;
+        border-radius: 12px;
+        scroll-snap-align: center;
+        display: block;
+        box-shadow: 0 4px 12px rgba(62, 50, 38, 0.14);
+        border: 1px solid #e3d5be;
+      }
+      @media (min-width: 768px) {
+        #arquitectura-antigua .ant-gal-h img {
+          flex: 0 0 380px;
+          max-width: 380px;
+          height: 250px;
+        }
+      }
+
+      #arquitectura-antigua details.ant-details {
+        margin-top: 12px;
+        background: #faf6ef;
+        border: 1px solid #dfd0b8;
+        border-left: 4px solid #8c6239;
+        border-radius: 12px;
+        padding: 12px 16px;
+      }
+      #arquitectura-antigua details.ant-details[open] {
+        background: #f5efe4;
+      }
+      #arquitectura-antigua details.ant-details summary {
+        font-weight: 700;
+        font-size: 0.98rem;
+        color: #4a3520;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      #arquitectura-antigua details.ant-details summary::-webkit-details-marker {
+        display: none;
+      }
+      #arquitectura-antigua details.ant-details summary::after {
+        content: "+";
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: #8c6239;
+      }
+      #arquitectura-antigua details.ant-details[open] summary::after {
+        content: "−";
+      }
+      #arquitectura-antigua details.ant-details .ant-contenido {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #e2d5c1;
+        font-size: 0.96rem;
+        line-height: 1.7;
+        color: #2f261d;
+        text-align: left;
+      }
+      #arquitectura-antigua details.ant-details ul {
+        padding-left: 20px;
+        margin: 8px 0;
+      }
+      #arquitectura-antigua details.ant-details li {
+        margin-bottom: 10px;
+      }
+
+      #arquitectura-antigua .ant-ubicacion-box {
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: 12px;
+        background: #f8f3ea;
+        border: 1px solid #dfd0b8;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+    </style>
+
+    <!-- ENCABEZADO EN TARJETA: ARQUITECTURA ANTIGUA -->
+    <div class="tarjeta-tapalque" style="background: linear-gradient(180deg, #fffdf9 0%, #f7f1e5 100%); border-radius: 20px; padding: 30px 24px; margin-bottom: 30px; border: 1px solid #dfd0b8; box-shadow: 0 8px 24px rgba(62, 50, 38, 0.12); text-align: center;">
+
+      <span style="display: inline-block; background-color: #efe5d5; color: #6e4c29; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 12px; border: 1px solid #d5c1a2;">
+        Edificios antiguos · Historia, religión, tradición
+      </span>
+
+      <h1 style="font-size: 2.3rem; color: #3d2b1a; margin: 0 0 18px 0; font-weight: 800;">
+        Arquitectura Antigua
+      </h1>
+
+      <div style="background-color: rgba(235, 226, 255, 0.85); border-left: 5px solid rgb(87, 5, 238); padding: 16px 22px; border-radius: 12px; margin: 0 auto 22px auto; max-width: 820px;">
+        <p style="font-size: 1.08rem; color: #241546; margin: 0; font-weight: 500; font-style: italic; line-height: 1.6;">
+          "Cada edificio antiguo es una página abierta de nuestra historia: muros que guardan la memoria, la fe y el esfuerzo de quienes fundaron el pueblo; es descubrir el alma de nuestro lugar, las raíces sobre las que hoy crecemos como comunidad."
+        </p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+        <a href="#san-gabriel" style="text-decoration: none; background-color: #efe5d5; color: #5a3d20; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #d5c1a2;">Parroquia San Gabriel Arcángel</a>
+        <a href="#museo-crotto" style="text-decoration: none; background-color: #efe5d5; color: #5a3d20; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #d5c1a2;">Museo Comunitario de Crotto</a>
+        <a href="#ferrocarril" style="text-decoration: none; background-color: #efe5d5; color: #5a3d20; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #d5c1a2;">Estación de Ferrocarril</a>
+        <a href="#rural" style="text-decoration: none; background-color: #efe5d5; color: #5a3d20; font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #d5c1a2;">Sociedad Rural</a>
+      </div>
+    </div>
+
+  <!-- 1. TARJETA INDEPENDIENTE: PARROQUIA -->
+    <section id="san-gabriel" class="tarjeta-tapalque">
+      <div class="encabezado-ficha">
+        <div>
+          <span style="display: inline-block; background: #efe5d5; color: #6e4c29; border: 1px solid #d5c1a2; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">
+            Patrimonio religioso · 1869 y 1947
+          </span>
+          <h2>Parroquia San Gabriel Arcángel</h2>
+        </div>
+        <div class="acciones-ficha">
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('san-gabriel', true)">Abrir todo</button>
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('san-gabriel', false)">Cerrar todo</button>
+          <button type="button" class="btn-mini" onclick="copiarEnlace('san-gabriel', this)">Compartir enlace</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 18px;">
+        <div class="ant-gal-h">
+          <img src="lugares de tapalque/parroquia/3.jpg" alt="Parroquia 3" loading="lazy">
+          <img src="lugares de tapalque/parroquia/2.jpg" alt="Parroquia 2" loading="lazy">
+          <img src="lugares de tapalque/parroquia/7.jpg" alt="Parroquia 7" loading="lazy">
+          <img src="lugares de tapalque/parroquia/5.jpg" alt="Parroquia 5" loading="lazy">
+          <img src="lugares de tapalque/parroquia/6.jpg" alt="Parroquia 6" loading="lazy">
+        </div>
+        <p style="text-align: center; color: #6e5c49; font-size: 0.82rem; margin: 6px 0 0 0;">
+          &harr; Deslizá las fotos hacia la izquierda o la derecha &harr;
+        </p>
+      </div>
+
+      <details class="ant-details">
+        <summary>Origen e inauguraciones (1869 y 1947)</summary>
+        <div class="ant-contenido">
+          <p style="margin: 0;">
+            Fue creada por decisión de la Corporación Municipal. En 1867 se firmó un contrato para dar comienzo a los trabajos de construcción de la iglesia. Iniciada esta obra a principios de 1868, quedó terminada a fines de julio de 1869 y se transformó en un verdadero edificio monumental para su época. La iglesia se inauguró el 24 de octubre de 1869. Luego se realizaron refacciones y esta segunda iglesia fue inaugurada el 24 de marzo de 1947.
+          </p>
+        </div>
+      </details>
+
+      <details class="ant-details">
+        <summary>Estilo arquitectónico, materiales y detalles interiores</summary>
+        <div class="ant-contenido">
+          <p style="margin: 0 0 12px 0;">
+            La nueva iglesia, de estilo romano en su frente, cuenta con techos de teja estilo colonial; pisos de granito pulido y lustrado a plomo; puertas de lapacho e iluminación difusa con reflectores hacia el altar mayor, sobre planos del ingeniero civil y arquitecto José Castigliones. Las pilas del agua son de ónix de San Luis; el altar mayor, de mármol de Carrara y ónix con placa de bronce representando la Última Cena; el púlpito, de mármol de Carrara y ónix; así como también el comulgatorio, cuya puerta es de bronce y representa “El Cesto de los Panes” y “El Pelícano”.
+          </p>
+          <p style="margin: 0;">
+            Los vitraux representan a los doce apóstoles, a San Gabriel, a San Pascual, a la Virgen de Luján, a Santa Cecilia, al Sagrado Corazón de Jesús y a Santa Teresa. El costo total de la obra ascendió a 300.000 pesos aproximadamente. El vecindario también contribuyó y queda su recuerdo grabado en los bancos que ocupan su interior.
+          </p>
+        </div>
+      </details>
+
+      <div class="ant-ubicacion-box">
+        <div>
+          <strong style="color: #4a3520; display: block; margin-bottom: 2px;">Ubicación</strong>
+          <span style="font-size: 0.92rem; color: #3f3326;">Parroquia San Gabriel Arcángel, Tapalqué, Provincia de Buenos Aires.</span>
+        </div>
+        <a href="https://maps.app.goo.gl/48o1pxU9qW4ofg7y6"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-promo btn-maps">
+          Cómo llegar a la Parroquia (Google Maps)
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. TARJETA INDEPENDIENTE: MUSEO CROTTO -->
+   <!-- 2. TARJETA INDEPENDIENTE: MUSEO CROTTO -->
+    <section id="museo-crotto" class="tarjeta-tapalque" style="overflow: hidden;">
+      <div class="encabezado-ficha">
+        <div>
+          <span style="display: inline-block; background: #efe5d5; color: #6e4c29; border: 1px solid #d5c1a2; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">
+            Pueblo turístico · Memoria comunitaria
+          </span>
+          <h2>Museo Comunitario de Crotto</h2>
+        </div>
+        <div class="acciones-ficha">
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('museo-crotto', true)">Abrir todo</button>
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('museo-crotto', false)">Cerrar todo</button>
+          <button type="button" class="btn-mini" onclick="copiarEnlace('museo-crotto', this)">Compartir enlace</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 18px;">
+        <div class="ant-gal-h">
+          <img src="lugares de tapalque/museo crotto/portadacrotto.jpg" alt="Vista principal 1 del Museo Crotto" loading="lazy">
+          <img src="lugares de tapalque/museo crotto/portadacrotto1.jpg" alt="Vista principal 2 del Museo Crotto" loading="lazy">
+          <img src="lugares de tapalque/museo crotto/museocrotto0.jpg" alt="Vista interior del Museo Crotto" loading="lazy">
+          <img src="lugares de tapalque/museo crotto/portadacrotto3.jpg" alt="Vista exterior 3 del Museo Crotto" loading="lazy">
+          <img src="lugares de tapalque/museo crotto/crotto4.jpg" alt="Vista exterior 4 del Museo Crotto" loading="lazy">
+          <img src="lugares de tapalque/museo crotto/museocrotto6.jpg" alt="Museo Crotto 6" loading="lazy">
+          <img src="lugares de tapalque/museo crotto/museocrotto5.jpg" alt="Museo Crotto 5" loading="lazy">
+          <img src="lugares de tapalque/museo crotto/museocrotto1.jpg" alt="Museo Crotto 1" loading="lazy">
+          <img src="lugares de tapalque/museo crotto/museocrotto2.jpg" alt="Museo Crotto 2" loading="lazy">
+          <img src="lugares de tapalque/museo crotto/museocrotto3.jpg" alt="Museo Crotto 3" loading="lazy">
+        </div>
+        <p style="text-align: center; color: #6e5c49; font-size: 0.82rem; margin: 6px 0 0 0;">
+          &harr; Deslizá las fotos hacia la izquierda o la derecha para recorrer el Museo de Crotto &harr;
+        </p>
+      </div>
+
+      <details class="ant-details">
+        <summary>Reconversión de la vieja estación e inauguración (2019)</summary>
+        <div class="ant-contenido">
+          <p style="margin: 0 0 12px 0;">
+            Se inauguró en el año 2019, los vecinos comenzaron a reunirse para ver reconvertir la vieja estación y convertirla en museo comunitario para que la historia no se borre.
+          </p>
+          <p style="margin: 0;">
+            Se recuperó el edificio con un trabajo muy importante para mantener la impronta del lugar, y los vecinos de Crotto donaron objetos, vestimentas, aportaron fotos, anécdotas y recuerdos para mantener viva la historia de la comunidad, un hermoso legado para las generaciones futuras y para todos los visitantes de este hermoso pueblo rural.
+          </p>
+        </div>
+      </details>
+
+      <details class="ant-details">
+        <summary>¿Quiénes somos, de dónde venimos, hacia adónde vamos?</summary>
+        <div class="ant-contenido">
+          <ul>
+            <li>En sus distintas salas el Museo Comunitario de Crotto, guarda las vivencias y vida cotidiana de los habitantes e instituciones de la localidad.</li>
+            <li>Es Municipal, ya que fue la gestión municipal quien tomó la decisión política de hacerlo posible y lo sostiene económicamente.</li>
+            <li>Y es comunitario porque cada objeto, frase en la pared, foto o imagen ha sido entregada por la comunidad y recuperada en largas charlas informales o talleres de intercambio.</li>
+            <li>
+              <strong>Acción Cultural:</strong> Además de las visitas de locales y turistas, se dictan talleres culturales gratuitos, abiertos a la comunidad. Se realizan actividades compartidas con las instituciones educativas y el Centro de Jubilados; y es sede de muestras fotográficas o exposiciones de los talleres.
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="ant-details">
+        <summary>Días y Horarios de Atención</summary>
+        <div class="ant-contenido">
+          <p style="margin: 0 0 6px 0;"><strong>Lunes a Domingos</strong></p>
+          <ul style="margin: 0;">
+            <li>9:00 a 12:00 hs</li>
+            <li>15:00 a 18:30 hs.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="ant-details">
+        <summary>Historia de la localidad de Crotto y el ferrocarril</summary>
+        <div class="ant-contenido">
+          <p style="margin: 0 0 10px 0;"><strong>Ubicación local:</strong> Crotto se encuentra a 30 km de Tapalqué y a la vera de las vías del Ferrocarril Roca.</p>
+          <p style="margin: 0 0 10px 0;">• La localidad de Crotto en el partido de Tapalqué, provincia de Buenos Aires, ha sido declarada "Pueblo Turístico". Esta declaración se hizo oficial en septiembre de 2024 y reconoce el valor cultural, natural y humano de este pueblo. La declaración reconoce la importancia del patrimonio cultural, natural y la calidad humana de Crotto. Nos ofrece paisajes naturales, actividades rurales y la posibilidad de conocer la cultura local.</p>
+          <p style="margin: 0 0 10px 0;">Fue el 23 de octubre de 1914 cuando el pago se fundó oficialmente, pero los primeros pobladores se asentaron en 1911, con la llegada del ferrocarril. Crotto debe su denominación a la familia de igual apellido, hacendados de la estancia San Enrique, quienes eran propietarios de las tierras.</p>
+          <p style="margin: 0 0 10px 0;">“El tren circuló por primera vez en 1910 y funcionó hasta 1980. Como transportaba correspondencia, maquinarias, animales, alimentos de la zona, diarios, revistas, maestros, médicos y amores, hay registros que lo califican como el ‘dador de vida al pueblo’, detallaron desde el municipio.</p>
+          <p style="margin: 0 0 10px 0;">El servicio de pasajeros dejó de circular en 1975. El proceso de desguace del ferrocarril había comenzado en la década del ‘60 y se concretó definitivamente en los ‘90.</p>
+          <p style="margin: 0;">La antigua estación fue recuperada y convertida en Museo Municipal Comunitario, con colecciones de objetos y relatos sobre la historia local.</p>
+        </div>
+      </details>
+
+      <div class="ant-ubicacion-box">
+        <div>
+          <strong style="color: #4a3520; display: block; margin-bottom: 2px;">Ubicación</strong>
+          <span style="font-size: 0.92rem; color: #3f3326;">Localidad de Crotto (a 30 km de Tapalqué, vías del Ferrocarril Roca), Provincia de Buenos Aires.</span>
+        </div>
+        <a href="https://www.google.com/maps/place/Crotto,+Provincia+de+Buenos+Aires/@-36.5764273,-60.1935167,14z/data=!3m1!4b1!4m6!3m5!1s0x9595c9913ea4fead:0x525405c8310003cf!8m2!3d-36.5763321!4d-60.1722257!16s%2Fg%2F122g3tvl?authuser=0&entry=ttu&g_ep=EgoyMDI1MDUxMy4xIKXMDSoASAFQAw%3D%3D"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-promo btn-maps">
+          Cómo llegar a Crotto (Google Maps)
+        </a>
+      </div>
+    </section>
+
+   <!-- 3. TARJETA INDEPENDIENTE: ESTACIÓN DE TREN -->
+    <section id="ferrocarril" class="tarjeta-tapalque">
+      <div class="encabezado-ficha">
+        <div>
+          <span style="display: inline-block; background: #efe5d5; color: #6e4c29; border: 1px solid #d5c1a2; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">
+            Historia ferroviaria y arte · 1910
+          </span>
+          <h2>La Estación de Ferrocarril</h2>
+        </div>
+        <div class="acciones-ficha">
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('ferrocarril', true)">Abrir todo</button>
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('ferrocarril', false)">Cerrar todo</button>
+          <button type="button" class="btn-mini" onclick="copiarEnlace('ferrocarril', this)">Compartir enlace</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 18px;">
+        <div class="ant-gal-h">
+          <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea1.webp" alt="Estación de ferrocarril 1" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea2.webp" alt="Estación de ferrocarril 2" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea3.webp" alt="Estación de ferrocarril 3" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea5.webp" alt="Estación de ferrocarril 5" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/edificio/eea6.webp" alt="Estación de ferrocarril 6" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/via/1.webp" alt="Vías y predio ferroviario 1" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/via/2.webp" alt="Vías y predio ferroviario 2" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/via/3.webp" alt="Vías y predio ferroviario 3" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/via/4.webp" alt="Vías y predio ferroviario 4" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/via/5.webp" alt="Vías y predio ferroviario 5" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/via/6.webp" alt="Vías y predio ferroviario 6" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/via/7.webp" alt="Vías y predio ferroviario 7" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/via/8.webp" alt="Vías y predio ferroviario 8" loading="lazy">
+          <img src="lugares de tapalque/estacion de ferrocarril/via/9.webp" alt="Vías y predio ferroviario 9" loading="lazy">
+        </div>
+        <p style="text-align: center; color: #6e5c49; font-size: 0.82rem; margin: 6px 0 0 0;">
+          &harr; Deslizá las fotos hacia la izquierda o la derecha para recorrer la Estación y las vías &harr;
+        </p>
+      </div>
+
+      <details class="ant-details">
+        <summary>Historia ferroviaria (1910 - 1990) y actualidad</summary>
+        <div class="ant-contenido">
+          <p style="margin: 0 0 10px 0;">La llegada del ferrocarril a Tapalqué se produjo en 1910, cumpliéndose un largo anhelo de la población.</p>
+          <p style="margin: 0 0 10px 0;">El Ferrocarril del Sud, extendió sus líneas desde General Alvear hasta Tapalqué y desde aquí hasta Olavarría.</p>
+          <p style="margin: 0;">Luego de la nacionalización de los ferrocarriles pasó a pertenecer a Ferrocarriles Argentinos, ramal General Roca, desde la Estación Cañuelas hasta la estación Olavarría. Fue clausurado en el año 1990, durante la presidencia de Carlos Menem. Actualmente no presta servicios de pasajeros, sus vías están concesionadas a la empresa privada de cargas Ferrosur Roca, que se dedica a transportes de cargas. Allí se puede apreciar toda la maquinaria antigua y sus instalaciones.</p>
+        </div>
+      </details>
+
+      <details class="ant-details">
+        <summary>Escuela de Educación Estética (2006) e instalaciones conservadas</summary>
+        <div class="ant-contenido">
+          <p style="margin: 0 0 10px 0;">En 2006 comenzó a funcionar en sus instalaciones una Escuela de Educación Estética.</p>
+          <p style="margin: 0 0 10px 0;">En 2026 la escuela recibió oficialmente el nombre Newen Mapu ("fuerza de la tierra" en mapundungun). Fue elegido de forma participativa por la comunidad educativa y local.</p>
+          <p style="margin: 0;">La Estación conserva los carteles y el mobiliario tradicional, pero utilizándolos con un nuevo propósito. También se pueden observar los galpones de acopio, un vagón de tren intervenido artísticamente por los alumnos de la escuela. Se conservan en buen estado las casas del capataz y del señalero, el tanque de agua, el cargador que se utilizaba para transportar ganado y el cartel nomenclador.</p>
+        </div>
+      </details>
+
+      <div class="ant-ubicacion-box">
+        <div>
+          <strong style="color: #4a3520; display: block; margin-bottom: 2px;">Ubicación</strong>
+          <span style="font-size: 0.92rem; color: #3f3326;">Estación de Ferrocarril Tapalqué, Provincia de Buenos Aires.</span>
+        </div>
+        <a href="https://maps.google.com/?q=Estacion+Tapalque,+Buenos+Aires,+Argentina"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-promo btn-maps">
+          Cómo llegar a la Estación (Google Maps)
+        </a>
+      </div>
+    </section>
+
+  <!-- 4. TARJETA INDEPENDIENTE: SOCIEDAD RURAL -->
+    <section id="rural" class="tarjeta-tapalque">
+      <div class="encabezado-ficha">
+        <div>
+          <span style="display: inline-block; background: #efe5d5; color: #6e4c29; border: 1px solid #d5c1a2; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;">
+            Tradición rural y campo · Desde 1838
+          </span>
+          <h2>La Sociedad Rural de Tapalqué</h2>
+        </div>
+        <div class="acciones-ficha">
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('rural', true)">Abrir todo</button>
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('rural', false)">Cerrar todo</button>
+          <button type="button" class="btn-mini" onclick="copiarEnlace('rural', this)">Compartir enlace</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 18px;">
+        <img src="lugares de tapalque/sociedad rural de tapalque/2.jpg"
+             alt="Fachada colonial de la Sociedad Rural de Tapalqué"
+             loading="lazy"
+             style="width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; display: block; border: 1px solid #e3d5be; box-shadow: 0 4px 12px rgba(62, 50, 38, 0.14);">
+        <p style="text-align: center; color: #6e5c49; font-size: 0.82rem; margin: 6px 0 0 0; font-style: italic;">
+          Secretaría de estilo colonial restaurada y antiguo aljibe tradicional
+        </p>
+      </div>
+
+      <details class="ant-details">
+        <summary>Historia (1838 - 1972)</summary>
+        <div class="ant-contenido">
+          <div style="margin-bottom: 14px; text-align: center;">
+            <img src="lugares de tapalque/sociedad rural de tapalque/lanusse.jpg"
+                 alt="Inauguración oficial del predio en 1972 junto al Presidente Alejandro Lanusse"
+                 loading="lazy"
+                 style="width: 100%; max-width: 680px; max-height: 320px; object-fit: cover; border-radius: 10px; display: block; margin: 0 auto; border: 1px solid #dfd0b8; box-shadow: 0 4px 10px rgba(62, 50, 38, 0.12);">
+            <p style="font-size: 0.82rem; color: #6e5c49; font-style: italic; margin: 6px 0 0 0; text-align: center;">
+              Inauguración oficial del predio en 1972 junto al Presidente Alejandro Lanusse.
+            </p>
+          </div>
+
+          <p style="margin: 0 0 10px 0;">La Sociedad Rural de Tapalqué se fundó el <strong>8 de octubre de 1838</strong> con el objetivo de defender y promover los intereses del sector agropecuario tapalquense.</p>
+          <p style="margin: 0 0 12px 0;">En 1970 adquirió el predio ubicado en <strong>Josué Casares y Circunvalación Pedro Ramos</strong>, el cual fue inaugurado en 1972 con la presencia del Presidente de la Nación, Alejandro Lanusse.</p>
+          <p style="margin: 0;">
+            <a href="https://youtu.be/gBHomHfIkgs" target="_blank" rel="noopener noreferrer"
+               style="display: inline-flex; align-items: center; gap: 8px; background-color: #6e4c29; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 10px 18px; border-radius: 50px; box-shadow: 0 4px 12px rgba(110, 76, 41, 0.2);">
+              ▶ Ver instalaciones de la Sociedad Rural de Tapalqué en YouTube
+            </a>
+          </p>
+        </div>
+      </details>
+
+      <details class="ant-details">
+        <summary>Características Edilicias, Salones y Predio</summary>
+        <div class="ant-contenido">
+          <p style="margin: 0 0 10px 0;">La Secretaría, de estilo colonial, ha sido restaurada conservando su encanto natural y características tradicionales. Su fachada de ladrillos, techo de tejas, ventanas decorativas con rejas de hierro forjado y el antiguo aljibe son verdaderos tesoros que evocan el pasado y fascinan a los visitantes.</p>
+          <p style="margin: 0 0 10px 0;">Actualmente, el predio cuenta con un Predio Ferial, corrales, balanza, tribunas y un salón de eventos con capacidad para 100 personas, donde se realizan remates feria mensuales, exposiciones de caballos criollos y actividades afines.</p>
+          <p style="margin: 0;">También dispone de otro salón con capacidad para 700 personas para bodas, cumpleaños, reuniones corporativas, bailes populares y peñas folklóricas. Su área verde alberga árboles autóctonos, un salón para artesanos regionales y quinchos comerciales durante la Exposición Rural anual.</p>
+        </div>
+      </details>
+
+      <details class="ant-details">
+        <summary>Destrezas Criollas, Campo de Jineteada y Equinoterapia</summary>
+        <div class="ant-contenido">
+          <ul>
+            <li><strong>Campo de jineteada:</strong> Es el único espacio en la ciudad con las condiciones adecuadas para realizar pruebas de destreza criolla y jineteadas, convocando a tropilleros, jinetes y familias de toda la región.</li>
+            <li><strong>Tradición y encuentro rural:</strong> Mantiene viva la identidad campera y el trabajo de campo en el predio de Josué Casares y Circunvalación Pedro Ramos.</li>
+            <li><strong>Aporte comunitario:</strong> Además de las actividades productivas y tradicionalistas, el espacio acompaña propuestas vinculadas al bienestar y la equinoterapia.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="ant-ubicacion-box">
+        <div>
+          <strong style="color: #4a3520; display: block; margin-bottom: 2px;">Ubicación</strong>
+          <span style="font-size: 0.92rem; color: #3f3326;">Josué Casares y Circunvalación Pedro Ramos, Tapalqué, Provincia de Buenos Aires.</span>
+        </div>
+        <a href="https://maps.google.com/?q=Sociedad+Rural+Tapalque,+Buenos+Aires,+Argentina"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-promo btn-maps">
+          Cómo llegar a la Sociedad Rural (Google Maps)
+        </a>
+      </div>
+    </section>
+  </section>
+
+ <!-- CIERRE DE PÁGINA CON VOLVER A INICIO -->
+  <footer class="pie-seccion">
+    <div>
+      <strong style="color: #3d2b1a; font-size: 1rem; display: block;">Sentí TPQ | Arquitectura Antigua</strong>
+      <span style="color: #6e5c49; font-size: 0.88rem;">Recorrido histórico por la memoria viva de Tapalqué y Crotto.</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <a href="#arriba" class="btn-subir">↑ Subir arriba</a>
+      <a href="index.html" class="btn-volver-inicio">← Volver a inicio</a>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      const altoTotal = document.documentElement.scrollHeight - window.innerHeight;
+      const progreso = altoTotal > 0 ? (window.scrollY / altoTotal) * 100 : 0;
+      const barra = document.getElementById('barraProgreso');
+      if (barra) {
+        barra.style.width = Math.min(100, Math.max(0, progreso)) + '%';
+      }
+    });
+
+    function alternarDesplegables(seccionId, abrir) {
+      const seccion = document.getElementById(seccionId);
+      if (!seccion) return;
+      seccion.querySelectorAll('details.ant-details').forEach(function (det) {
+        det.open = abrir;
+      });
+    }
+
+    function copiarEnlace(seccionId, boton) {
+      const urlBase = window.location.href.split('#')[0];
+      const enlace = urlBase + '#' + seccionId;
+      const textoOriginal = boton.textContent;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(enlace).then(function () {
+          boton.textContent = '¡Enlace copiado!';
+          setTimeout(function () {
+            boton.textContent = textoOriginal;
+          }, 1800);
+        });
+      }
+    }
+  </script>
+</body>
+</html>

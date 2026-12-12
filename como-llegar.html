@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo llegar | Sentí TPQ</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      color: #1a1a2e;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO */
+    .encabezado {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 8px 5%;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .menu a:hover {
+      text-decoration: underline;
+    }
+
+    /* --- VARIABLES Y ESTILOS ORIGINALES DE CÓMO LLEGAR --- */
+    :root {
+      --color-primario: #06ccee;
+      --color-primario-oscuro: #049cb6;
+      --color-texto-titulo: #1a202c;
+      --color-texto-cuerpo: #4a5568;
+      --color-fondo-contenedor: #ffffff;
+      --color-fondo-tarjeta: #f8fafc;
+      --color-borde: #e2e8f0;
+      --sombra-contenedor: 0 12px 30px -8px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
+      --sombra-tarjeta: 0 4px 14px rgba(0, 0, 0, 0.05);
+      --radio-contenedor: 16px;
+    }
+
+    .tarjeta-tapalque {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 38px 32px;
+      background-color: var(--color-fondo-contenedor);
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio-contenedor);
+      box-shadow: var(--sombra-contenedor);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .encabezado-seccion {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .info-pill {
+      display: inline-block;
+      background: #e0f7fc;
+      color: #006d84;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .encabezado-seccion h2 {
+      margin: 0;
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--color-texto-titulo);
+      letter-spacing: -0.5px;
+    }
+
+    .encabezado-seccion p {
+      margin: 8px auto 0;
+      color: var(--color-texto-cuerpo);
+      font-size: 1.02rem;
+    }
+
+    .linea-decorativa {
+      width: 64px;
+      height: 4px;
+      background-color: var(--color-primario);
+      margin: 14px auto 0;
+      border-radius: 2px;
+    }
+
+    .mapa-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid var(--color-borde);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--sombra-tarjeta);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .mapa-marco {
+      overflow: hidden;
+      background: #eef6f8;
+    }
+
+    .mapa-marco img.mi-imagen {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .mapa-card:hover .mapa-marco img.mi-imagen {
+      transform: scale(1.03);
+    }
+
+    .mapa-pie {
+      padding: 16px;
+      text-align: center;
+    }
+
+    .mapa-pie p {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .btn-mapa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--color-primario);
+      color: #0b2e36;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 20px;
+      border-radius: 8px;
+      margin-top: 6px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 2px 6px rgba(6, 204, 238, 0.28);
+    }
+
+    .btn-mapa:hover {
+      background-color: var(--color-primario-oscuro);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .navegacion-pie {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--color-borde);
+    }
+
+    @media (max-width: 768px) {
+      .tarjeta-tapalque {
+        padding: 22px 16px;
+        margin: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="encabezado">
+  <a href="index.html" class="logo">
+    <img src="logo/sentitpq.jpg" alt="logo senti tapalque" class="logo-nav">
+  </a>
+  <a href="index.html" class="marca-header">
+    <div class="marca-textos">
+      <span class="marca-titulo">Sentí <span class="marca-destacado">TPQ</span></span>
+      <span class="marca-subtitulo">TURISMO &amp; INFO</span>
+    </div>
+  </a>
+
+  <nav class="menu">
+    <div class="menu-desplegable">
+      <a href="informacion-general.html">Descubrí TPQ ▾</a>
+      <div class="submenu-opciones">
+        <a href="informacion-general.html">Información general</a>
+        <a href="index.html#lugares-historicos">Lugares históricos</a>
+        <a href="espacios-verdes.html">Espacios verdes</a>
+        <a href="index.html#arquitectura-antigua">Arquitectura antigua</a>
+        <a href="index.html#arquitectura-moderna">Arquitectura moderna</a>
+        <a href="index.html#fiestas-populares">Fiestas populares</a>
+        <a href="index.html#shows">Shows</a>
+        <a href="index.html#actividades-recreativas">Actividades recreativas</a>
+      </div>
+    </div>
+
+    <div class="menu-desplegable">
+      <a href="index.html#Planificacion">Visitá TPQ ▾</a>
+      <div class="submenu-opciones">
+        <a href="como-llegar.html">Cómo llegar</a>
+        <a href="index.html#hospedajes">Hospedajes</a>
+        <a href="index.html#gastronomia">Gastronomía</a>
+        <a href="index.html#estaciones-de-servicio">Estaciones de servicio</a>
+        <a href="index.html#comercios">Comercios locales</a>
+      </div>
+    </div>
+
+    <a href="index.html#propuesta-educativa">Estudiá en TPQ</a>
+  </nav>
+</header>
+
+<section id="como-llegar" class="tarjeta-tapalque">
+  <header class="encabezado-seccion">
+    <span class="info-pill">Partido de Tapalqué · Bs. As.</span>
+    <h2>Cómo llegar</h2>
+    <p>A 268 km de CABA y a 287 km de La Plata, en el centro de la Provincia de Buenos Aires</p>
+    <div class="linea-decorativa"></div>
+  </header>
+
+  <div class="mapa-card">
+    <div class="mapa-marco">
+      <img src="mapa/mapa.webp" alt="Mapa de ubicación en Tapalqué" class="mi-imagen">
+    </div>
+    <div class="mapa-pie">
+      <p>Ubicación en la Provincia de Buenos Aires</p>
+      <a href="https://maps.app.goo.gl/16CiX9FLBmGQzkBn6" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+        🗺️ Cómo llegar en Google Maps
+      </a>
+    </div>
+  </div>
+
+  <div class="navegacion-pie">
+    <a href="index.html" class="btn-mapa">← Volver al inicio</a>
+    <a href="informacion-general.html" class="btn-mapa">Ver información general →</a>
+  </div>
+</section>
+
+</body>
+</html>

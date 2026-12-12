@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudiá en TPQ | Sentí TPQ — Turismo &amp; Info</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 16px;
+      color: #252b22;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.65;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO */
+    .encabezado {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 10px 5%;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .marca-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-nav {
+      height: 58px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .marca-titulo {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .marca-subtitulo {
+      color: #d6dec9;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .menu a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .menu-desplegable {
+      position: relative;
+    }
+
+    .submenu-opciones {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 215px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      padding: 8px;
+      z-index: 200;
+    }
+
+    .submenu-opciones a {
+      display: block;
+      color: #34422c;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .submenu-opciones a:hover {
+      background: #eff2ec;
+    }
+
+    .menu-desplegable:hover .submenu-opciones {
+      display: block;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .pagina-educacion {
+      width: 100%;
+      max-width: 1020px;
+      margin: 28px auto 48px;
+      padding: 0 16px;
+    }
+
+    .panel-educacion {
+      background: #fcfcf9;
+      border: 1px solid #d5dccd;
+      border-top: 6px solid #556b48;
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 10px 26px rgba(34, 43, 29, 0.16);
+    }
+
+    .pill-edu {
+      display: inline-block;
+      background-color: #e9ede3;
+      color: #4a5d3f;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .panel-educacion h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      color: #34422c;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .subtitulo-edu {
+      font-size: 1.08rem;
+      color: #556b48;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .linea-verde {
+      width: 64px;
+      height: 4px;
+      background: linear-gradient(90deg, #4a5d3f, #8a9b78);
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .intro-edu {
+      font-size: 1rem;
+      color: #2f362c;
+      margin-bottom: 26px;
+    }
+
+    .lista-instituciones {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .card-institucion {
+      background: #f7f8f4;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(45, 56, 38, 0.08);
+      border: 1px solid #d7ded0;
+      border-top: 4px solid #556b48;
+      padding: 24px 22px;
+    }
+
+    .card-institucion.borde-medio {
+      border-top-color: #6b7f5c;
+    }
+
+    .card-institucion.borde-suave {
+      border-top-color: #829472;
+    }
+
+    .card-institucion h2 {
+      font-size: 1.4rem;
+      color: #34422c;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .card-institucion p {
+      font-size: 0.96rem;
+      color: #2f362c;
+      margin-bottom: 14px;
+    }
+
+    .desplegable-edu {
+      background: #ffffff;
+      border: 1px solid #d5dccd;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .desplegable-edu summary {
+      cursor: pointer;
+      padding: 13px 16px;
+      background: #ebefe6;
+      color: #34422c;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .desplegable-edu summary:hover {
+      background: #e1e7da;
+    }
+
+    .contenido-desplegable {
+      padding: 18px;
+    }
+
+    .contenido-desplegable h3 {
+      font-size: 1.02rem;
+      color: #34422c;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .contenido-desplegable ul {
+      font-size: 0.94rem;
+      color: #2f362c;
+      padding-left: 20px;
+      margin-bottom: 16px;
+    }
+
+    .contenido-desplegable li {
+      margin-bottom: 7px;
+    }
+
+    .caja-historia {
+      background: #f7f8f4;
+      border: 1px solid #d7ded0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .caja-historia h4 {
+      margin-bottom: 8px;
+      color: #4a5d3f;
+      font-size: 0.96rem;
+    }
+
+    .caja-consulta {
+      background-color: #f1f4ec;
+      border-left: 4px solid #556b48;
+      border-radius: 0 12px 12px 0;
+      padding: 13px 15px;
+      font-size: 0.9rem;
+      color: #262e23;
+    }
+
+    .grilla-cursos {
+      list-style: none !important;
+      padding-left: 0 !important;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 6px 18px;
+      margin-bottom: 16px;
+    }
+
+    .pie-pagina {
+      background-color: rgb(34, 3, 124);
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 5%;
+      font-size: 0.9rem;
+    }
+
+    .pie-pagina a {
+      color: #d6dec9;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .encabezado {
+        justify-content: center;
+        text-align: center;
+      }
+      .menu {
+        justify-content: center;
+        width: 100%;
+      }
+      .panel-educacion {
+        padding: 22px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="encabezado">
+  <a href="index.html" class="marca-header">
+    <img src="logo/sentitpq.jpg" alt="Logo Sentí Tapalqué" class="logo-nav">
+    <div>
+      <div class="marca-titulo">Sentí TPQ</div>
+      <div class="marca-subtitulo">TURISMO &amp; INFO · TAPALQUÉ</div>
+    </div>
+  </a>
+
+  <nav class="menu" aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+
+    <div class="menu-desplegable">
+      <a href="index.html#atractivos">Descubrí TPQ ▾</a>
+      <div class="submenu-opciones">
+        <a href="informacion-general.html">Información general</a>
+        <a href="lugares-historicos.html">Lugares históricos</a>
+        <a href="espacios-verdes.html">Espacios verdes</a>
+        <a href="arquitectura-antigua.html">Arquitectura antigua</a>
+        <a href="arquitectura-moderna.html">Arquitectura moderna</a>
+        <a href="fiestastpq.html">Fiestas populares</a>
+        <a href="showstpq.html">Shows</a>
+        <a href="actividades.html">Actividades recreativas</a>
+      </div>
+    </div>
+
+    <div class="menu-desplegable">
+      <a href="hospedajes.html">Visitá TPQ ▾</a>
+      <div class="submenu-opciones">
+        <a href="como-llegar.html">Cómo llegar</a>
+        <a href="hospedajes.html">Hospedajes</a>
+        <a href="gastronomiatpq.html">Gastronomía</a>
+        <a href="comercios.html">Comercios locales</a>
+      </div>
+    </div>
+
+    <a href="educacion.html">Estudiá en TPQ</a>
+  </nav>
+</header>
+
+<main class="pagina-educacion">
+  <section id="propuesta-educativa" class="panel-educacion">
+
+    <span class="pill-edu">Educación · Pública, gratuita, inclusiva</span>
+    <h1>Carreras universitarias, terciarias, cursos y oficios</h1>
+    <p class="subtitulo-edu">La oferta educativa superior en Tapalqué para el ciclo lectivo 2027</p>
+    <div class="linea-verde"></div>
+
+    <p class="intro-edu">
+      La ciudad de Tapalqué continúa ampliando y consolidando su oferta educativa superior para el <strong>ciclo lectivo 2027</strong>, con múltiples opciones para quienes desean iniciar o continuar sus estudios en el ámbito local. Esta expansión y diversificación representa un paso firme hacia la consolidación de la ciudad como un polo educativo regional, brindando mayor acceso y oportunidades para toda la comunidad.
+    </p>
+
+    <div class="lista-instituciones">
+
+      <!-- TARJETA 1: CENTRO UNIVERSITARIO -->
+      <article id="centro-universitario" class="card-institucion">
+        <span class="pill-edu">Nivel Universitario</span>
+        <h2>Centro Universitario de Tapalqué</h2>
+
+        <p>
+          Desde su inauguración en mayo de 2025, Tapalqué cuenta con un Centro Universitario propio, equipado para el dictado presencial y semipresencial de carreras provenientes de universidades públicas nacionales y provinciales. Entre las opciones que se han impartido en el distrito se encuentran la <strong>Tecnicatura Universitaria en Hotelería y Turismo</strong> (Universidad Provincial de Ezeiza) y la <strong>Diplomatura en Producción y Gestión de Alimentos</strong> (Universidad Nacional Arturo Jauretche).
+        </p>
+
+        <p>
+          Además, en el marco de la Expoeducar local, se impulsan opciones de formación continua a través del espacio <strong>"Tapalqué Enseña"</strong>, resultado de la articulación con la Facultad de Ciencias Sociales de la Universidad Nacional del Centro de la Provincia de Buenos Aires (UNICEN), con inicio previsto para 2027. Esta propuesta se complementa con convenios universitarios que permiten la capacitación a distancia gracias al <strong>Programa Puentes</strong> y acuerdos con la UNICEN.
+        </p>
+
+        <details class="desplegable-edu">
+          <summary>🎓 Ver carreras confirmadas e inscripción 2027</summary>
+          <div class="contenido-desplegable">
+            <h3>Carreras y trayectos confirmados:</h3>
+            <ul>
+              <li><strong>Tecnicatura Universitaria en Hotelería y Turismo:</strong> dictada por la Universidad Provincial de Ezeiza (UPE), con modalidad mixta y una duración de dos años y medio.</li>
+              <li><strong>Tecnicatura Universitaria en Programación:</strong> ofrecida por la Universidad Tecnológica Nacional (UTN – Facultad Regional General Pacheco), cuya primera cohorte de egresados ya obtuvo su título oficial en Tapalqué.</li>
+              <li><strong>Trayecto de Formación Profesional en Desarrollo de Software:</strong> también a través de la UTN Facultad Regional General Pacheco, destinado a capacitación laboral en tecnología.</li>
+            </ul>
+
+            <div class="caja-consulta">
+              <strong>Consultas e inscripción 2027:</strong> La apertura de cohortes en las carreras del Programa Puentes dependerá de los convenios anuales del Municipio. Acercate al Centro Universitario de lunes a viernes de 8:00 a 14:00 hs o consultá en el Facebook oficial de la Municipalidad de Tapalqué.
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- TARJETA 2: ISFDyT N° 91 -->
+      <article id="isfd-91" class="card-institucion borde-medio">
+        <span class="pill-edu">Nivel Terciario</span>
+        <h2>Instituto Superior de Formación Docente y Técnica N° 91 (ISFDyT N° 91)</h2>
+
+        <p>
+          El Instituto Superior de Formación Docente y Técnica N° 91 "Dr. René Favaloro" (Av. San Martín 97) ya abrió la preinscripción para diversas carreras, ofreciendo alternativas públicas y gratuitas tanto en educación como en áreas técnicas y de salud.
+        </p>
+
+        <details class="desplegable-edu">
+          <summary>📚 Ver carreras vigentes, historia e inscripción 2027</summary>
+          <div class="contenido-desplegable">
+            <h3>Propuestas académicas vigentes:</h3>
+            <ul>
+              <li><strong>Profesorado de Educación Primaria</strong></li>
+              <li><strong>Profesorado de Educación Inicial</strong></li>
+              <li><strong>Profesorado de Educación Física</strong></li>
+              <li><strong>Tecnicatura Superior en Enfermería</strong></li>
+              <li><strong>Tecnicatura Superior en Acompañamiento Terapéutico</strong></li>
+            </ul>
+
+            <div class="caja-historia">
+              <h4>📖 Historia de la institución (desde 1988)</h4>
+              <p>
+                El Instituto nació en marzo de 1988 como un anexo del Instituto Superior de Formación Docente N° 2 de la ciudad de Azul. Su creación respondió a una necesidad fundamental de Tapalqué: contar con una institución pública de nivel terciario para que los jóvenes y adultos del distrito pudieran estudiar sin tener que desarraigarse. En 1991 el establecimiento logró su independencia, comenzando con carreras clave para la región como el Magisterio Especializado en Educación Primaria e Inicial y la Tecnicatura Superior en Administración Agropecuaria.
+              </p>
+              <p style="margin-bottom: 0;">
+                Con el tiempo, la institución adoptó el nombre del <strong>Dr. René Favaloro</strong>, en homenaje a su legado de compromiso social, vocación docente y defensa de la educación pública. A lo largo de más de tres décadas de trayectoria desde su sede en Av. San Martín 97, el instituto fue diversificando su oferta para acompañar las demandas laborales y educativas del distrito.
+              </p>
+            </div>
+
+            <div class="caja-consulta">
+              <strong>Consultas e inscripción 2027:</strong> Acercate a la sede en <strong>Av. San Martín 97</strong> de lunes a viernes de 18:00 a 21:30 hs, comunicate al (02283) 42-0976 o consultá en el Instagram oficial <strong>@instituto91tapalque</strong>.
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- TARJETA 3: CFP N° 402 -->
+      <article id="cfp-402" class="card-institucion borde-suave">
+        <span class="pill-edu">Formación Profesional y Oficios</span>
+        <h2>Centro de Formación Profesional N° 402 (CFP N° 402)</h2>
+
+        <p>
+          El Centro de Formación Profesional N° 402 continúa consolidando su rol en la formación técnica y laboral en el distrito, con cursos en distintas áreas estratégicas para la comunidad. En el área de <strong>Textil e Indumentaria</strong> se propone la confección de indumentaria y blancos (como sábanas y mantas), con prácticas en instituciones locales, entre ellas el Complejo de Adultos Mayores. En <strong>Construcción y Electricidad</strong> se dictan cursos de electricidad domiciliaria básica e instalaciones en inmuebles, en colaboración con programas locales como el de EDEA.
+        </p>
+
+        <p>
+          La oferta en <strong>Gastronomía y Alimentos</strong> incluye cursos de manipulación de alimentos, panadería y elaboración, mientras que en <strong>Administración e Informática</strong> se capacita en Operador de informática para administración y gestión, fortaleciendo así perfiles profesionales para el mercado laboral local.
+        </p>
+
+        <details class="desplegable-edu">
+          <summary>🛠️ Ver listado completo de cursos e inscripción 2027</summary>
+          <div class="contenido-desplegable">
+            <h3>Oferta educativa para 2027 (Inscripción abierta):</h3>
+            <ul class="grilla-cursos">
+              <li>🔹 Operador en Elaboración de Conservas de Frutas y Hortalizas.</li>
+              <li>🔹 Instalador y Reparador de Equipos de climatización.</li>
+              <li>🔹 Armador y montador de paneles y cielorrasos de placas de roca de yeso.</li>
+              <li>🔹 Capacitación en depilación.</li>
+              <li>🔹 Capacitación en manicuría.</li>
+              <li>🔹 Montador electricista domiciliario.</li>
+              <li>🔹 Instalador de sistemas de muy baja tensión.</li>
+              <li>🔹 Operador de máquina para la confección indumentaria.</li>
+              <li>🔹 Operador de cuidados de adultos mayores.</li>
+              <li>🔹 Pastelero.</li>
+              <li>🔹 Habilidades digitales.</li>
+              <li>🔹 Usuario de IA generativa.</li>
+              <li>🔹 Especialización profesional en administración de base de datos.</li>
+              <li>🔹 Especialización profesional en gestión de emprendimientos productivos.</li>
+              <li>🔹 Auxiliar en marketing de servicios.</li>
+              <li>🔹 Herrero.</li>
+              <li>🔹 Auxiliar administrativo de Pymes.</li>
+            </ul>
+
+            <div class="caja-consulta">
+              <strong>Consultas e inscripción 2027:</strong> Acercate a la sede en <strong>Gdor. Udaondo y 1° de Mayo</strong> de lunes a viernes de 17:00 a 21:30 hs, con fotocopia de DNI y certificado de estudios que acredite tu nivel educativo.
+            </div>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="pie-pagina">
+  <p><strong>Sentí TPQ</strong> · Educación en Tapalqué · <a href="index.html">Volver al inicio</a></p>
+</footer>
+<div style="text-align: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid #d7ded0;">
+      <a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; background-color: #4a5d3f; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 11px 22px; border-radius: 999px; box-shadow: 0 4px 12px rgba(52, 66, 44, 0.18);">
+        ← Volver al inicio
+      </a>
+    </div>
+</body>
+</html>

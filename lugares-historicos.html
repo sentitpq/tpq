@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentí TPQ | Turismo &amp; Info</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 16px;
+      color: #1a1a2e;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.7;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO ADAPTABLE (RESPONSIVE) */
+    .encabezado {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 8px 5%;
+    }
+
+    .logo-img {
+      height: 75px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .menu a:hover {
+      text-decoration: underline;
+    }
+
+    .imagen-principal {
+      width: 100%;
+      height: auto;
+      display: block;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ESTILO UNIFICADO PARA TODAS LAS TARJETAS DE LA PÁGINA */
+    .tarjeta-tapalque {
+      background: #ffffff;
+      width: 100%;
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+      border-top: 6px solid #52b788;
+      box-sizing: border-box;
+    }
+
+    /* ADAPTABILIDAD A PANTALLAS MÁS CHICAS */
+    @media (max-width: 1100px) {
+      .comercios-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .comercios-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .encabezado {
+        justify-content: center;
+        text-align: center;
+      }
+      .menu {
+        justify-content: center;
+        width: 100%;
+      }
+      .tarjeta-tapalque {
+        margin: 20px 12px;
+        padding: 20px;
+      }
+    }
+    @media (max-width: 480px) {
+      .comercios-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<style>
+  /* --- VARIABLES Y ESTILOS GENERALES COMPARTIDOS --- */
+  :root {
+    --color-primario: #06ccee;
+    --color-primario-oscuro: #049cb6;
+    --color-texto-titulo: #1a202c;
+    --color-texto-cuerpo: #4a5568;
+    --color-fondo-contenedor: #ffffff;
+    --color-fondo-tarjeta: #f8fafc;
+    --color-fondo-imagen: #f2f6f8;
+    --color-fondo-detalle: #edf2f7;
+    --color-borde: #e2e8f0;
+    --sombra-contenedor: 0 12px 30px -8px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
+    --sombra-tarjeta: 0 4px 14px rgba(0, 0, 0, 0.05);
+    --radio-contenedor: 16px;
+    --radio-tarjeta: 12px;
+  }
+
+  /* Contenedor principal unificado para ambas secciones */
+  .tarjeta-tapalque {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 38px 32px;
+    background-color: var(--color-fondo-contenedor);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-contenedor);
+    box-shadow: var(--sombra-contenedor);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  /* Encabezados de sección */
+  .encabezado-seccion {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .info-pill {
+    display: inline-block;
+    background: #e0f7fc;
+    color: #006d84;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+.encabezado-seccion h2 {
+    margin: 0;
+    font-size: 2.05rem;
+    font-weight: 800;
+    color: var(--color-texto-titulo);
+    letter-spacing: -0.5px;
+  }
+  .encabezado-seccion p {
+    margin: 8px auto 0;
+    color: var(--color-texto-cuerpo);
+    font-size: 1.02rem;
+  }
+
+  .linea-decorativa {
+    width: 64px;
+    height: 4px;
+    background-color: var(--color-primario);
+    margin: 14px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Botón unificado de Google Maps */
+  .btn-mapa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-primario);
+    color: #0b2e36;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 11px 20px;
+    border-radius: 8px;
+    margin-top: 6px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    box-shadow: 0 2px 6px rgba(6, 204, 238, 0.28);
+  }
+
+  .btn-mapa:hover {
+    background-color: var(--color-primario-oscuro);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  /* Desplegables unificados */
+  .desplegable-historia {
+    margin-top: 18px;
+    border-top: 1px solid var(--color-borde);
+    padding-top: 14px;
+  }
+
+  .desplegable-historia summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #006d84;
+    background-color: #f4fbfd;
+    border: 1px solid #d4eef5;
+    border-left: 4px solid var(--color-primario);
+    padding: 12px 16px;
+    border-radius: 8px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+  }
+
+  .desplegable-historia summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .desplegable-historia summary::after {
+    content: '+';
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--color-primario-oscuro);
+  }
+
+  .desplegable-historia[open] summary::after {
+    content: '−';
+  }
+
+  .desplegable-historia summary:hover {
+    background-color: #e6f7fb;
+  }
+
+  .detalles-info {
+    padding: 16px 10px 4px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--color-texto-cuerpo);
+  }
+
+  .detalles-info h4 {
+    color: #005b6e;
+    font-size: 0.98rem;
+    margin: 18px 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-left: 3px solid var(--color-primario);
+    padding-left: 10px;
+  }
+
+  .detalles-info h4:first-child {
+    margin-top: 0;
+  }
+
+  .detalles-info h5 {
+    color: #005b6e;
+    font-size: 0.92rem;
+    margin: 16px 0 6px 0;
+    text-transform: uppercase;
+  }
+
+  .detalles-info ul {
+    padding-left: 20px;
+    margin: 8px 0;
+  }
+
+  .detalles-info li {
+    margin-bottom: 5px;
+  }
+
+
+  /* =========================================================
+     ESTILOS ESPECÍFICOS: LUGARES HISTÓRICOS
+     ========================================================= */
+  .lista-lugares-apilados {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .card-lugar-apilada {
+    background-color: var(--color-fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+    padding: 26px;
+    box-shadow: var(--sombra-tarjeta);
+  }
+
+  .card-lugar-apilada h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.45rem;
+    color: var(--color-texto-titulo);
+    border-bottom: 2px solid var(--color-primario);
+    padding-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .ficha-superior {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .ficha-foto {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background-color: var(--color-fondo-imagen);
+    border-radius: 10px;
+    border: 1px solid var(--color-borde);
+    overflow: hidden;
+  }
+
+  .ficha-foto > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .ficha-texto p {
+    margin: 0 0 14px 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-texto-cuerpo);
+  }
+
+  /* Carrusel Pulpería */
+  .carrusel-pulperia {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .carrusel-pulperia::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carrusel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .carrusel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .btn-carrusel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(26, 32, 44, 0.7);
+    color: #ffffff;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: background-color 0.2s;
+  }
+
+  .btn-carrusel:hover {
+    background: var(--color-primario);
+  }
+
+  .btn-carrusel.prev {
+    left: 10px;
+  }
+
+  .btn-carrusel.next {
+    right: 10px;
+  }
+
+  .indicador-deslizar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #475569;
+    margin: 0;
+    padding: 5px;
+    background: rgba(233, 239, 242, 0.92);
+    pointer-events: none;
+  }
+
+  /* --- RESPONSIVO --- */
+  @media (max-width: 900px) {
+    .info-destacados {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-info-general {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .tarjeta-tapalque {
+      padding: 22px 16px;
+      margin: 16px;
+    }
+
+    .card-lugar-apilada {
+      padding: 18px;
+    }
+
+    .ficha-superior {
+      grid-template-columns: 1fr;
+    }
+
+    .ficha-foto {
+      height: 250px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .info-destacados {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<!-- =========================================================
+     2. SECCIÓN: ATRACTIVOS - LUGARES HISTÓRICOS
+     ========================================================= -->
+<section id="lugares-historicos" class="tarjeta-tapalque">
+
+  <header class="encabezado-seccion">
+    <span class="info-pill">Patrimonio y raíces del Partido de Tapalqué</span>
+    <h2>Lugares Históricos</h2>
+    <p>Sitios emblemáticos que narran la frontera sur, la vida rural y la historia local</p>
+    <div class="linea-decorativa"></div>
+  </header>
+
+  <div class="lista-lugares-apilados">
+
+    <!-- 1. CANTÓN TAPALQUÉ VIEJO -->
+    <article class="card-lugar-apilada" style="margin-bottom: 28px;">
+      <h3>🗿 Cantón Tapalqué Viejo</h3>
+
+      <div class="ficha-superior">
+        <div class="ficha-foto">
+          <img src="lugares de tapalque/canton/canton1.webp"
+               alt="Cantón Tapalqué Viejo"
+               loading="lazy">
+        </div>
+
+        <div class="ficha-texto">
+          <p>
+            Lugar donde se encontraba el fuerte más importante en la
+            <strong>Línea de Frontera Sur</strong>.
+          </p>
+
+          <p>
+            Fue habitado permanentemente desde 1831 hasta 1855,
+            cuando se decidió trasladar la población y fundar el
+            Nuevo Fortín Tapalqué, a 17 kilómetros al norte,
+            donde actualmente se halla la ciudad.
+          </p>
+
+          <a href="https://www.google.com/maps/place/Cant%C3%B3n+Tapalqu%C3%A9+Viejo/data=!4m2!3m1!1s0x0:0x77f8b930b28bb054?sa=X&ved=1t:2428&ictx=111"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-mapa">
+            📍 Cómo llegar en Google Maps
+          </a>
+        </div>
+      </div>
+
+      <!-- DESPLEGABLE HISTORIA CANTÓN -->
+      <details class="desplegable-historia">
+        <summary>Historia, identidad local e investigación arqueológica del Cantón</summary>
+
+        <div class="detalles-info">
+          <h4>Ubicación</h4>
+          <p>
+            El sitio histórico y arqueológico Cantón Tapalqué Viejo o
+            Guardia del Tapalqué, está ubicado en la estancia
+            “La María”, establecimiento ganadero de 2250 hectáreas,
+            propiedad de la entidad benéfica "Patronato de la Infancia",
+            en el Partido de Tapalqué (Provincia de Buenos Aires, Argentina).
+          </p>
+
+          <h4>Historia del Cantón Tapalqué Viejo</h4>
+          <p>
+            La Historia destaca al Cantón Tapalqué Viejo por dos batallas:
+            la de octubre de 1836, un enfrentamiento entre vorogas,
+            indígenas provenientes de Chile, y tropas acantonadas,
+            y la de 1839, un ataque al cantón ejecutado por Calfucurá.
+          </p>
+
+          <p>
+            Fue una fortificación del período preformativo del Estado
+            argentino y conformó la denominada “Línea de Fuertes y
+            Fortines de la Frontera Sur de la Provincia de Buenos Aires”.
+          </p>
+
+          <p>
+            Fue declarado Lugar Histórico por la Comisión Nacional de
+            Lugares Históricos. Fue fundado en noviembre de 1831 por
+            el gobernador Juan Manuel de Rosas, en tierras otorgadas
+            al Gral. Marcos Balcarce.
+          </p>
+
+          <h4>La identidad local, ganadería y agricultura como legado</h4>
+          <p>
+            El Cantón Tapalqué no se limitó a la ocupación del espacio
+            de la fortificación, sino que abarcó un área común para el
+            desarrollo de actividades de sociedades. La investigación
+            en el Cantón Tapalqué Viejo aborda el estudio de dicha
+            interacción, la del pasado y la del presente.
+          </p>
+
+          <p>
+            El recurso agrícola estuvo influenciado por la cultura de
+            los pueblos originarios. Se cultivaban hortalizas, frutas,
+            y se criaban animales de todo tipo. Este lugar histórico
+            permite conocer nuestro legado cultural, cómo la agricultura
+            y la ganadería ofrecieron un recurso vital para la permanencia
+            y desarrollo del asentamiento.
+          </p>
+
+          <h5>Investigación Arqueológica</h5>
+          <p>
+            Se llevó a cabo un Proyecto de Investigación Arqueológico,
+            con el cual se pudo recopilar información sobre la vida
+            en el fuerte. Las investigaciones muestran evidencia de
+            producción ganadera. Según el modelo de tipo
+            probabilístico-estratificado, los estratos considerados
+            fueron los siguientes:
+          </p>
+
+          <ul>
+            <li>Áreas de basural.</li>
+            <li>Áreas de elevaciones o montículos.</li>
+            <li>Áreas de zanjas.</li>
+            <li>Áreas de potreros y/o quintas.</li>
+          </ul>
+        </div>
+      </details>
+    </article>
+
+    <!-- 2. PULPERÍA SAN GERVASIO -->
+    <article class="card-lugar-apilada">
+      <h3>🍻 Pulpería San Gervasio</h3>
+
+      <div class="ficha-superior">
+        <div class="ficha-foto">
+          <button type="button" class="btn-carrusel prev" aria-label="Foto anterior" onclick="moverCarrusel(-1)">&#10094;</button>
+
+          <div class="carrusel-pulperia" id="carruselPulperia">
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia1.webp" alt="Pulpería San Gervasio" loading="lazy">
+            </div>
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia02.webp" alt="Pulpería 2" loading="lazy">
+            </div>
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia 01.webp" alt="Pulpería 1" loading="lazy">
+            </div>
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia3.webp" alt="Pulpería 4" loading="lazy">
+            </div>
+            <div class="carrusel-slide">
+              <img src="lugares de tapalque/pulperia/pulperia4.webp" alt="Pulpería 5" loading="lazy">
+            </div>
+          </div>
+
+          <button type="button" class="btn-carrusel next" aria-label="Foto siguiente" onclick="moverCarrusel(1)">&#10095;</button>
+          <p class="indicador-deslizar">↔ Usá las flechas o deslizá para ver más ↔</p>
+        </div>
+
+        <div class="ficha-texto">
+          <p>
+            Antigua posta fundacional de <strong>1850</strong> ubicada en el paraje Campodónico, sobre la Ruta Provincial 50.
+          </p>
+
+          <p>
+            Conservada intacta en plena llanura pampeana, permite viajar al pasado, disfrutar de picadas criollas, artesanías regionales y conocer la historia viva del límite entre Tapalqué y Azul.
+          </p>
+
+          <a href="https://www.google.com/maps/place/Pulper%C3%ADa+San+Gervasio/data=!4m2!3m1!1s0x0:0x9d6a8ed5757e86f7?sa=X&ved=1t:2428&ictx=111"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-mapa">
+            📍 Cómo llegar en Google Maps
+          </a>
+        </div>
+      </div>
+
+      <!-- DESPLEGABLE HISTORIA PULPERÍA -->
+      <details class="desplegable-historia">
+        <summary>Historia y tradiciones de la Pulpería San Gervasio</summary>
+
+        <div class="detalles-info">
+          <h4>Historia</h4>
+          <p>
+            El lugar fue una posta a la que en carretas, diligencias y carros, llegaban los hombres y los materiales con los que rehicieron el pueblo en su ubicación actual.
+          </p>
+          <p>
+            Fundada alrededor del año 1850, se conserva intacta y forma parte del patrimonio histórico de la zona.
+          </p>
+          <p>
+            Ubicada en el paraje Campodónico, sobre la Ruta Provincial 50 y en el límite entre los partidos de Azul y Tapalqué, ofrece un atractivo viaje al pasado donde, además de observar la flora y fauna autóctona, se puede recorrer un comercio repleto de tradiciones.
+          </p>
+        </div>
+      </details>
+    </article>
+
+  </div>
+
+</section>

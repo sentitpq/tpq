@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comercios Locales | Sentí TPQ — Turismo &amp; Info</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 16px;
+      color: #1f2d27;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.65;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO */
+    .encabezado {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 10px 5%;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo-nav {
+      height: 58px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+    }
+
+    .marca-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .marca-titulo {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .marca-subtitulo {
+      color: #b7e4c7;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .menu a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .menu-desplegable {
+      position: relative;
+    }
+
+    .submenu-opciones {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 215px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      padding: 8px;
+      z-index: 200;
+    }
+
+    .submenu-opciones a {
+      display: block;
+      color: #1b4332;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .submenu-opciones a:hover {
+      background: #e8f3ee;
+    }
+
+    .menu-desplegable:hover .submenu-opciones {
+      display: block;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .pagina-comercios {
+      width: 100%;
+      max-width: 1140px;
+      margin: 26px auto 48px;
+      padding: 0 16px;
+    }
+
+    .panel-principal {
+      background: #ffffff;
+      border: 1px solid #dce8e1;
+      border-top: 6px solid #2d6a4f;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 26px rgba(15, 45, 32, 0.14);
+    }
+
+    .encabezado-seccion {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .pill-rubro {
+      display: inline-block;
+      background: #e8f3ee;
+      color: #2d6a4f;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .encabezado-seccion h1 {
+      color: #1b4332;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .intro-guia {
+      background-color: rgba(235, 226, 255, 0.75);
+      border-left: 5px solid rgb(87, 5, 238);
+      padding: 14px 18px;
+      border-radius: 12px;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      font-size: 0.98rem;
+      font-style: italic;
+      color: #241546;
+    }
+
+    /* BARRA DE BÚSQUEDA Y FILTROS */
+    .barra-herramientas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f4f9f6;
+      border: 1px solid #d8e8df;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 24px;
+    }
+
+    .buscador-comercios {
+      flex: 1 1 240px;
+      padding: 9px 14px;
+      border: 1.5px solid #b7d4c4;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #1f2d27;
+      background: #ffffff;
+    }
+
+    .buscador-comercios:focus {
+      outline: 2px solid #2d6a4f;
+      border-color: #2d6a4f;
+    }
+
+    .filtros-rubro {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-filtro {
+      border: 1.5px solid #2d6a4f;
+      background: #ffffff;
+      color: #1b4332;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-filtro.activo,
+    .btn-filtro:hover {
+      background: #2d6a4f;
+      color: #ffffff;
+    }
+
+    /* BLOQUE DESTACADO: ESTACIONES DE SERVICIO */
+    .bloque-rubro {
+      margin-bottom: 28px;
+      padding-top: 8px;
+    }
+
+    .bloque-rubro.oculto,
+    .tarjeta-item.oculto {
+      display: none !important;
+    }
+
+    .titulo-bloque {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #e8f3ee;
+    }
+
+    .titulo-bloque h2 {
+      color: #1b4332;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .contador-rubro {
+      background: #e8f3ee;
+      color: #1b4332;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .grilla-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card-comercio {
+      background: #f9fcfa;
+      border: 1px solid #d8e8df;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-comercio:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(27, 67, 50, 0.11);
+    }
+
+    .card-comercio.destacada-estacion {
+      background: #f2f9f5;
+      border: 1.5px solid #2d6a4f;
+    }
+
+    .foto-comercio {
+      width: 100%;
+      height: 175px;
+      background: #e8f3ee;
+      overflow: hidden;
+    }
+
+    .foto-comercio img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cuerpo-card {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .fila-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge-mini {
+      background: #e8f3ee;
+      color: #2d6a4f;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-gnc {
+      background: #1b4332;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .nombre-card {
+      color: #1b4332;
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .dato-card {
+      font-size: 0.88rem;
+      color: #2d3b34;
+      margin-bottom: 7px;
+    }
+
+    .acciones-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-mapa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #2d6a4f;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-mapa:hover {
+      background: #1b4332;
+    }
+
+    .link-contacto {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #1b4332;
+      border: 1px solid #cfe3d8;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+    }
+
+    .link-contacto:hover {
+      background: #e8f3ee;
+    }
+
+    .mas-info-box {
+      margin-top: auto;
+      border-top: 1px solid #d8e8df;
+      padding-top: 10px;
+    }
+
+    .mas-info-box summary {
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1b4332;
+      list-style: none;
+    }
+
+    .mas-info-box ul {
+      margin-top: 8px;
+      padding-left: 16px;
+      font-size: 0.84rem;
+      color: #2d3b34;
+    }
+
+    .mas-info-box li {
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .grilla-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grilla-cards {
+        grid-template-columns: 1fr;
+      }
+      .encabezado {
+        justify-content: center;
+        text-align: center;
+      }
+      .menu {
+        justify-content: center;
+        width: 100%;
+      }
+      .panel-principal {
+        padding: 20px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="encabezado">
+  <a href="index.html" class="marca-header">
+    <img src="logo/sentitpq.jpg" alt="Logo Sentí Tapalqué" class="logo-nav">
+    <div>
+      <div class="marca-titulo">Sentí TPQ</div>
+      <div class="marca-subtitulo">TURISMO &amp; INFO · TAPALQUÉ</div>
+    </div>
+  </a>
+
+  <nav class="menu" aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+
+    <div class="menu-desplegable">
+      <a href="index.html#atractivos">Descubrí TPQ ▾</a>
+      <div class="submenu-opciones">
+        <a href="informacion-general.html">Información general</a>
+        <a href="lugares-historicos.html">Lugares históricos</a>
+        <a href="espacios-verdes.html">Espacios verdes</a>
+        <a href="arquitectura-antigua.html">Arquitectura antigua</a>
+        <a href="arquitectura-moderna.html">Arquitectura moderna</a>
+        <a href="fiestastpq.html">Fiestas populares</a>
+        <a href="showstpq.html">Shows</a>
+        <a href="actividades.html">Actividades recreativas</a>
+      </div>
+    </div>
+
+    <div class="menu-desplegable">
+      <a href="#comercios">Visitá TPQ ▾</a>
+      <div class="submenu-opciones">
+        <a href="como-llegar.html">Cómo llegar</a>
+        <a href="hospedajes.html">Hospedajes</a>
+        <a href="gastronomiatpq.html">Gastronomía</a>
+        <a href="comercios.html">Comercios locales</a>
+      </div>
+    </div>
+
+    <a href="educacion.html">Estudiá en TPQ</a>
+  </nav>
+</header>
+
+<main class="pagina-comercios">
+  <section id="comercios" class="panel-principal">
+
+    <div class="encabezado-seccion">
+      <span class="pill-rubro">Guía Local · Servicios y Rubros</span>
+      <h1>Comercios Locales</h1>
+    </div>
+
+    <p class="intro-guia">
+      Encontrá todo lo que necesitás en un solo lugar. Esta guía reúne los comercios, emprendimientos y prestadores de servicios de Tapalqué, organizados por rubro para que puedas consultar horarios, ubicaciones y formas de contacto rápido, tanto si vivís en la ciudad como si estás de visita.
+    </p>
+
+    <div class="barra-herramientas">
+      <input type="search" id="buscadorComercios" class="buscador-comercios"
+             placeholder="Buscar comercio, calle, combustible o rubro...">
+
+      <div class="filtros-rubro" role="group" aria-label="Filtrar por rubro">
+        <button type="button" class="btn-filtro activo" data-rubro="todos">Todos</button>
+        <button type="button" class="btn-filtro" data-rubro="estaciones">⛽ Estaciones de servicio</button>
+        <button type="button" class="btn-filtro" data-rubro="farmacias">✚ Farmacias y salud</button>
+        <button type="button" class="btn-filtro" data-rubro="regaleria">🎁 Regalería y deco</button>
+      </div>
+    </div>
+
+    <!-- RUBRO DESTACADO: ESTACIONES DE SERVICIO -->
+    <section id="estaciones-de-servicio" class="bloque-rubro" data-rubro="estaciones">
+      <div class="titulo-bloque">
+        <h2>⛽ Estaciones de Servicio</h2>
+        <span class="contador-rubro">3 comercios</span>
+      </div>
+
+      <div class="grilla-cards">
+        <article class="card-comercio destacada-estacion tarjeta-item"
+                 data-busqueda="ypf ruta 51 km 270 nafta super infinia diesel full 24 hs">
+          <div class="foto-comercio">
+            <img src="estaciones de servicio/ypf.jpg" alt="Estación YPF Tapalqué" loading="lazy">
+          </div>
+          <div class="cuerpo-card">
+            <div class="fila-badges">
+              <span class="badge-mini">Estación de servicio</span>
+              <span class="badge-mini">24 hs</span>
+            </div>
+            <h3 class="nombre-card">YPF</h3>
+            <p class="dato-card"><strong>📍 Ubicación:</strong> Ruta Nacional 51, km 270, Tapalqué</p>
+            <p class="dato-card"><strong>🕒 Horario:</strong> 24 hs</p>
+
+            <div class="acciones-card">
+              <a href="https://maps.app.goo.gl/y22czm9quUAArnzq9" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                🗺️ Ver en Maps
+              </a>
+            </div>
+
+            <details class="mas-info-box">
+              <summary>Combustibles y servicios</summary>
+              <ul>
+                <li><strong>Combustibles:</strong> Nafta Súper, Nafta Infinia, Diésel 500 e Infinia Diésel.</li>
+                <li><strong>Servicios:</strong> Tienda Full (24 hs), baños públicos, agua caliente para el mate, hielo, aire, estacionamiento amplio, juegos infantiles e YPF Gas.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="card-comercio destacada-estacion tarjeta-item"
+                 data-busqueda="gulf 9 de julio cazenave mirande nafta super premium gasoil diesel store">
+          <div class="foto-comercio">
+            <img src="estaciones de servicio/gulf.jpg" alt="Estación Gulf Tapalqué" loading="lazy">
+          </div>
+          <div class="cuerpo-card">
+            <div class="fila-badges">
+              <span class="badge-mini">Estación de servicio</span>
+            </div>
+            <h3 class="nombre-card">Gulf</h3>
+            <p class="dato-card"><strong>📍 Ubicación:</strong> 9 de Julio y J. Cazenave Mirande, Tapalqué</p>
+            <p class="dato-card"><strong>🕒 Horario:</strong> 6:00 a 22:00 hs</p>
+
+            <div class="acciones-card">
+              <a href="https://maps.app.goo.gl/CaaZG1dFrTt6vMPy5" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                🗺️ Ver en Maps
+              </a>
+            </div>
+
+            <details class="mas-info-box">
+              <summary>Combustibles y servicios</summary>
+              <ul>
+                <li><strong>Combustibles:</strong> Nafta Súper, Nafta Premium, Gasoil común y Gasoil Premium.</li>
+                <li><strong>Servicios:</strong> Tienda Gulf Store (cafetería, bebidas y kiosco), baños, aire y agua, y lubricantes.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="card-comercio destacada-estacion tarjeta-item"
+                 data-busqueda="puma rp 51 ricardo romera nafta super max premium diesel ion gnc super 7 24 hs">
+          <div class="foto-comercio">
+            <img src="estaciones de servicio/puma.jpg" alt="Estación Puma Tapalqué" loading="lazy">
+          </div>
+          <div class="cuerpo-card">
+            <div class="fila-badges">
+              <span class="badge-mini">Estación de servicio</span>
+              <span class="badge-gnc">GNC disponible</span>
+            </div>
+            <h3 class="nombre-card">Puma</h3>
+            <p class="dato-card"><strong>📍 Ubicación:</strong> RP 51 y Av. Ricardo Romera, Tapalqué</p>
+            <p class="dato-card"><strong>🕒 Horario:</strong> 24 hs</p>
+
+            <div class="acciones-card">
+              <a href="https://maps.app.goo.gl/vHjV8N8YmTkp5cpK7" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                🗺️ Ver en Maps
+              </a>
+            </div>
+
+            <details class="mas-info-box">
+              <summary>Combustibles y servicios</summary>
+              <ul>
+                <li><strong>Combustibles:</strong> Nafta Súper, Max Premium, Diésel común, Ion Diésel y GNC.</li>
+                <li><strong>Servicios:</strong> Shop Súper 7 (6:00 a 22:00 hs), Pago Fácil (lun a vie de 6:00 a 11:00 y de 17:00 a 21:00 hs), baños, aire, estacionamiento y garrafas.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RUBRO: FARMACIAS Y SALUD -->
+    <section id="farmacias-salud" class="bloque-rubro" data-rubro="farmacias">
+      <div class="titulo-bloque">
+        <h2>✚ Farmacia y Salud</h2>
+        <span class="contador-rubro">3 comercios</span>
+      </div>
+
+      <div class="grilla-cards">
+        <article class="card-comercio tarjeta-item"
+                 data-busqueda="farmacia palle 9 de julio 699 martin fierro perfumeria dermocosmetica bebes">
+          <div class="foto-comercio">
+            <img src="comercios/palle.webp" alt="Frente de Farmacia Palle en Tapalqué" loading="lazy">
+          </div>
+          <div class="cuerpo-card">
+            <div class="fila-badges">
+              <span class="badge-mini">Farmacia y salud</span>
+            </div>
+            <h3 class="nombre-card">Farmacia Palle</h3>
+            <p class="dato-card"><strong>📍 Dirección:</strong> Av. 9 de Julio 699 (esq. Martín Fierro)</p>
+
+            <div class="acciones-card">
+              <a href="https://maps.app.goo.gl/FjfCLPzsqXBf4ysy7" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                🗺️ Cómo llegar
+              </a>
+              <a href="tel:2283420474" class="link-contacto">📞 2283 420474</a>
+              <a href="tel:2283420598" class="link-contacto">📞 2283 420598</a>
+              <a href="https://www.facebook.com/p/Farmacia-Palle-100024269917362" target="_blank" rel="noopener noreferrer" class="link-contacto">
+                Facebook · Farmacia Palle
+              </a>
+            </div>
+
+            <details class="mas-info-box">
+              <summary>Más info y rubros</summary>
+              <ul>
+                <li><strong>Perfumería y Dermocosmética:</strong> Fragancias, cremas e higiene personal.</li>
+                <li><strong>Maquillaje y Accesorios:</strong> Línea Idi Make Up, vinchas, colitas, horquillas y redecillas.</li>
+                <li><strong>Bebés y Maternidad:</strong> Pañales, mamaderas, chupetes y accesorios infantiles.</li>
+                <li><strong>Hogar y Varios:</strong> Repelentes de insectos y artículos de limpieza.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="card-comercio tarjeta-item"
+                 data-busqueda="farmacia siris 9 de julio 488 belgrano ioma pami turno delivery">
+          <div class="foto-comercio">
+            <img src="comercios/siris.webp" alt="Frente de Farmacia Siris en Tapalqué" loading="lazy">
+          </div>
+          <div class="cuerpo-card">
+            <div class="fila-badges">
+              <span class="badge-mini">Farmacia y salud</span>
+            </div>
+            <h3 class="nombre-card">Farmacia Siris</h3>
+            <p class="dato-card"><strong>📍 Dirección:</strong> Av. 9 de Julio 488 (esq. Belgrano)</p>
+
+            <div class="acciones-card">
+              <a href="https://maps.app.goo.gl/oM6Dt7EAuDmBH1F28" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                🗺️ Cómo llegar
+              </a>
+              <a href="tel:2283420312" class="link-contacto">📞 2283 420312</a>
+              <a href="https://www.facebook.com/farmacia.siris" target="_blank" rel="noopener noreferrer" class="link-contacto">
+                Facebook · @Farmaciasiristpq
+              </a>
+            </div>
+
+            <details class="mas-info-box">
+              <summary>Más info y rubros</summary>
+              <ul>
+                <li><strong>Servicios y Turnos:</strong> Asesoramiento farmacéutico, envíos a domicilio (delivery) y farmacia de turno.</li>
+                <li><strong>Obras Sociales:</strong> Atención por IOMA, PAMI y otras coberturas.</li>
+                <li><strong>Maquillaje y Cosmética:</strong> Dermocosmética, línea Idi Make Up (labiales y cosméticos) y belleza.</li>
+                <li><strong>Accesorios e Higiene:</strong> Artículos para el cabello, botones repelentes e higiene diaria.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="card-comercio tarjeta-item"
+                 data-busqueda="nueva farmacia de tapalque san martin 193 medicamentos perfumeria turnos">
+          <div class="foto-comercio">
+            <img src="comercios/nueva.webp" alt="Frente de Nueva Farmacia de Tapalqué S.C.S." loading="lazy">
+          </div>
+          <div class="cuerpo-card">
+            <div class="fila-badges">
+              <span class="badge-mini">Farmacia y salud</span>
+            </div>
+            <h3 class="nombre-card">Nueva Farmacia de Tapalqué S.C.S.</h3>
+            <p class="dato-card"><strong>📍 Dirección:</strong> San Martín 193</p>
+
+            <div class="acciones-card">
+              <a href="https://maps.app.goo.gl/8rekXifSk3wYxTXU9" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                🗺️ Cómo llegar
+              </a>
+              <a href="tel:2283420005" class="link-contacto">📞 2283 420005</a>
+            </div>
+
+            <details class="mas-info-box">
+              <summary>Más info y rubros</summary>
+              <ul>
+                <li><strong>Medicamentos:</strong> Dispensación de medicamentos recetados y de venta libre.</li>
+                <li><strong>Perfumería:</strong> Artículos de perfumería y cuidado personal.</li>
+                <li><strong>Turnos:</strong> Atención dentro del cronograma de farmacias de turno de Tapalqué.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RUBRO: REGALERÍA, DECO Y ARTESANÍAS -->
+    <section id="regaleria-deco" class="bloque-rubro" data-rubro="regaleria">
+      <div class="titulo-bloque">
+        <h2>🎁 Regalería, Deco y Artesanías</h2>
+        <span class="contador-rubro">2 comercios</span>
+      </div>
+
+      <div class="grilla-cards">
+        <article class="card-comercio tarjeta-item"
+                 data-busqueda="soy yo adolfo gomez 160 decoracion aromas bazar regaleria">
+          <div class="foto-comercio">
+            <img src="comercios/soy yo.png" alt="Productos de decoración y aromas en Soy yo" loading="lazy">
+          </div>
+          <div class="cuerpo-card">
+            <div class="fila-badges">
+              <span class="badge-mini">Regalería, deco &amp; bazar</span>
+            </div>
+            <h3 class="nombre-card">Soy yo</h3>
+            <p class="dato-card"><strong>📍 Dirección:</strong> Adolfo Gómez 160</p>
+
+            <div class="acciones-card">
+              <a href="https://maps.app.goo.gl/nHwSopV6KJqf6yop6" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                🗺️ Cómo llegar
+              </a>
+              <a href="https://wa.me/5492281549417" target="_blank" rel="noopener noreferrer" class="link-contacto">
+                💬 WhatsApp · 2281 549417
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-contacto">
+                📷 Instagram · @soyyodeco
+              </a>
+            </div>
+
+            <details class="mas-info-box">
+              <summary>¿Qué podés encontrar?</summary>
+              <ul>
+                <li><strong>Decoración para el hogar:</strong> Objetos decorativos, detalles para renovar ambientes y piezas de diseño.</li>
+                <li><strong>Aromas y esencias:</strong> Difusores, fragancias ambientales, velas aromáticas y esencias.</li>
+                <li><strong>Regalería general:</strong> Opciones variadas para obsequios y novedades.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+
+        <article class="card-comercio tarjeta-item"
+                 data-busqueda="mercado artesanal eva peron rp 51 parador turistico regional">
+          <div class="foto-comercio">
+            <img src="comercios/mercadob.png" alt="Artesanías y productos regionales en Mercado Artesanal" loading="lazy">
+          </div>
+          <div class="cuerpo-card">
+            <div class="fila-badges">
+              <span class="badge-mini">Artesanías y regionales</span>
+            </div>
+            <h3 class="nombre-card">Mercado Artesanal</h3>
+            <p class="dato-card"><strong>📍 Dirección:</strong> Avda. Eva Perón y RP 51 · Parador Turístico de Tapalqué</p>
+
+            <div class="acciones-card">
+              <a href="https://maps.app.goo.gl/3UJ7bFJYi4YUr3iv6" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                🗺️ Cómo llegar
+              </a>
+            </div>
+
+            <details class="mas-info-box">
+              <summary>Más info</summary>
+              <ul>
+                <li><strong>Producción local:</strong> Artesanías y productos regionales en el Parador Turístico de Tapalqué.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+        <article class="card-comercio tarjeta-item"
+                 data-busqueda="aguaribay regaleria deco artesanias tapalque">
+          <div class="foto-comercio">
+            <img src="comercios/aguaribay.jpg" alt="Aguaribay en Tapalqué" loading="lazy">
+          </div>
+          <div class="cuerpo-card">
+            <div class="fila-badges">
+              <span class="badge-mini">Regalería, deco &amp; artesanías</span>
+            </div>
+            <h3 class="nombre-card">Aguaribay</h3>
+            <p class="dato-card"><strong>📍 Dirección:</strong> Completá la dirección</p>
+
+            <div class="acciones-card">
+              <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                🗺️ Cómo llegar
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-contacto">
+                📷 Instagram · @aguaribay
+              </a>
+            </div>
+
+            <details class="mas-info-box">
+              <summary>¿Qué podés encontrar?</summary>
+              <ul>
+                <li><strong>Propuesta:</strong> Completá acá los productos o rubros de Aguaribay.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </div>
+
+    </section>
+
+  </section>
+</main>
+
+<script>
+  (function () {
+    const inputBuscar = document.getElementById("buscadorComercios");
+    const botonesRubro = document.querySelectorAll(".btn-filtro");
+    const bloquesRubro = document.querySelectorAll(".bloque-rubro");
+    const tarjetas = document.querySelectorAll(".tarjeta-item");
+
+    let rubroActivo = "todos";
+
+    function filtrarComercios() {
+      const texto = (inputBuscar ? inputBuscar.value : "").toLowerCase().trim();
+
+      bloquesRubro.forEach((bloque) => {
+        const rubroBloque = bloque.dataset.rubro;
+        const coincideRubro = rubroActivo === "todos" || rubroActivo === rubroBloque;
+        let visiblesEnBloque = 0;
+
+        bloque.querySelectorAll(".tarjeta-item").forEach((card) => {
+          const contenido = (card.dataset.busqueda + " " + card.textContent).toLowerCase();
+          const coincideTexto = !texto || contenido.includes(texto);
+          const mostrar = coincideRubro && coincideTexto;
+
+          card.classList.toggle("oculto", !mostrar);
+          if (mostrar) visiblesEnBloque++;
+        });
+
+        bloque.classList.toggle("oculto", !coincideRubro || visiblesEnBloque === 0);
+      });
+    }
+
+    botonesRubro.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rubroActivo = btn.dataset.rubro;
+        botonesRubro.forEach((b) => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        filtrarComercios();
+      });
+    });
+
+    if (inputBuscar) {
+      inputBuscar.addEventListener("input", filtrarComercios);
+    }
+  })();
+</script>
+
+</body>
+</html>

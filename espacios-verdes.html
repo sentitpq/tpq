@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espacios Verdes | Sentí TPQ</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      color: #1a1a2e;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.7;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO ADAPTABLE (RESPONSIVE) */
+    .encabezado {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 8px 5%;
+    }
+
+    .logo-img {
+      height: 75px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .menu a:hover {
+      text-decoration: underline;
+    }
+
+    /* TARJETA BASE UNIFICADA */
+    .tarjeta-tapalque {
+      width: 100%;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 32px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.08), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
+    }
+
+    /* CARRUSELES DE ESPACIOS VERDES */
+    .carrusel-contenedor {
+      margin: 20px 0;
+      width: 100%;
+    }
+
+    .carrusel-pista {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 5px 3px 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #2d6a4f #e8f3ee;
+    }
+
+    .carrusel-slide {
+      flex: 0 0 280px;
+      height: 190px;
+      scroll-snap-align: start;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .carrusel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carrusel-ayuda {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #2d6a4f;
+      margin: 8px 0;
+      font-weight: 600;
+    }
+
+    /* ACORDEONES INTERNOS DEL BALNEARIO */
+    .acordeon-balneario {
+      background: #ffffff;
+      border-radius: 12px;
+      margin: 12px 0;
+      border: 1px solid #d8e8df;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(27, 67, 50, 0.08);
+    }
+
+    .acordeon-balneario summary {
+      padding: 16px 20px;
+      font-weight: 700;
+      color: #1b4332;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .acordeon-balneario summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .acordeon-balneario summary::after {
+      content: "▼";
+      font-size: 0.75rem;
+      color: #2d6a4f;
+      transition: transform 0.2s;
+    }
+
+    .acordeon-balneario[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .acordeon-cuerpo {
+      padding: 18px 20px;
+      border-top: 1px solid #e8f3ee;
+      line-height: 1.7;
+      color: #354b42;
+    }
+
+    @media (max-width: 600px) {
+      .encabezado {
+        justify-content: center;
+        text-align: center;
+      }
+      .menu {
+        justify-content: center;
+        width: 100%;
+      }
+      .tarjeta-tapalque {
+        margin: 20px 12px;
+        padding: 20px;
+      }
+      .carrusel-slide {
+        flex: 0 0 250px;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ====================================== -->
+<!-- SECCIÓN PRINCIPAL: ESPACIOS VERDES -->
+<!-- ====================================== -->
+<section id="espacios-verdes" class="tarjeta-tapalque" style="border-top: 6px solid #2d6a4f; overflow: hidden;">
+
+  <!-- ENCABEZADO ESPACIOS VERDES -->
+  <div style="margin-bottom: 26px;">
+    <span style="display: inline-block; background: #e8f3ee; color: #2d6a4f; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 7px 15px; border-radius: 50px; margin-bottom: 12px;">
+      Espacios verdes • Naturaleza, tranquilidad y bienestar
+    </span>
+
+    <h2 style="font-size: 2.1rem; color: #1b4332; margin: 0; font-weight: 800; line-height: 1.2;">
+      Espacios verdes
+    </h2>
+
+    <div style="width: 75px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 3px; margin-top: 12px;"></div>
+  </div>
+
+  <!-- ====================================== -->
+  <!-- TARJETA: BALNEARIO MUNICIPAL -->
+  <!-- ====================================== -->
+  <div style="background: #ffffff; border-radius: 15px; border-top: 5px solid #2d6a4f; overflow: hidden; box-shadow: 0 5px 15px rgba(27, 67, 50, 0.10);">
+
+    <!-- TÍTULO SIEMPRE VISIBLE -->
+    <h3 style="color: #1b4332; font-size: 1.4rem; margin: 0; padding: 20px 20px 12px;">
+      🌳 Balneario Municipal
+    </h3>
+
+    <!-- FOTOGRAFÍAS SIEMPRE VISIBLES -->
+    <div class="carrusel-contenedor">
+      <div class="carrusel-pista">
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario0.jpg" alt="Balneario Municipal">
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario2.webp" alt="Paisaje del balneario">
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario4.jpg" alt="Espacios verdes">
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario5.jpg" alt="Arboleda">
+        </div>
+
+        <div class="carrusel-slide">
+          <img src="lugares de tapalque/balneario/balneario6.jpg" alt="Balneario de Tapalqué">
+        </div>
+      </div>
+
+      <p class="carrusel-ayuda">
+        ↔ Deslizá hacia los costados para ver más fotos ↔
+      </p>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- DESPLEGABLE GENERAL DE INFORMACIÓN -->
+    <!-- ====================================== -->
+    <details style="margin: 0 15px 15px; border: 1px solid #d8e8df; border-radius: 12px; overflow: hidden;">
+
+      <summary style="padding: 17px; color: #1b4332; background: #e8f3ee; font-weight: 800; cursor: pointer; font-size: 1.25rem;">
+        Conocé nuestro Balneario
+      </summary>
+
+      <div class="acordeon-cuerpo">
+
+        <!-- HISTORIA DEL BALNEARIO -->
+        <span style="display: inline-block; background: #e8f3ee; color: #2d6a4f; padding: 6px 13px; border-radius: 30px; font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;">
+          HISTORIA Y NATURALEZA
+        </span>
+
+        <h3 style="font-size: 1.5rem; color: #1b4332; margin: 15px 0;">
+          El Balneario
+        </h3>
+
+        <div style="background: #e1f5fa; padding: 25px; border-left: 6px solid #10b3c9; border-radius: 12px; color: #354b55; line-height: 1.7; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);">
+
+          <p>
+            El Balneario Municipal de Tapalqué fue construido en 1931 y habilitado en 1933 bajo la dirección de Eduardo Gutiérrez.
+          </p>
+          <p>
+            Es uno de los espacios más tradicionales y queridos de la comunidad. Desde sus orígenes, se convirtió en un punto de encuentro para las familias tapalquenses y en un lugar ideal para disfrutar de la naturaleza durante todo el año.
+          </p>
+          <p>
+            <strong>A orillas del arroyo Tapalqué se extiende un amplio parque arbolado que invita a desconectar, descansar y vivir una estadía memorable al aire libre. Cuenta con senderos para caminar, mesas, fogones, tradicionales hornos de barro, parrillas y canchas para practicar básquet, beach vóley, beach fútbol y bochas. También dispone de una pileta climatizada y un sector de baño natural sobre el arroyo, con compuertas, que cada verano convoca a vecinos y visitantes.</strong>
+          </p>
+          <p>
+            La costanera ofrece un recorrido sereno bordea el curso natural del arroyo, entre sauces llorones, totoras y fauna autóctona. Es el escenario elegido para disfrutar de caminatas al atardecer, observar aves, practicar pesca recreativa o simplemente compartir unos mates junto al agua.
+          </p>
+          <p>
+            Durante la temporada de verano, el Balneario se llena de propuestas de entretenimiento, actividades culturales y espectáculos, entre los que se destaca la tradicional Fiesta de la Torta Negra. Para quienes desean prolongar su visita, ofrece una Colonia de Vacaciones, un sector de camping con tarifas accesibles y un extenso parque apto para motorhomes.
+          </p>
+          <p style="margin-top: 16px; font-size: 1.15rem; font-weight: 700; color: #1b4332;">
+            Mucho más que un lugar para visitar, el Balneario Municipal es un espacio de encuentro, naturaleza e identidad, donde la historia y los recuerdos de generaciones de tapalquenses se encuentran con el disfrute de quienes llegan a conocerlo.
+          </p>
+
+        </div>
+
+        <div style="margin-top: 30px;">
+
+          <!-- 1. COLONIA DE VACACIONES -->
+          <details class="acordeon-balneario">
+
+            <summary>
+              🏡 Colonia de Vacaciones "Eva Perón"
+            </summary>
+
+            <div class="acordeon-cuerpo">
+
+              <p>
+                Ubicada en el predio del Balneario y el Camping Municipal.
+              </p>
+
+              <p style="color: #2d6a4f; font-weight: 600;">
+                La Colonia de Vacaciones Eva Perón es un espacio pensado tanto para grupos familiares como para instituciones, clubes y organizaciones que desean disfrutar de una estadía al aire libre.
+              </p>
+
+              <ul style="padding-left: 22px;">
+                <li>Puede alojar hasta 50 personas cómodamente.</li>
+                <li>
+                  Cuenta con 2 dormitorios generales para 22 personas cada uno (con baño) y otros 2 para los encargados de las delegaciones.
+                </li>
+                <li>
+                  Posee cocina, parrilla, comedor, TV, mobiliario, menaje y vajilla. También cuenta con calefacción (de tiro balanceado) y ventilación.
+                </li>
+                <li>
+                  La colonia está abierta durante todo el año.
+                </li>
+              </ul>
+
+              <!-- FOTOS COLONIA -->
+              <div class="carrusel-contenedor">
+                <div class="carrusel-pista">
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia1.webp" alt="Colonia Eva Perón">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia1a.jpg" alt="Instalaciones de la colonia">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia2.webp" alt="Dormitorios">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia3.jpg" alt="Colonia de vacaciones">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/colonia/colonia 4.jpg" alt="Colonia Eva Perón Tapalqué">
+                  </div>
+                </div>
+
+                <p class="carrusel-ayuda">
+                  ↔ Deslizá para ver más fotos ↔
+                </p>
+              </div>
+
+            </div>
+
+          </details>
+
+          <!-- 2. PILETAS Y AGUA -->
+          <details class="acordeon-balneario">
+
+            <summary>
+              🏊 Piletas y agua
+            </summary>
+
+            <div class="acordeon-cuerpo">
+
+              <ul style="padding-left: 22px;">
+                <li style="margin-bottom: 8px;">
+                  <strong>Pileta principal:</strong>
+                  mide cerca de una cuadra de largo por 30 a 40 metros de ancho, con profundidad variable.
+                </li>
+
+                <li style="margin-bottom: 8px;">
+                  <strong>Pileta climatizada:</strong>
+                  cubierta para invierno, con sistema semidomo que se abre en verano.
+                </li>
+
+                <li>
+                  <strong>Entorno:</strong>
+                  rodeado por el arroyo Tapalqué, con costanera arbolada, paseos y senderos para caminar.
+                </li>
+              </ul>
+
+              <!-- FOTOS PILETAS -->
+              <div class="carrusel-contenedor">
+                <div class="carrusel-pista">
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/pileta0.jpg" alt="Pileta principal">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/pileta1.webp" alt="Pileta climatizada">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </details>
+
+          <!-- 3. CAMPING Y RECREACIÓN -->
+          <details class="acordeon-balneario">
+
+            <summary>
+              ⛺ Camping, parrillas y deportes
+            </summary>
+
+            <div class="acordeon-cuerpo">
+
+              <p>
+                Sector de camping junto al arroyo con duchas de agua caliente, cambiadores, fogones, parrillas, hornos de barro, mesas, juegos infantiles y canchas de básquet, beach vóley, beach fútbol y bochas.
+              </p>
+
+              <!-- FOTOS CAMPING -->
+              <div class="carrusel-contenedor">
+                <div class="carrusel-pista">
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/camping1.jpg" alt="Camping municipal">
+                  </div>
+
+                  <div class="carrusel-slide">
+                    <img src="lugares de tapalque/balneario/camping2.jpg" alt="Instalaciones del camping">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </details>
+
+        </div>
+
+      </div>
+
+    </details>
+
+  </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- SECCIÓN: PLAZA ADOLFO ALSINA -->
+<!-- ====================================== -->
+<section id="seccion-plazas" class="tarjeta-tapalque" style="clear: both; max-width: 960px; margin: 50px auto; padding: 0 15px; box-sizing: border-box;">
+
+  <!-- TARJETA PRINCIPAL -->
+  <div style="background: #ffffff; border-radius: 20px; box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08); border: 1px solid #e2ece7; overflow: hidden; padding: 30px;">
+
+    <!-- TÍTULO -->
+    <div style="text-align: center; margin-bottom: 25px;">
+      <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 10px;">
+        Plazas • Encuentro, descanso, aire libre
+      </span>
+
+      <h2 style="font-size: 2.1rem; color: #1b4332; margin: 0; font-weight: 800; line-height: 1.2;">
+        Plaza Adolfo Alsina
+      </h2>
+
+      <div style="width: 64px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 2px; margin: 12px auto 0;"></div>
+    </div>
+
+    <!-- GALERÍA DE FOTOGRAFÍAS -->
+    <div style="display: flex; width: 100%; max-width: 850px; height: 350px; gap: 8px; margin: 20px auto 30px; overflow: hidden; padding: 5px; box-sizing: border-box;">
+
+      <!-- FOTO 1 -->
+      <div style="flex: 1; min-width: 0; height: 100%; overflow: hidden; border-radius: 12px; transition: flex 0.5s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'">
+        <img src="lugares de tapalque/plaza adolfo alsina/1plaza.jpg" alt="Plaza Adolfo Alsina" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <!-- FOTO 2 -->
+      <div style="flex: 1; min-width: 0; height: 100%; overflow: hidden; border-radius: 12px; transition: flex 0.5s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'">
+        <img src="lugares de tapalque/plaza adolfo alsina/madre jpg.jpg" alt="Monumento de la plaza" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <!-- FOTO 3 -->
+      <div style="flex: 1; min-width: 0; height: 100%; overflow: hidden; border-radius: 12px; transition: flex 0.5s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'">
+        <img src="lugares de tapalque/plaza adolfo alsina/plaza adolfo alsina.jpg" alt="Vista de Plaza Adolfo Alsina" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <!-- FOTO 4 -->
+      <div style="flex: 1; min-width: 0; height: 100%; overflow: hidden; border-radius: 12px; transition: flex 0.5s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'">
+        <img src="lugares de tapalque/plaza adolfo alsina/plaza1.webp" alt="Plaza Adolfo Alsina de noche" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+    </div>
+
+    <!-- INFORMACIÓN DESPLEGABLE -->
+    <details style="margin-top: 20px; border: 1px solid #c8e1d3; border-radius: 14px; overflow: hidden; background: #f4f9f6;">
+
+      <summary style="cursor: pointer; padding: 18px 22px; background: #e8f3ee; color: #1b4332; font-size: 1.05rem; font-weight: 700; list-style-position: inside;">
+        🌳 Disfrutá nuestra plaza principal.
+      </summary>
+
+      <div style="padding: 22px 25px; background: #ffffff;">
+
+        <!-- INFORMACIÓN -->
+        <div style="background: #e1f5fa; border-left: 6px solid #10b3c9; border-radius: 10px; padding: 22px 25px; color: #354b55; line-height: 1.8; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);">
+
+          <p style="text-align: justify; margin: 0 0 18px;">
+            <strong style="color: #087f91; font-size: 1.08rem;">
+              Un espacio de encuentro e identidad.
+            </strong>
+            Ubicada en el centro de la ciudad, la Plaza Adolfo Alsina es uno de los espacios más emblemáticos y antiguos de Tapalqué. Inaugurada en 1875, constituye un punto de referencia de la vida social y cultural de la comunidad.
+          </p>
+
+          <p style="text-align: justify; margin: 0 0 18px;">
+            En torno a ella se desarrolla el clásico trazado urbano en forma de damero, que concentra importantes edificios e instituciones, como el Palacio Municipal, la Parroquia San Gabriel Arcángel y las entidades bancarias.
+          </p>
+
+          <p style="text-align: justify; margin: 0 0 18px;">
+            La plaza se destaca por su añosa arboleda y sus cuidados canteros de flores, que conforman un entorno ideal para el descanso y el encuentro.
+          </p>
+
+          <p style="text-align: justify; margin: 0 0 18px;">
+            En su sector central se encuentra una hermosa fuente, reinaugurada en 1982, que se ha convertido en uno de los lugares preferidos por vecinos y visitantes para tomar fotografías. Su cascada, iluminación y elegante sencillez la convierten en uno de los atractivos más distintivos de este espacio público.
+          </p>
+
+          <p style="text-align: justify; margin: 0 0 15px;">
+            <strong style="color: #087f91;">♿ Accesibilidad:</strong>
+            Cuenta con estacionamiento para personas con discapacidad y rebajes de cordón en las esquinas, que facilitan la circulación y el acceso.
+          </p>
+
+          <p style="text-align: justify; margin: 0;">
+            <strong style="color: #087f91;">🌳 Un espacio para disfrutar:</strong>
+            Es un lugar ideal para compartir en familia, disfrutar de una tarde al aire libre y pasear con niños. También se permite el ingreso de mascotas, siempre que permanezcan con correa y collar.
+          </p>
+
+        </div>
+
+        <!-- UBICACIÓN -->
+        <div style="text-align: center; margin-top: 22px;">
+          <a href="https://maps.app.goo.gl/d3ymSfQH35ymmPAS7" target="_blank" rel="noopener noreferrer"
+             style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #2d6a4f; color: white; padding: 13px 22px; border-radius: 30px; font-size: 0.95rem; font-weight: 700; text-decoration: none; box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2);">
+            📍 Encontrá la plaza en Google Maps
+          </a>
+        </div>
+
+      </div>
+
+    </details>
+
+  </div>
+
+</section>
+<!-- ====================================== -->
+<!-- SECCIÓN: PLAZAS DE JUEGOS -->
+<!-- ====================================== -->
+<section id="seccion-juegos" style="clear: both; width: 100%; margin: 50px auto; box-sizing: border-box;">
+
+  <!-- TARJETA PRINCIPAL -->
+  <div class="tarjeta-tapalque" style="background: #ffffff; border-radius: 20px; box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08); border: 1px solid #e2ece7; overflow: hidden; padding: 36px;">
+
+    <!-- ENCABEZADO -->
+    <div style="margin-bottom: 26px;">
+      <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 10px;">
+        Espacios públicos &bull; Infancia y recreación
+      </span>
+      <h2 style="font-size: 2.1rem; color: #1b4332; margin: 0; font-weight: 800; line-height: 1.2;">
+        Plazas de juegos para niños y niñas
+      </h2>
+      <div style="width: 64px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 2px; margin-top: 12px;"></div>
+    </div>
+
+    <!-- CARRUSEL ACORDEÓN DE PLAZAS -->
+    <div style="display: flex; width: 100%; height: 350px; gap: 8px; margin: 0 0 30px 0; overflow: hidden;">
+
+      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
+        <img src="lugares de tapalque/plazas/EP21.webp" alt="Plaza de juegos 1" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
+        <img src="lugares de tapalque/plazas/nk.jpg" alt="Plaza de juegos 2" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
+        <img src="lugares de tapalque/plazas/sg4.webp" alt="Plaza San Gabriel" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
+        <img src="lugares de tapalque/plazas/donato4.jpg" alt="Juegos Plaza Donato Álvarez" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
+        <img src="lugares de tapalque/plazas/MALVINAS 4.webp" alt="Plaza Malvinas" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+    </div>
+
+    <!-- PRESENTACIÓN INSTITUCIONAL -->
+    <div style="background-color: #f4f9f6; border-left: 4px solid #2d6a4f; padding: 20px 24px; border-radius: 0 12px 12px 0; margin-bottom: 24px;">
+      <p style="margin: 0; font-size: 1.05rem; line-height: 1.7; color: #1f2d27; text-align: justify;">
+        Las plazas de juegos distribuidas en los distintos barrios de Tapalqué constituyen un recurso fundamental para acompañar las infancias. Estos espacios verdes están diseñados para brindar entornos seguros y accesibles donde los niños y niñas pueden jugar, aprender, socializar y crecer de manera integral en contacto con la naturaleza.
+      </p>
+    </div>
+
+    <!-- DESPLEGABLE 1: PLAZAS PARA VISITAR -->
+    <details style="background-color: #ffffff; border: 1px solid #dce8e1; border-left: 4px solid #2d6a4f; border-radius: 12px; padding: 16px 20px; box-shadow: 0 4px 12px rgba(27, 67, 50, 0.05); margin-bottom: 18px;">
+      <summary style="font-weight: 700; cursor: pointer; color: #1b4332; font-size: 1.05rem; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+        <span>¿Qué plazas de juegos visitar en Tapalqué?</span>
+        <span style="color: #2d6a4f; font-size: 0.9rem; font-weight: 600;">Ver ubicaciones &#9662;</span>
+      </summary>
+
+      <ul style="margin: 16px 0 4px 0; padding-left: 0; list-style: none;">
+
+        <li style="margin-bottom: 10px;">
+          <a href="https://www.google.com.ar/maps/place/Plaza+Islas+Malvinas/@-36.3639255,-60.0195232,474m/data=!3m2!1e3!4b1!4m6!3m5!1s0x9595dcc8de0286f7:0x60b850e0d14d762!8m2!3d-36.3639298!4d-60.0169483!16s%2Fg%2F11cs1w8vg6?entry=ttu&g_ep=EgoyMDI1MDUxMy4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #f4f9f6; border: 1px solid #e2ece7; border-radius: 8px; padding: 10px 14px; color: #1b4332; text-decoration: none; font-weight: 700; font-size: 0.95rem;">
+            📍 Plaza Malvinas Argentinas
+          </a>
+        </li>
+
+        <li style="margin-bottom: 10px;">
+          <a href="https://www.google.com/maps/place/Plaza+Nuestra+Se%C3%B1ora+de+Lourdes/@-36.3617194,-60.0190964,17z/data=!4m17!1m10!3m9!1s0x9595dcce9156e3bb:0x69b5b4d098235b5!2sPlaza+Nuestra+Se%C3%B1ora+de+Lourdes!8m2!3d-36.3617194!4d-60.0190964!10e5!14m1!1BCgIgARICCAQ!16s%2Fg%2F11clzq_pqh!3m5!1s0x9595dcce9156e3bb:0x69b5b4d098235b5!8m2!3d-36.3617194!4d-60.0190964!16s%2Fg%2F11clzq_pqh?entry=ttu&g_ep=EgoyMDI2MTExOC4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #f4f9f6; border: 1px solid #e2ece7; border-radius: 8px; padding: 10px 14px; color: #1b4332; text-decoration: none; font-weight: 700; font-size: 0.95rem;">
+            📍 Plaza Nuestra Señora de Lourdes
+          </a>
+        </li>
+
+        <li style="margin-bottom: 10px;">
+          <a href="https://www.google.com.ar/maps/place/Plaza+%E2%80%9CPresidente+N%C3%A9stor+Kirchner%E2%80%9D/@-36.3654825,-60.0268956,17z/data=!3m1!4b1!4m6!3m5!1s0x9595dd75dcb862ef:0x671846ad8e04893c!8m2!3d-36.3654868!4d-60.0243207!16s%2Fg%2F11t859gcl3?entry=ttu&g_ep=EgoyMDI1MDUxMy4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #f4f9f6; border: 1px solid #e2ece7; border-radius: 8px; padding: 10px 14px; color: #1b4332; text-decoration: none; font-weight: 700; font-size: 0.95rem;">
+            📍 Plaza Néstor Kirchner
+          </a>
+        </li>
+
+        <li style="margin-bottom: 10px;">
+          <a href="https://www.google.com.ar/maps/place/Parque+Infantil+Donato+Alvarez/@-36.3556005,-60.0281244,17z/data=!3m1!4b1!4m6!3m5!1s0x9595dcd35165cee9:0x182e634d7142d2f5!8m2!3d-36.3556048!4d-60.0255495!16s%2Fg%2F11gf96sg0w?entry=ttu&g_ep=EgoyMDI1MDUxMy4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #f4f9f6; border: 1px solid #e2ece7; border-radius: 8px; padding: 10px 14px; color: #1b4332; text-decoration: none; font-weight: 700; font-size: 0.95rem;">
+            📍 Plaza Donato Álvarez
+          </a>
+        </li>
+
+        <li style="margin-bottom: 0;">
+          <a href="https://www.google.com.ar/maps/@-36.3600607,-60.0289294,3a,75y,296.18h,86.92t/data=!3m7!1e1!3m5!1sgUAN7kplGqB_yiVPV-FKuw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D3.0833955755709184%26panoid%3DgUAN7kplGqB_yiVPV-FKuw%26yaw%3D296.18347043438706!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI1MDUxMy4xIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="display: block; background-color: #f4f9f6; border: 1px solid #e2ece7; border-radius: 8px; padding: 10px 14px; color: #1b4332; text-decoration: none; font-weight: 700; font-size: 0.95rem;">
+            📍 Plaza San Gabriel
+          </a>
+        </li>
+
+      </ul>
+    </details>
+
+    <!-- DESPLEGABLE 2: APORTES AL DESARROLLO INTEGRAL -->
+    <details style="background-color: #ffffff; border: 1px solid #dce8e1; border-left: 4px solid #2d6a4f; border-radius: 12px; padding: 16px 20px; box-shadow: 0 4px 12px rgba(27, 67, 50, 0.05);">
+      <summary style="font-weight: 700; cursor: pointer; color: #1b4332; font-size: 1.05rem; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+        <span>Aportes al desarrollo integral de la niñez</span>
+        <span style="color: #2d6a4f; font-size: 0.9rem; font-weight: 600;">Ver aportes &#9662;</span>
+      </summary>
+
+      <div style="margin-top: 16px; background: #fafcfb; border: 1px solid #dce8e1; border-radius: 12px; padding: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+
+          <div style="background: #ffffff; border: 1px solid #e6efe9; border-left: 3px solid #2d6a4f; border-radius: 10px; padding: 14px 16px;">
+            <strong style="display: block; font-size: 0.98rem; color: #1b4332; margin-bottom: 5px;">Desarrollo físico</strong>
+            <span style="font-size: 0.9rem; color: #4a5550; line-height: 1.5; display: block;">El movimiento activo al aire libre fortalece la coordinación motriz, la agilidad, el equilibrio y la fuerza muscular.</span>
+          </div>
+
+          <div style="background: #ffffff; border: 1px solid #e6efe9; border-left: 3px solid #2d6a4f; border-radius: 10px; padding: 14px 16px;">
+            <strong style="display: block; font-size: 0.98rem; color: #1b4332; margin-bottom: 5px;">Desarrollo social</strong>
+            <span style="font-size: 0.9rem; color: #4a5550; line-height: 1.5; display: block;">Fomenta el encuentro entre pares, promoviendo hábitos de convivencia, cooperación y resolución pacífica de conflictos.</span>
+          </div>
+
+          <div style="background: #ffffff; border: 1px solid #e6efe9; border-left: 3px solid #2d6a4f; border-radius: 10px; padding: 14px 16px;">
+            <strong style="display: block; font-size: 0.98rem; color: #1b4332; margin-bottom: 5px;">Desarrollo emocional</strong>
+            <span style="font-size: 0.9rem; color: #4a5550; line-height: 1.5; display: block;">A través del juego libre, los niños y niñas expresan sus emociones, ganan autonomía y fortalecen su autoestima y confianza.</span>
+          </div>
+
+          <div style="background: #ffffff; border: 1px solid #e6efe9; border-left: 3px solid #74c69d; border-radius: 10px; padding: 14px 16px;">
+            <strong style="display: block; font-size: 0.98rem; color: #1b4332; margin-bottom: 5px;">Desarrollo cognitivo</strong>
+            <span style="font-size: 0.9rem; color: #4a5550; line-height: 1.5; display: block;">Estimula la creatividad, la imaginación, el pensamiento lógico y la capacidad para resolver desafíos cotidianos.</span>
+          </div>
+
+          <div style="background: #ffffff; border: 1px solid #e6efe9; border-left: 3px solid #74c69d; border-radius: 10px; padding: 14px 16px;">
+            <strong style="display: block; font-size: 0.98rem; color: #1b4332; margin-bottom: 5px;">Aprendizaje e identidad</strong>
+            <span style="font-size: 0.9rem; color: #4a5550; line-height: 1.5; display: block;">Brinda un entorno de aprendizaje informal sobre el cuidado del entorno natural, la cultura local y la vida en comunidad.</span>
+          </div>
+
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- BOTÓN VOLVER AL INICIO -->
+<div style="text-align: center; margin: 30px auto 50px;">
+  <a href="index.html" style="display: inline-block; background-color: rgb(34, 3, 124); color: #ffffff; text-decoration: none; font-weight: 700; padding: 12px 24px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);">
+    ← Volver al inicio
+  </a>
+</div>
+<!-- ====================================== -->
+<!-- SECCIÓN: LA PISTA DE LA SALUD -->
+<!-- ====================================== -->
+<section id="seccion-pista-salud" style="clear: both; width: 100%; margin: 50px auto; box-sizing: border-box;">
+
+  <!-- TARJETA PRINCIPAL -->
+  <div class="tarjeta-tapalque" style="background: #ffffff; border-radius: 20px; box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08); border: 1px solid #e2ece7; overflow: hidden; padding: 36px;">
+
+    <!-- ENCABEZADO -->
+    <div style="margin-bottom: 24px;">
+      <span style="display: inline-block; background-color: #e8f3ee; color: #2d6a4f; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; padding: 6px 14px; border-radius: 50px; margin-bottom: 10px;">
+        🌿 Espacio verde &amp; deporte al aire libre
+      </span>
+      <h2 style="font-size: 2rem; color: #1b4332; margin: 0; font-weight: 800; line-height: 1.2;">
+        La Pista de la Salud
+      </h2>
+      <div style="width: 60px; height: 4px; background: linear-gradient(90deg, #2d6a4f, #74c69d); border-radius: 2px; margin-top: 12px;"></div>
+    </div>
+
+    <!-- CARRUSEL ACORDEÓN INTEGRADO -->
+    <div style="display: flex; width: 100%; height: 360px; gap: 10px; margin: 0 0 28px 0; overflow: hidden;">
+
+      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
+        <img src="lugares de tapalque/pista/1.jpg" alt="Pista de la Salud 1" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
+        <img src="lugares de tapalque/pista/2.jpg" alt="Pista de la Salud 2" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
+        <img src="lugares de tapalque/pista/3.jpg" alt="Pista de la Salud 3" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+      <div style="flex: 1; height: 100%; overflow: hidden; border-radius: 14px; transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer;" onmouseover="this.style.flex='4'" onmouseout="this.style.flex='1'" onclick="this.style.flex = this.style.flex === '4' ? '1' : '4'">
+        <img src="lugares de tapalque/pista/4.jpg" alt="Pista de la Salud 4" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+
+    </div>
+
+    <!-- INTRODUCCIÓN DESTACADA -->
+    <div style="background-color: #f4f9f6; border-left: 4px solid #2d6a4f; padding: 18px 22px; border-radius: 0 12px 12px 0; margin-bottom: 24px;">
+      <p style="margin: 0; font-size: 1.05rem; line-height: 1.65; color: #1f2d27;">
+        Los parques y espacios verdes de Tapalqué son puntos de encuentro indispensables para una vida saludable. Inaugurada en <strong>2017</strong>, la <strong>Pista de Salud Municipal</strong> nació para fomentar el ejercicio al aire libre, mejorar el bienestar físico y fortalecer la motivación y autoestima de vecinos y visitantes.
+      </p>
+    </div>
+
+    <!-- DESPLEGABLE DE HISTORIA Y VALOR COMUNITARIO -->
+    <details style="margin-top: 12px;">
+      <summary style="cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; background-color: #e8f3ee; color: #1b4332; font-weight: 700; font-size: 0.95rem; padding: 10px 18px; border-radius: 10px; margin-bottom: 18px; user-select: none;">
+        <span>📖 Conocé su historia y valor comunitario</span>
+      </summary>
+
+      <!-- BLOQUES DE HISTORIA Y VALOR COMUNITARIO -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 8px;">
+
+        <!-- Tarjeta 1 -->
+        <div style="background: #fafcfb; border: 1px solid #e6efe9; border-radius: 14px; padding: 20px;">
+          <div style="font-size: 1.4rem; margin-bottom: 8px;">🏃‍♂️</div>
+          <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; color: #1b4332; font-weight: 700;">
+            Una "no inauguración"
+          </h3>
+          <p style="margin: 0; font-size: 0.93rem; line-height: 1.55; color: #4a5550;">
+            Apenas se instalaron las máquinas, los vecinos comenzaron a usarlas espontáneamente. Por eso, en lugar de un acto formal, se celebró con una jornada deportivo-recreativa abierta a todo el público.
+          </p>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div style="background: #fafcfb; border: 1px solid #e6efe9; border-radius: 14px; padding: 20px;">
+          <div style="font-size: 1.4rem; margin-bottom: 8px;">❤️</div>
+          <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; color: #1b4332; font-weight: 700;">
+            Salud y prevención
+          </h3>
+          <p style="margin: 0; font-size: 0.93rem; line-height: 1.55; color: #4a5550;">
+            El equipo de Atención Primaria de la Salud (APS) del Hospital Municipal acompañó el lanzamiento con controles de tensión arterial y chequeos preventivos, junto a profesores que enseñaron el uso correcto de cada estación.
+          </p>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div style="background: #fafcfb; border: 1px solid #e6efe9; border-radius: 14px; padding: 20px;">
+          <div style="font-size: 1.4rem; margin-bottom: 8px;">🤝</div>
+          <h3 style="margin: 0 0 8px 0; font-size: 1.05rem; color: #1b4332; font-weight: 700;">
+            Punto de encuentro activo
+          </h3>
+          <p style="margin: 0; font-size: 0.93rem; line-height: 1.55; color: #4a5550;">
+            Con el aporte de estudiantes y docentes de Educación Física del <strong>ISFDyT Nº 91</strong>, hoy es el lugar elegido por clubes, atletas locales, la Secretaría de Deportes y familias de toda la ciudad.
+          </p>
+        </div>
+
+      </div>
+    </details>
+
+  </div>
+
+</section>
+
+<!-- BOTÓN VOLVER AL INICIO -->
+<div style="text-align: center; margin: 30px auto 50px;">
+  <a href="index.html" style="display: inline-block; background-color: rgb(34, 3, 124); color: #ffffff; text-decoration: none; font-weight: 700; padding: 12px 24px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);">
+    ← Volver al inicio
+  </a>
+</div>
+
+<style>
+  .carrusel-contenedor.carrusel-colonia {
+    width: 100%;
+    max-width: 800px;
+    height: 500px;
+    margin: 20px auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+  }
+
+  .carrusel-contenedor.carrusel-colonia .carrusel-pista {
+    display: flex;
+    flex-direction: row;
+    width: max-content;
+    max-width: none;
+    height: 100%;
+    gap: 0;
+  }
+
+  .carrusel-contenedor.carrusel-colonia .carrusel-slide {
+    flex: 0 0 auto;
+    width: 800px;
+    max-width: 85vw;
+    height: 100%;
+    scroll-snap-align: center;
+  }
+
+  .carrusel-contenedor.carrusel-colonia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+</style>
+
+<script>
+  const audioZamba = document.getElementById("miAudio");
+
+  document.querySelectorAll("video").forEach(video => {
+    video.addEventListener("play", () => {
+      if (audioZamba && !audioZamba.paused) {
+        audioZamba.pause();
+      }
+    });
+  });
+
+  window.addEventListener("blur", () => {
+    setTimeout(() => {
+      if (document.activeElement && document.activeElement.tagName === "IFRAME") {
+        if (audioZamba && !audioZamba.paused) {
+          audioZamba.pause();
+        }
+      }
+    }, 100);
+  });
+</script>
+
+<script>
+  document.querySelectorAll(".slider-container").forEach(function (contenedor) {
+    var imagenes = Array.from(contenedor.querySelectorAll("img"));
+    if (imagenes.length === 0) return;
+
+    var indice = 0;
+
+    var caja = document.createElement("div");
+    caja.className = "galeria-moderna";
+
+    var titulo = document.createElement("h3");
+    titulo.textContent = "Galería de imágenes";
+
+    var marco = document.createElement("div");
+    marco.className = "galeria-marco";
+
+    var btnPrev = document.createElement("button");
+    btnPrev.type = "button";
+    btnPrev.className = "galeria-btn prev";
+    btnPrev.innerHTML = "❮";
+
+    var btnNext = document.createElement("button");
+    btnNext.type = "button";
+    btnNext.className = "galeria-btn next";
+    btnNext.innerHTML = "❯";
+
+    var imgPrincipal = document.createElement("img");
+    imgPrincipal.src = imagenes.at(0).src;
+    imgPrincipal.alt = imagenes.at(0).alt || "Imagen de galería";
+
+    var contador = document.createElement("p");
+    contador.className = "galeria-contador";
+    contador.textContent = "1 / " + imagenes.length;
+
+    function cambiarFoto(direccion) {
+      imgPrincipal.style.opacity = 0.2;
+      setTimeout(function () {
+        indice = (indice + direccion + imagenes.length) % imagenes.length;
+        var fotoActual = imagenes.at(indice);
+        imgPrincipal.src = fotoActual.src;
+        imgPrincipal.alt = fotoActual.alt || "Imagen de galería";
+        contador.textContent = (indice + 1) + " / " + imagenes.length;
+        imgPrincipal.style.opacity = 1;
+      }, 150);
+    }
+
+    btnPrev.addEventListener("click", function () { cambiarFoto(-1); });
+    btnNext.addEventListener("click", function () { cambiarFoto(1); });
+
+    marco.appendChild(btnPrev);
+    marco.appendChild(imgPrincipal);
+    marco.appendChild(btnNext);
+
+    caja.appendChild(titulo);
+    caja.appendChild(marco);
+    caja.appendChild(contador);
+
+    contenedor.parentNode.replaceChild(caja, contenedor);
+  });
+</script>
+
+</body>
+</html>

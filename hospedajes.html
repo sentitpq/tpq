@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospedajes | Sentí TPQ — Turismo &amp; Info</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 16px;
+      color: #1f2d27;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.65;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO PRINCIPAL */
+    .encabezado {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 10px 5%;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .marca-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-nav {
+      height: 58px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .marca-titulo {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .marca-subtitulo {
+      color: #b7e4c7;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .menu a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .menu-desplegable {
+      position: relative;
+    }
+
+    .submenu-opciones {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 215px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      padding: 8px;
+      z-index: 200;
+    }
+
+    .submenu-opciones a {
+      display: block;
+      color: #1b4332;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .submenu-opciones a:hover {
+      background: #e8f3ee;
+    }
+
+    .menu-desplegable:hover .submenu-opciones {
+      display: block;
+    }
+
+    /* CONTENEDOR GENERAL */
+    .pagina-hospedajes {
+      width: 100%;
+      max-width: 1160px;
+      margin: 28px auto 48px;
+      padding: 0 16px;
+    }
+
+    .panel-hospedajes {
+      background: #ffffff;
+      border: 1px solid #d8e8df;
+      border-top: 6px solid #2d6a4f;
+      border-radius: 22px;
+      padding: 30px 24px;
+      box-shadow: 0 10px 26px rgba(15, 45, 32, 0.14);
+    }
+
+    .cabecera-hospedajes {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 26px;
+    }
+
+    .pill-etiqueta {
+      display: inline-block;
+      background-color: #e8f3ee;
+      color: #2d6a4f;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .cabecera-hospedajes h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+      color: #1b4332;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .cabecera-hospedajes p {
+      color: #42574d;
+      font-size: 0.98rem;
+    }
+
+    /* GRILLA EN 3 COLUMNAS */
+    .cards-wrapper {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    /* TARJETA INDIVIDUAL */
+    .hotel-card {
+      background: #f4f9f6;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.08);
+      border: 1px solid #d8e8df;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hotel-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(27, 67, 50, 0.13);
+    }
+
+    /* GALERÍA DE FOTOS CON CONTROLES */
+    .slider-wrap {
+      position: relative;
+      background: #1b4332;
+    }
+
+    .slider-hospedaje {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 8px;
+      padding: 10px;
+      scrollbar-width: thin;
+    }
+
+    .slider-hospedaje img {
+      scroll-snap-align: center;
+      height: 200px;
+      width: 100%;
+      min-width: 240px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: #1b4332;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .slider-btn.prev { left: 14px; }
+    .slider-btn.next { right: 14px; }
+
+    /* CUERPO DE INFORMACIÓN */
+    .hotel-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .hotel-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #d8e8df;
+      padding-bottom: 12px;
+    }
+
+    .hotel-title {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #1b4332;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .badge-capacidad {
+      background-color: #e8f3ee;
+      color: #2d6a4f;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hotel-destacado {
+      background-color: #ffffff;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: #2d3b34;
+      margin-bottom: 16px;
+      border-left: 4px solid #2d6a4f;
+      line-height: 1.5;
+    }
+
+    /* LISTA DE SERVICIOS */
+    .servicios-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+
+    .servicios-grid li {
+      font-size: 0.9rem;
+      color: #2d3b34;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .servicios-grid li::before {
+      content: "✔";
+      color: #2d6a4f;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* BOTONES DE ACCIÓN */
+    .hotel-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-promo {
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-promo:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-instagram {
+      background-color: #2d6a4f;
+      color: #ffffff;
+    }
+
+    .btn-instagram:hover {
+      background-color: #1b4332;
+    }
+
+    .btn-tel {
+      background-color: #ffffff;
+      color: #1b4332;
+      border: 1.5px solid #2d6a4f;
+    }
+
+    .btn-tel:hover {
+      background-color: #e8f3ee;
+    }
+
+    .btn-maps {
+      background-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .btn-maps:hover {
+      background-color: #1e40af;
+    }
+
+    /* FOOTER */
+    .pie-pagina {
+      background-color: rgb(34, 3, 124);
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 5%;
+      font-size: 0.9rem;
+    }
+
+    .pie-pagina a {
+      color: #b7e4c7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 992px) {
+      .cards-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .cards-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .encabezado {
+        justify-content: center;
+        text-align: center;
+      }
+      .menu {
+        justify-content: center;
+        width: 100%;
+      }
+      .panel-hospedajes {
+        padding: 22px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="encabezado">
+  <a href="index.html" class="marca-header">
+    <img src="logo/sentitpq.jpg" alt="Logo Sentí Tapalqué" class="logo-nav">
+    <div>
+      <div class="marca-titulo">Sentí TPQ</div>
+      <div class="marca-subtitulo">TURISMO &amp; INFO · TAPALQUÉ</div>
+    </div>
+  </a>
+
+  <nav class="menu" aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+
+    <div class="menu-desplegable">
+      <a href="index.html#atractivos">Descubrí TPQ ▾</a>
+      <div class="submenu-opciones">
+        <a href="informacion-general.html">Información general</a>
+        <a href="lugares-historicos.html">Lugares históricos</a>
+        <a href="espacios-verdes.html">Espacios verdes</a>
+        <a href="arquitectura-antigua.html">Arquitectura antigua</a>
+        <a href="arquitectura-moderna.html">Arquitectura moderna</a>
+        <a href="fiestastpq.html">Fiestas populares</a>
+        <a href="showstpq.html">Shows</a>
+        <a href="actividades.html">Actividades recreativas</a>
+      </div>
+    </div>
+
+    <div class="menu-desplegable">
+      <a href="#hospedajes">Visitá TPQ ▾</a>
+      <div class="submenu-opciones">
+        <a href="como-llegar.html">Cómo llegar</a>
+        <a href="hospedajes.html">Hospedajes</a>
+        <a href="gastronomiatpq.html">Gastronomía</a>
+        <a href="comercios.html">Comercios locales</a>
+      </div>
+    </div>
+
+    <a href="educacion.html">Estudiá en TPQ</a>
+  </nav>
+</header>
+
+<main class="pagina-hospedajes">
+  <section id="hospedajes" class="panel-hospedajes">
+
+    <div class="cabecera-hospedajes">
+      <span class="pill-etiqueta">Descanso &amp; Estadía</span>
+      <h1>Hospedajes en Tapalqué</h1>
+      <p>Conocé las opciones de alojamiento, sus comodidades y cómo llegar a cada establecimiento.</p>
+    </div>
+
+    <div class="cards-wrapper">
+
+      <!-- TARJETA 1: HOTEL COOPERATIVO TAPALQUÉ -->
+      <article class="hotel-card">
+        <div class="slider-wrap">
+          <button type="button" class="slider-btn prev" aria-label="Foto anterior"
+            onclick="this.nextElementSibling.scrollBy({ left: -260, behavior: 'smooth' })">‹</button>
+          <div class="slider-hospedaje">
+            <img src="hospedajes/HOTEL/6.jpg" alt="Fachada Hotel Cooperativo Tapalqué" loading="lazy">
+            <img src="hospedajes/HOTEL/1.jpeg" alt="Habitación Hotel Cooperativo" loading="lazy">
+            <img src="hospedajes/HOTEL/4.jpg" alt="Espacios comunes Hotel Cooperativo" loading="lazy">
+          </div>
+          <button type="button" class="slider-btn next" aria-label="Foto siguiente"
+            onclick="this.previousElementSibling.scrollBy({ left: 260, behavior: 'smooth' })">›</button>
+        </div>
+
+        <div class="hotel-content">
+          <div class="hotel-header">
+            <h2 class="hotel-title">Hotel Cooperativo Tapalqué</h2>
+            <span class="badge-capacidad">Capacidad: 45 personas</span>
+          </div>
+
+          <p class="hotel-destacado">
+            <strong>Ideal para descansar y eventos:</strong> Cuenta con patio cerrado, dos terrazas para eventos y vistas al hospital, la avenida principal y una plaza cercana.
+          </p>
+
+          <ul class="servicios-grid">
+            <li>Desayuno incluido y cafetería</li>
+            <li>Wi-Fi en todo el establecimiento</li>
+            <li>TV LCD por Cable</li>
+            <li>Aire acondicionado y calefacción centralizada</li>
+            <li>Baño privado, amenities y ropa de cama</li>
+            <li>Servicio de limpieza</li>
+            <li>Cochera cubierta</li>
+            <li>Ascensor (planta baja a terraza)</li>
+            <li>Recepción las 24 hs</li>
+          </ul>
+
+          <div class="hotel-actions">
+            <a href="https://www.instagram.com/hoteltapalquecoop/" target="_blank" rel="noopener noreferrer" class="btn-promo btn-instagram">
+              📷 Seguir en Instagram
+            </a>
+            <a href="https://www.google.com.ar/maps/place/Hotel+Tapalqu%C3%A9+Cooperativo/@-36.3621013,-60.021068,17z/data=!3m1!4b1!4m9!3m8!1s0x9595ddc94f489d7b:0xb76799233bfd34e!5m2!4m1!1i2!8m2!3d-36.3621056!4d-60.0184931!16s%2Fg%2F11h21q6mgh?entry=ttu" target="_blank" rel="noopener noreferrer" class="btn-promo btn-maps">
+              📍 Cómo llegar (Google Maps)
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- TARJETA 2: COMPLEJO CHIMPAY -->
+      <article class="hotel-card">
+        <div class="slider-wrap">
+          <button type="button" class="slider-btn prev" aria-label="Foto anterior"
+            onclick="this.nextElementSibling.scrollBy({ left: -260, behavior: 'smooth' })">‹</button>
+          <div class="slider-hospedaje">
+            <img src="hospedajes/chimpay/chimp1.jpg" alt="Complejo Chimpay" loading="lazy">
+            <img src="hospedajes/chimpay/chimp2.jpg" alt="Complejo Chimpay" loading="lazy">
+            <img src="hospedajes/chimpay/chimp3.jpg" alt="Complejo Chimpay" loading="lazy">
+          </div>
+          <button type="button" class="slider-btn next" aria-label="Foto siguiente"
+            onclick="this.previousElementSibling.scrollBy({ left: 260, behavior: 'smooth' })">›</button>
+        </div>
+
+        <div class="hotel-content">
+          <div class="hotel-header">
+            <h2 class="hotel-title">Complejo Chimpay</h2>
+            <span class="badge-capacidad">Cabañas · Pet friendly</span>
+          </div>
+
+          <p class="hotel-destacado">
+            <strong>Predio parquizado y pet friendly:</strong> Alquiler de cabañas equipadas, salón para eventos y opción pet friendly (admite mascotas).
+          </p>
+
+          <ul class="servicios-grid">
+            <li>Cocina completa, heladera, microondas y living comedor</li>
+            <li>Aire acondicionado frío/calor</li>
+            <li>Conexión Wi-Fi y DirecTV</li>
+            <li>Ropa blanca (sábanas, toallas y toallones)</li>
+            <li>Parrilla individual con iluminación</li>
+            <li>Cochera semicubierta</li>
+          </ul>
+
+          <div class="hotel-actions">
+            <a href="https://maps.app.goo.gl/8Stc9LDUSDYQS76P9" target="_blank" rel="noopener noreferrer" class="btn-promo btn-maps">
+              📍 Cómo llegar (Google Maps)
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- TARJETA 3: HOSPEDAJE GIUSEPPE -->
+      <article class="hotel-card">
+        <div class="slider-wrap">
+          <button type="button" class="slider-btn prev" aria-label="Foto anterior"
+            onclick="this.nextElementSibling.scrollBy({ left: -260, behavior: 'smooth' })">‹</button>
+          <div class="slider-hospedaje">
+            <img src="hospedajes/giuseppeh/hg0.jpg" alt="Hospedaje Giuseppe" loading="lazy">
+            <img src="hospedajes/giuseppeh/hg2.jpg" alt="Hospedaje Giuseppe" loading="lazy">
+            <img src="hospedajes/giuseppeh/hg3.jpg" alt="Hospedaje Giuseppe" loading="lazy">
+          </div>
+          <button type="button" class="slider-btn next" aria-label="Foto siguiente"
+            onclick="this.previousElementSibling.scrollBy({ left: 260, behavior: 'smooth' })">›</button>
+        </div>
+
+        <div class="hotel-content">
+          <div class="hotel-header">
+            <h2 class="hotel-title">Hospedaje Giuseppe</h2>
+            <span class="badge-capacidad">Departamentos</span>
+          </div>
+
+          <p class="hotel-destacado">
+            <strong>Beneficio especial:</strong> 10% de descuento todos los días presentando credencial a afiliados a UPCNBA y socios de AMAUPCN (efectivo y transferencia).
+          </p>
+
+          <ul class="servicios-grid">
+            <li>Alquiler de departamentos</li>
+            <li>Wi-Fi y desayuno seco</li>
+            <li>Climatización frío-calor</li>
+            <li>Baño privado y vajilla completa</li>
+            <li>Bicicletas y parrilla</li>
+            <li>Estacionamiento dentro del establecimiento</li>
+          </ul>
+
+          <div class="hotel-actions">
+            <a href="tel:2281569337" class="btn-promo btn-tel">
+              📞 Reservas: 2281 569337
+            </a>
+            <a href="https://maps.app.goo.gl/p5s2Byu5dXmn3AXv6" target="_blank" rel="noopener noreferrer" class="btn-promo btn-maps">
+              📍 Cómo llegar (Google Maps)
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer class="pie-pagina">
+  <p><strong>Sentí TPQ</strong> · Hospedajes en Tapalqué · <a href="index.html">Volver al inicio</a></p>
+</footer>
+
+</body>
+</html>

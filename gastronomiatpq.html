@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gastronomía | Sentí TPQ — Turismo &amp; Info</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 16px;
+      color: #1a2e25;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.65;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* HEADER PRINCIPAL */
+    .encabezado {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 10px 5%;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .marca-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 58px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .marca-texto {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .marca-titulo {
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .marca-sub {
+      color: #b7e4c7;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .menu a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .menu a.activo {
+      background-color: #2d6a4f;
+      color: #ffffff;
+    }
+
+    /* CONTENEDOR PRINCIPAL DE GASTRONOMÍA */
+    .pagina-gastronomia {
+      width: 100%;
+      max-width: 1140px;
+      margin: 28px auto 48px;
+      padding: 0 18px;
+    }
+
+    /* PORTADA DE LA SECCIÓN */
+    .hero-gastro {
+      background: #ffffff;
+      border: 1px solid #d8e8df;
+      border-top: 6px solid #2d6a4f;
+      border-radius: 22px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(15, 45, 32, 0.12);
+      margin-bottom: 26px;
+    }
+
+    .pill-etiqueta {
+      display: inline-block;
+      background: #e8f3ee;
+      color: #2d6a4f;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-gastro h1 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      color: #1b4332;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-gastro p {
+      max-width: 680px;
+      margin: 0 auto 20px;
+      color: #42574d;
+    }
+
+    /* FILTROS POR RUBRO */
+    .filtros-gastro {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .filtro-btn {
+      border: 1.5px solid #2d6a4f;
+      background: #ffffff;
+      color: #1b4332;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filtro-btn:hover {
+      background: #e8f3ee;
+    }
+
+    .filtro-btn.activo {
+      background: #2d6a4f;
+      color: #ffffff;
+    }
+
+    /* BLOQUES DE CATEGORÍA */
+    .bloque-categoria {
+      background: #ffffff;
+      border: 1px solid #e2ece7;
+      border-radius: 22px;
+      padding: 26px 24px 30px;
+      box-shadow: 0 10px 24px rgba(15, 45, 32, 0.1);
+      margin-bottom: 26px;
+    }
+
+    .bloque-categoria.oculto {
+      display: none;
+    }
+
+    .cabecera-bloque {
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid #e8f3ee;
+    }
+
+    .cabecera-bloque h2 {
+      font-size: 1.45rem;
+      color: #1b4332;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .cabecera-bloque p {
+      color: #4a5d54;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* GRILLA DE LOCALES */
+    .grilla-tarjetas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .tarjeta-local {
+      background: #f4f9f6;
+      border: 1px solid #d8e8df;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(27, 67, 50, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tarjeta-local:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(27, 67, 50, 0.11);
+    }
+
+    /* IMAGEN / BANDA DE CADA LOCAL */
+    .foto-marco {
+      padding: 18px 18px 0;
+    }
+
+    .foto-caja {
+      width: 100%;
+      min-height: 150px;
+      height: auto;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e8f3ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .foto-caja img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .foto-caja img.foto-banda {
+      width: 100% !important;
+      height: auto !important;
+      max-height: 240px !important;
+      object-fit: contain !important;
+      border-radius: 8px;
+    }
+
+    /* CONTENIDO DE LA TARJETA */
+    .cuerpo-local {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .rubro-tag {
+      align-self: flex-start;
+      background: #e8f3ee;
+      color: #2d6a4f;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .nombre-local {
+      font-size: 1.35rem;
+      color: #1b4332;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .direccion-link {
+      display: inline-block;
+      color: #2d6a4f;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+
+    .direccion-link:hover {
+      text-decoration: underline;
+    }
+
+    .descripcion-local {
+      font-size: 0.96rem;
+      color: #2d3b34;
+      margin-bottom: 12px;
+    }
+
+    .cita-local {
+      font-size: 0.96rem;
+      color: #2d3b34;
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+
+    /* ETIQUETAS DE MENÚ Y PROPUESTAS */
+    .chips-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 1px solid #cfe3d8;
+      color: #1f2d27;
+      font-size: 0.84rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    /* HORARIOS */
+    .caja-horarios {
+      background: #e8f3ee;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #1b4332;
+      margin-bottom: 18px;
+    }
+
+    .caja-horarios ul {
+      list-style: none;
+      margin-top: 4px;
+    }
+
+    .caja-horarios li {
+      margin: 2px 0;
+    }
+
+    /* CONTACTO Y REDES AL PIE DE CADA TARJETA */
+    .pie-local {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #d8e8df;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tel-link {
+      font-size: 0.9rem;
+      color: #1b4332;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .tel-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #2d6a4f;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-ig:hover {
+      background-color: #1b4332;
+    }
+
+    /* FOOTER */
+    .pie-pagina {
+      background-color: rgb(34, 3, 124);
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 5%;
+      font-size: 0.9rem;
+    }
+
+    .pie-pagina a {
+      color: #b7e4c7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .pie-pagina a:hover {
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 820px) {
+      .grilla-tarjetas {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .encabezado {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .marca-header,
+      .menu {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .bloque-categoria,
+      .hero-gastro {
+        padding: 20px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="encabezado">
+    <a href="index.html" class="marca-header">
+      <img src="iconotpq.png" alt="Logo Sentí TPQ" class="logo-img">
+      <span class="marca-texto">
+        <span class="marca-titulo">Sentí TPQ</span>
+        <span class="marca-sub">Turismo &amp; Info · Tapalqué</span>
+      </span>
+    </a>
+
+    <nav class="menu" aria-label="Navegación">
+      <a href="index.html">Inicio</a>
+      <a href="#restaurantes">Restaurantes y Parrillas</a>
+      <a href="#cafeterias">Meriendas y Cafés</a>
+      <a href="gastronomia.html" class="activo">Gastronomía</a>
+    </nav>
+  </header>
+
+  <main class="pagina-gastronomia">
+
+    <section class="hero-gastro">
+      <span class="pill-etiqueta">Sabores locales</span>
+      <h1>Gastronomía Tradicional</h1>
+      <p>
+        Disfrutá los sabores regionales, restaurantes, parrillas y espacios para merendar en Tapalqué.
+      </p>
+
+      <div class="filtros-gastro" role="group" aria-label="Filtrar categorías">
+        <button type="button" class="filtro-btn activo" data-filtro="todos">Todos</button>
+        <button type="button" class="filtro-btn" data-filtro="restaurantes">🍽️ Restaurantes y Parrillas</button>
+        <button type="button" class="filtro-btn" data-filtro="cafeterias">☕ Meriendas y Cafés</button>
+      </div>
+    </section>
+
+    <section id="restaurantes" class="bloque-categoria" data-categoria="restaurantes">
+      <div class="cabecera-bloque">
+        <h2>🍽️ Restaurantes, Bodegones y Parrillas</h2>
+        <p>Descubrí los sabores, restaurantes y propuestas gastronómicas que ofrece nuestra ciudad.</p>
+      </div>
+
+      <div class="grilla-tarjetas">
+
+        <!-- TARJETA 1: BODEGÓN 1887 -->
+        <article class="tarjeta-local">
+          <div class="foto-marco">
+            <div class="foto-caja">
+              <img src="actividades/gastronomia/bodegon.webp" alt="Imagen de Bodegón 1887">
+            </div>
+          </div>
+
+          <div class="cuerpo-local">
+            <span class="rubro-tag">Bodegón &amp; Cocina</span>
+            <h3 class="nombre-local">Bodegón 1887</h3>
+
+            <a href="https://www.google.com.ar/maps/place/Bodeg%C3%B3n+1887/@-36.3550443,-60.0255765,17z/data=!3m1!4b1!4m6!3m5!1s0x9595dd40c93d5d0f:0xb93df539f5c22c44!8m2!3d-36.3550486!4d-60.0230016!16s%2Fg%2F11l5f7tcl6?entry=ttu&g_ep=EgoyMDI1MDUxNS4wIKXMDSoASAFQAw%3D%3D"
+               target="_blank" rel="noopener noreferrer" class="direccion-link">
+              📍 Ubicado en San Martín 252 (Ver en mapa)
+            </a>
+
+            <p class="descripcion-local">Te ofrece un variado y rico menú, podés elegir:</p>
+
+            <div class="chips-menu">
+              <span class="chip">Menú vegetariano</span>
+              <span class="chip">Picadas</span>
+              <span class="chip">Asados</span>
+              <span class="chip">Pastas</span>
+              <span class="chip">Postres</span>
+              <span class="chip">Tragos</span>
+            </div>
+
+            <div class="caja-horarios">
+              <strong>🕒 Días y horarios:</strong>
+              <ul>
+                <li>• Jue y vie: cena</li>
+                <li>• Sáb: almuerzo y cena</li>
+                <li>• Dom: almuerzo</li>
+              </ul>
+            </div>
+
+            <div class="pie-local">
+              <a href="tel:2281313062" class="tel-link">📞 Delivery y reservas: 2281 313062</a>
+              <a href="https://www.instagram.com/bodegon1887/" target="_blank" rel="noopener noreferrer" class="btn-ig">
+                📷 Instagram: @bodegon1887
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- TARJETA 2: PARRILLA LO DE PELADO -->
+        <article class="tarjeta-local">
+          <div class="foto-marco">
+            <div class="foto-caja">
+              <img src="actividades/gastronomia/pelado.webp" alt="Imagen de Parrilla Lo de Pelado">
+            </div>
+          </div>
+
+          <div class="cuerpo-local">
+            <span class="rubro-tag">Parrilla &amp; Resto Bar</span>
+            <h3 class="nombre-local">Parrilla Lo de Pelado</h3>
+
+            <a href="https://www.google.com/maps/place/Parrilla+lo+del+Pelado/@-36.3496415,-60.0318392,17z/data=!3m1!4b1!4m6!3m5!1s0x9595c3984f3a1b5f:0x66e4a63be10a8b1!8m2!3d-36.3496458!4d-60.0292643!16s%2Fg%2F11vkfc3l6g?entry=ttu&g_ep=EgoyMDI1MDUxNS4wIKXMDSoASAFQAw%3D%3D"
+               target="_blank" rel="noopener noreferrer" class="direccion-link">
+              📍 Ubicado en San Lorenzo 263 (Ver en mapa)
+            </a>
+
+            <p class="descripcion-local">Parrilla y resto bar con opciones como:</p>
+
+            <div class="chips-menu">
+              <span class="chip">Picadas</span>
+              <span class="chip">Parrilladas</span>
+              <span class="chip">Chinchulines, mollejas y chorizos</span>
+              <span class="chip">Asados: pollo, cordero, cerdo y ternera</span>
+              <span class="chip">Hamburguesas de carne y veggie</span>
+              <span class="chip">Papas fritas y ensaladas</span>
+              <span class="chip">Flan, queso y dulce</span>
+            </div>
+
+            <div class="caja-horarios">
+              <strong>🕒 Días y horarios:</strong>
+              <ul>
+                <li>• Abierto sábados a la noche y domingos a mediodía</li>
+              </ul>
+            </div>
+
+            <div class="pie-local">
+              <a href="tel:2281597414" class="tel-link">📞 Delivery y reservas: 2281 597414</a>
+              <a href="https://www.instagram.com/parrillalodelpelado/" target="_blank" rel="noopener noreferrer" class="btn-ig">
+                📷 Instagram: @parrillalodelpelado
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="cafeterias" class="bloque-categoria" data-categoria="cafeterias">
+      <div class="cabecera-bloque">
+        <h2>☕ Meriendas, cafeterías y casas de té en Tapalqué</h2>
+        <p>Una recorrida por los rincones de la ciudad para disfrutar de un buen café, cosas ricas y una tarde tranquila.</p>
+      </div>
+
+      <div class="grilla-tarjetas">
+
+        <!-- TARJETA 3: UN LUGAR LLAMADO TAPALQUÉ -->
+        <article class="tarjeta-local">
+          <div class="foto-marco">
+            <div class="foto-caja">
+              <img src="actividades/gastronomia/casadetebanda.jpg" alt="Salón de té Un Lugar Llamado Tapalqué" class="foto-banda">
+            </div>
+          </div>
+
+          <div class="cuerpo-local">
+            <span class="rubro-tag">Salón de Té &amp; Cafetería</span>
+            <h3 class="nombre-local">Un Lugar Llamado Tapalqué</h3>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Adolfo+Gomez+152+Tapalque"
+               target="_blank" rel="noopener noreferrer" class="direccion-link">
+              📍 Adolfo Gómez 152, esq. Av. 9 de Julio (Ver en mapa)
+            </a>
+
+            <p class="cita-local">"Una taza de té como punto de encuentro para charlas infinitas."</p>
+
+            <div class="chips-menu">
+              <span class="chip">Pastelería artesanal</span>
+              <span class="chip">Cheesecakes y brownies</span>
+              <span class="chip">Cookies y macarons</span>
+              <span class="chip">Tés en hebras</span>
+              <span class="chip">Café e infusiones</span>
+            </div>
+
+            <div class="caja-horarios">
+              <strong>🕒 Días y horarios:</strong>
+              <ul>
+                <li>• Jueves a domingo, de 8:00 a 11:00 hs y de 16:00 a 20:00 hs</li>
+              </ul>
+            </div>
+
+            <div class="pie-local">
+              <a href="tel:2281505972" class="tel-link">📞 Teléfono / WhatsApp: 2281 505972</a>
+              <a href="https://www.instagram.com/unlugarllamadotpq/" target="_blank" rel="noopener noreferrer" class="btn-ig">
+                📷 Instagram
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- TARJETA 4: DON CHITO CAFÉ -->
+        <article class="tarjeta-local">
+          <div class="foto-marco">
+            <div class="foto-caja">
+              <img src="actividades/gastronomia/bandadonchito.webp" alt="Cafetería Don Chito Café" class="foto-banda">
+            </div>
+          </div>
+
+          <div class="cuerpo-local">
+            <span class="rubro-tag">Cafetería &amp; Pastelería</span>
+            <h3 class="nombre-local">Don Chito Café</h3>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Av.+9+de+Julio+485+Tapalque"
+               target="_blank" rel="noopener noreferrer" class="direccion-link">
+              📍 Av. 9 de Julio 485, entre Rivadavia y Belgrano (Ver en mapa)
+            </a>
+
+            <p class="cita-local">"El café que te conecta..."</p>
+
+            <div class="chips-menu">
+              <span class="chip">Muffins y croissants</span>
+              <span class="chip">Tortas y postres</span>
+              <span class="chip">Café y especialidades</span>
+              <span class="chip">Tés e infusiones</span>
+              <span class="chip">Frappés y smoothies</span>
+            </div>
+
+            <div class="caja-horarios">
+              <strong>🕒 Días y horarios:</strong>
+              <ul>
+                <li>• Lunes a domingo, de 8:00 a 12:00 hs y de 16:00 a 20:00 hs</li>
+              </ul>
+            </div>
+
+            <div class="pie-local">
+              <a href="tel:2281360890" class="tel-link">📞 Delivery y consultas: 2281 360890</a>
+              <a href="https://www.instagram.com/donchitocafe/" target="_blank" rel="noopener noreferrer" class="btn-ig">
+                📷 Instagram
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie-pagina">
+    <p><strong>Sentí TPQ</strong> · Gastronomía de Tapalqué · <a href="index.html">Volver al inicio</a></p>
+  </footer>
+
+  <script>
+    const botonesFiltro = document.querySelectorAll('.filtro-btn');
+    const bloquesCategoria = document.querySelectorAll('.bloque-categoria');
+
+    botonesFiltro.forEach((boton) => {
+      boton.addEventListener('click', () => {
+        const filtro = boton.dataset.filtro;
+
+        botonesFiltro.forEach((b) => b.classList.remove('activo'));
+        boton.classList.add('activo');
+
+        bloquesCategoria.forEach((bloque) => {
+          const categoria = bloque.dataset.categoria;
+          bloque.classList.toggle('oculto', filtro !== 'todos' && filtro !== categoria);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

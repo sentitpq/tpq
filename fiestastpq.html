@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiestas Populares | Sentí TPQ - Turismo &amp; Info</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      color: #1f2d27;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.65;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO SUPERIOR */
+    .encabezado {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 10px 5%;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .marca-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 64px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+    }
+
+    .marca-texto {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .menu a.btn-inicio-nav {
+      background-color: #52b788;
+      color: #0f291e;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    #fiestas-populares {
+      width: 100%;
+      max-width: 960px;
+      margin: 32px auto;
+      padding: 0 15px;
+      box-sizing: border-box;
+    }
+
+    /* TARJETAS CON BORDE VERDE */
+    .tarjeta-fiesta {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(27, 67, 50, 0.14);
+      border: 2px solid #2d6a4f;
+      padding: 32px;
+      margin-bottom: 28px;
+      box-sizing: border-box;
+    }
+
+    .insignia-verde {
+      display: inline-block;
+      background-color: #e8f3ee;
+      color: #2d6a4f;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 1px solid #74c69d;
+      margin-bottom: 10px;
+    }
+
+    .titulo-fiesta {
+      font-size: 2rem;
+      color: #1b4332;
+      margin: 0 0 8px 0;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .barra-verde {
+      width: 64px;
+      height: 4px;
+      background: linear-gradient(90deg, #2d6a4f, #74c69d);
+      border-radius: 2px;
+      margin: 12px 0 18px 0;
+    }
+
+    .btn-verde {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #2d6a4f;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 22px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(45, 106, 79, 0.22);
+    }
+
+    /* PIE DE SECCIÓN */
+    .pie-seccion {
+      max-width: 960px;
+      margin: 28px auto 48px auto;
+      padding: 22px 26px;
+      background: #ffffff;
+      border: 2px solid #2d6a4f;
+      border-radius: 18px;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-volver-inicio {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgb(34, 3, 124);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+    }
+
+    .btn-subir {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e8f3ee;
+      color: #1b4332;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid #2d6a4f;
+    }
+
+    @media (max-width: 600px) {
+      .tarjeta-fiesta {
+        padding: 22px 18px;
+      }
+      .titulo-fiesta {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="encabezado" id="arriba">
+    <a href="index.html" class="marca-header">
+      <img src="iconotpq.png" alt="Logo Sentí TPQ" class="logo-img">
+      <span class="marca-texto">Sentí TPQ | Turismo &amp; Info</span>
+    </a>
+    <nav class="menu" aria-label="Navegación de fiestas">
+      <a href="index.html" class="btn-inicio-nav">← Volver a inicio</a>
+      <a href="#dia-del-pueblo">Día del Pueblo</a>
+      <a href="#mujer-campesina">Mujer Campesina</a>
+      <a href="#torta-negra">Torta Negra</a>
+      <a href="#seccion-feria">Feria y Emprendedores</a>
+    </nav>
+  </header>
+
+  <section id="fiestas-populares">
+
+    <!-- TARJETA PRINCIPAL DE INTRODUCCIÓN -->
+    <div class="tarjeta-fiesta">
+      <span class="insignia-verde">Celebraciones locales</span>
+      <h1 class="titulo-fiesta">Fiestas Populares de Tapalqué</h1>
+      <div class="barra-verde"></div>
+
+      <p style="margin: 0 0 12px 0; font-size: 1.05rem; color: #3a4c44;">
+        Tradición, sabor y encuentro en el corazón de la provincia. Descubrí las celebraciones que mantienen viva nuestra historia, nuestra gastronomía y la fuerza de nuestra comunidad.
+      </p>
+      <p style="margin: 0; font-size: 1rem; color: #4a5d54;">
+        Vení a disfrutar de nuestras tradiciones más queridas: desde la historia viva del Día del Pueblo y el aroma inconfundible de la Fiesta de la Torta Negra, hasta el orgullo por nuestras raíces en la Fiesta de la Mujer Campesina y el Encuentro de Mujeres de la Multisectorial. ¡Te esperamos para compartir nuestra identidad!
+      </p>
+    </div>
+
+    <!-- SECCIÓN 1: FIESTA DEL DÍA DEL PUEBLO -->
+    <article id="dia-del-pueblo" class="tarjeta-fiesta">
+      <span class="insignia-verde">Tradición y cultura</span>
+      <h2 class="titulo-fiesta">Fiesta del Día del Pueblo</h2>
+      <p style="margin: 0; font-size: 1.05rem; color: #4a5d54;">
+        ¡Disfrutá nuestras fiestas y el aniversario de Tapalqué!
+      </p>
+      <div class="barra-verde"></div>
+
+      <p style="color: #3a4c44;">La vaca entera con cuero, los corderos y lechones al asador son unas de nuestras mayores tradiciones de herencia criolla y un clásico de las Fiestas del Cantón en Tapalqué.</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; align-items: center;">
+        <img src="fiesta del canton/asaso1.jpg"
+             style="flex: 1 1 280px; width: 100%; max-height: 360px; height: auto; border-radius: 12px; object-fit: contain; background-color: #f4f9f6; border: 1px solid #2d6a4f;"
+             alt="Asado tradicional" loading="lazy">
+        <img src="fiesta del canton/asado3.webp"
+             style="flex: 1 1 280px; width: 100%; max-height: 360px; height: auto; border-radius: 12px; object-fit: contain; background-color: #f4f9f6; border: 1px solid #2d6a4f;"
+             alt="Asador criollo" loading="lazy">
+      </div>
+      <ul style="line-height: 1.7; color: #3a4c44; padding-left: 20px;">
+        <li>Se realiza todos los años para festejar el Aniversario de Tapalqué.</li>
+        <li>En adhesión al aniversario de la ciudad, se realizan distintas actividades:</li>
+        <li>Acto protocolar y desfile de instituciones de todo el distrito (7 de noviembre).</li>
+        <li>Peatonal Cultural: con artistas locales, teatro, danza y música.</li>
+        <li>Desfile Criollo: carruajes, tropillas, gauchos y pilchas tradicionales.</li>
+      </ul>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #d8e6df;">
+        <a href="https://youtu.be/kkbA3ETKjHI" target="_blank" rel="noopener noreferrer" class="btn-verde">
+          ▶ Desfile Criollo Día del Pueblo (YouTube)
+        </a>
+        <a href="https://youtu.be/o6svf9kbeNU" target="_blank" rel="noopener noreferrer" class="btn-verde">
+          ▶ Peatonal Cultural (YouTube)
+        </a>
+      </div>
+    </article>
+
+    <!-- SECCIÓN 2: FIESTA DE LA MUJER CAMPESINA -->
+    <article id="mujer-campesina" class="tarjeta-fiesta">
+      <span class="insignia-verde">Identidad rural</span>
+      <h2 class="titulo-fiesta">Fiesta de la Mujer Campesina</h2>
+      <p style="margin: 0; font-size: 1.05rem; color: #4a5d54;">
+        Reconocimiento a la mujer de campo en Crotto
+      </p>
+      <div class="barra-verde"></div>
+
+      <p style="color: #3a4c44;">Se celebra anualmente en Crotto, un pueblo de Tapalqué. Exposición de artesanías, comidas típicas, homenajes y shows culturales.</p>
+      <p style="color: #3a4c44;">Fue impulsada como proyecto institucional de la secundaria local, con una fuerte vinculación entre escuela y comunidad. Los alumnos trabajan en comisiones, organizan actividades y han escrito un libro sobre la historia local.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 18px 0;">
+        <img src="fiesta de la mujer campesina/1.jpg" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; border: 1px solid #2d6a4f;" alt="Mujer campesina 1" loading="lazy">
+        <img src="fiesta de la mujer campesina/2.jpg" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; border: 1px solid #2d6a4f;" alt="Mujer campesina 2" loading="lazy">
+        <img src="fiesta de la mujer campesina/3.jpg" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; border: 1px solid #2d6a4f;" alt="Mujer campesina 3" loading="lazy">
+        <img src="fiesta de la mujer campesina/4.jpg" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; border: 1px solid #2d6a4f;" alt="Mujer campesina 4" loading="lazy">
+      </div>
+
+      <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid #d8e6df;">
+        <a href="https://youtu.be/RDLicSTk8Do" target="_blank" rel="noopener noreferrer" class="btn-verde">
+          ▶ Conocé la Fiesta de la Mujer Campesina en YouTube
+        </a>
+      </div>
+    </article>
+
+    <!-- SECCIÓN 3: FIESTA DE LA TORTA NEGRA -->
+    <article id="torta-negra" class="tarjeta-fiesta">
+      <span class="insignia-verde">Gastronomía y orgullo local</span>
+      <h2 class="titulo-fiesta">Fiesta de la Torta Negra</h2>
+      <p style="margin: 0; font-size: 1.05rem; color: #4a5d54;">
+        El clásico dulce de Tapalqué en tamaño gigante
+      </p>
+      <div class="barra-verde"></div>
+
+      <img src="actividades/show/torta negra.webp" style="width: 100%; max-height: 350px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; border: 1px solid #2d6a4f;" alt="Fiesta de la Torta Negra" loading="lazy">
+      <p style="color: #3a4c44;">La torta negra es una factura de origen argentino. En Tapalqué se produce en tamaño familiar. Desde 2012 se celebra esta fiesta en enero con talleres, shows, actividades y una torta negra gigante.</p>
+      <p style="color: #3a4c44;">La fiesta representa la identidad local. El término "torteros" fue resignificado con orgullo. El evento incluye espectáculos, feria de artesanos, pesca, paseo en bus eléctrico y más.</p>
+      <p style="color: #3a4c44;">En la última edición, la torta negra midió 11 metros de largo por 2 de ancho.</p>
+
+      <details style="background: #f4f9f6; padding: 16px 20px; border-radius: 12px; border: 2px solid #2d6a4f; margin-top: 20px;">
+        <summary style="cursor: pointer; font-weight: 700; color: #1b4332;">¿Querés la receta?</summary>
+        <p style="margin: 12px 0 6px 0;"><strong>Ingredientes:</strong></p>
+        <ul style="line-height: 1.6; color: #3a4c44; padding-left: 20px;">
+          <li>1 Kg. de harina 0000</li>
+          <li>400 cc. de agua</li>
+          <li>50 gr. de levadura</li>
+          <li>15 gr. de sal</li>
+          <li>50 gr. de azúcar blanca</li>
+          <li>100 gr. de grasa vacuna</li>
+          <li>Azúcar negra c/n</li>
+        </ul>
+        <p style="margin: 10px 0 6px 0;"><strong>Procedimiento:</strong></p>
+        <p style="margin: 0; line-height: 1.6; color: #3a4c44;">Formar un volcán con la harina. Agregar sal, agua, levadura disuelta y amasar. Incorporar grasa. Estirar a 25 cm de diámetro. Humedecer la superficie y espolvorear mezcla de azúcar negra + blanca + harina. Hornear a 180º por 12 min.</p>
+      </details>
+    </article>
+
+    <!-- SECCIÓN 4: FERIA Y ENCUENTRO DE EMPRENDEDORES -->
+    <article id="seccion-feria" class="tarjeta-fiesta">
+      <span class="insignia-verde">Paseo artesanal, sabores y comunidad</span>
+      <h2 class="titulo-fiesta">Feria de Artesanos y Emprendedores</h2>
+      <p style="margin: 0; font-size: 1.08rem; color: #4a5d54; font-weight: 500;">
+        ¡Un paseo imperdible para descubrir los productos, el talento y los sabores de nuestra gente!
+      </p>
+      <div class="barra-verde"></div>
+
+      <!-- DATOS CLAVE -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 28px;">
+        <div style="background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%); color: #ffffff; border-radius: 14px; padding: 18px 20px;">
+          <span style="display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.85; margin-bottom: 4px;">
+            📅 ¿Cuándo visitarla?
+          </span>
+          <strong style="font-size: 1.1rem; display: block; line-height: 1.3;">
+            2° domingo de cada mes
+          </strong>
+          <span style="font-size: 0.88rem; opacity: 0.9;">Durante toda la tarde</span>
+        </div>
+
+        <div style="background: #f4f9f6; border: 2px solid #2d6a4f; border-radius: 14px; padding: 18px 20px;">
+          <span style="display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #2d6a4f; letter-spacing: 1px; margin-bottom: 4px;">
+            🛍️ Gran convocatoria
+          </span>
+          <strong style="font-size: 1.1rem; color: #1b4332; display: block; line-height: 1.3;">
+            Feriantes de la región
+          </strong>
+          <span style="font-size: 0.88rem; color: #4a5d54;">Artesanías, diseño y producción local</span>
+        </div>
+
+        <div style="background: #f4f9f6; border: 2px solid #2d6a4f; border-radius: 14px; padding: 18px 20px;">
+          <span style="display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #2d6a4f; letter-spacing: 1px; margin-bottom: 4px;">
+            🍔 Paseo gastronómico
+          </span>
+          <strong style="font-size: 1.1rem; color: #1b4332; display: block; line-height: 1.3;">
+            Food trucks y sabores
+          </strong>
+          <span style="font-size: 0.88rem; color: #4a5d54;">Ideal para disfrutar en familia</span>
+        </div>
+      </div>
+
+      <!-- COLLAGE + HISTORIA -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: start; margin-bottom: 28px;">
+        <div style="background-color: #f4f9f6; border: 2px solid #2d6a4f; border-radius: 16px; padding: 12px; overflow: hidden;">
+          <img src="feria/12.jpg"
+               alt="Collage del Encuentro de Mujeres y Feria en Tapalqué"
+               style="width: 100%; max-width: 100%; max-height: 380px; object-fit: contain; border-radius: 12px; display: block; margin: 0 auto;" loading="lazy">
+        </div>
+
+        <div style="background-color: #f4f9f6; border-left: 4px solid #2d6a4f; padding: 24px; border-radius: 0 16px 16px 0; color: #1f2d27; font-size: 1rem; line-height: 1.7;">
+          <span class="insignia-verde">Evento solidario</span>
+          <h3 style="margin: 0 0 12px 0; color: #1b4332; font-size: 1.35rem; font-weight: 800; line-height: 1.3;">
+            Encuentro de Mujeres Trabajadoras, Emprendedoras y Feriantes
+          </h3>
+
+          <p style="margin: 0 0 12px 0;">
+            Organizada por la <strong>Multisectorial de Tapalqué</strong>, esta feria nació el 8 de marzo de 2024 con el propósito de fortalecer las economías populares y dar visibilidad al trabajo local.
+          </p>
+
+          <p style="margin: 0 0 12px 0;">
+            Artesanos/as, feriantes y emprendedores/as cuentan aquí con un espacio gratuito (sin pagar canon) para ofrecer sus creaciones directamente al público, promoviendo la <strong>producción local, el consumo responsable y precios justos</strong>.
+          </p>
+
+          <p style="margin: 0; font-weight: 600; color: #1b4332;">
+            ¡Vení a recorrer los puestos, apoyar el trabajo tapalquense y llevarte un recuerdo único!
+          </p>
+        </div>
+      </div>
+
+      <!-- LLAMADO A LA ACCIÓN -->
+      <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #d8e6df; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+        <div style="flex: 1 1 240px;">
+          <strong style="display: block; font-size: 1.05rem; color: #1b4332; margin-bottom: 4px;">
+            ¿Sos emprendedor/a o querés conocer las próximas fechas?
+          </strong>
+          <span style="font-size: 0.92rem; color: #4a5d54;">
+            Vos también podés ser parte de la Multisectorial Tapalqué... ¡Sumate!
+          </span>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="https://youtu.be/RDLicSTk8Do" target="_blank" rel="noopener noreferrer" class="btn-verde">
+            ▶ Ver en YouTube
+          </a>
+          <a href="https://www.instagram.com/multisectorialtapalque/" target="_blank" rel="noopener noreferrer"
+             style="display: inline-flex; align-items: center; gap: 8px; background-color: #1b4332; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 11px 22px; border-radius: 50px; box-shadow: 0 4px 12px rgba(27, 67, 50, 0.25);">
+            📷 @multisectorialtapalque
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="pie-seccion">
+    <div>
+      <strong style="color: #1b4332; font-size: 1rem; display: block;">Sentí TPQ | Fiestas Populares</strong>
+      <span style="color: #4a5d54; font-size: 0.88rem;">Celebraciones, tradición y encuentros de Tapalqué.</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <a href="#arriba" class="btn-subir">↑ Subir arriba</a>
+      <a href="index.html" class="btn-volver-inicio">← Volver a inicio</a>
+    </div>
+  </footer>
+</body>
+</html>

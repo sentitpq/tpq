@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquitectura Moderna | Sentí TPQ - Turismo &amp; Info</title>
+
+  <link rel="stylesheet" href="estilotpq.css">
+  <link rel="icon" type="image/png" href="iconotpq.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      color: #1a1a2e;
+      background-color: rgb(79, 158, 248);
+      line-height: 1.7;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* BARRA SUPERIOR DE PROGRESO */
+    .barra-progreso-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      height: 4px;
+      background: rgba(34, 3, 124, 0.25);
+    }
+
+    .barra-progreso {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #52b788, rgb(87, 5, 238));
+      transition: width 0.12s ease-out;
+    }
+
+    /* ENCABEZADO ADAPTABLE (RESPONSIVE) */
+    .encabezado {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      background-color: rgb(34, 3, 124);
+      width: 100%;
+      padding: 10px 5%;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .marca-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 68px;
+      width: auto;
+      display: block;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .marca-texto {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .menu a:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .menu a.btn-inicio-nav {
+      background-color: #52b788;
+      color: #0f291e;
+    }
+
+    .menu a.btn-inicio-nav:hover {
+      background-color: #74c69d;
+    }
+
+    /* ESTILO UNIFICADO PARA TARJETAS */
+    .tarjeta-tapalque {
+      background: #ffffff;
+      width: 100%;
+      max-width: 1000px;
+      margin: 28px auto;
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08);
+      border: 1px solid #e2ece7;
+      box-sizing: border-box;
+    }
+
+    .encabezado-ficha {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #ece6fc;
+    }
+
+    .encabezado-ficha h2 {
+      color: rgb(87, 5, 238);
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .etiqueta-rubro {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #1b4332;
+      border: 1px solid #a7f3d0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .acciones-ficha {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-mini {
+      background: #f3efff;
+      color: rgb(87, 5, 238);
+      border: 1px solid #dcd0ff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-mini:hover {
+      background: #e5dcff;
+    }
+
+    /* BOTONES GOOGLE MAPS */
+    .btn-promo.btn-maps {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #2d6a4f;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 50px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 3px 10px rgba(45, 106, 79, 0.22);
+    }
+
+    .btn-promo.btn-maps:hover {
+      background-color: #1b4332;
+      transform: translateY(-1px);
+    }
+
+    /* BUSCADOR RÁPIDO EN CABECERA */
+    .buscador-rapido {
+      margin: 16px auto 0 auto;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .buscador-rapido input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid #cbbcf8;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      background: #ffffff;
+      color: #1f1635;
+    }
+
+    .buscador-rapido input:focus {
+      border-color: rgb(87, 5, 238);
+      box-shadow: 0 0 0 3px rgba(87, 5, 238, 0.14);
+    }
+
+    .resultado-busqueda {
+      font-size: 0.84rem;
+      color: #4c1d95;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .coincidencia-card {
+      outline: 3px solid rgb(87, 5, 238);
+    }
+
+    /* PIE DE PÁGINA Y VOLVER A INICIO */
+    .pie-seccion {
+      max-width: 1000px;
+      margin: 34px auto 50px auto;
+      padding: 24px;
+      background: #ffffff;
+      border: 1px solid #e2ece7;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-volver-inicio {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgb(34, 3, 124);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(34, 3, 124, 0.25);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-volver-inicio:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-subir {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3efff;
+      color: rgb(87, 5, 238);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid #dcd0ff;
+    }
+
+    @media (max-width: 600px) {
+      .encabezado {
+        justify-content: center;
+        text-align: center;
+      }
+      .menu {
+        justify-content: center;
+        width: 100%;
+      }
+      .tarjeta-tapalque,
+      .pie-seccion {
+        margin: 20px 12px;
+        padding: 20px;
+      }
+      .pie-seccion {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="barra-progreso-wrap" aria-hidden="true">
+    <div class="barra-progreso" id="barraProgreso"></div>
+  </div>
+
+  <header class="encabezado" id="arriba">
+    <a href="index.html" class="marca-header">
+      <img src="iconotpq.png" alt="Logo Sentí TPQ" class="logo-img">
+      <span class="marca-texto">Sentí TPQ | Turismo &amp; Info</span>
+    </a>
+
+    <nav class="menu" aria-label="Navegación principal">
+      <a href="index.html" class="btn-inicio-nav">← Volver a inicio</a>
+      <a href="#complejo-adultos">Adultos Mayores</a>
+      <a href="#museo-conservatorio">Museo y Conservatorio</a>
+      <a href="#cine-cultura">Cine y Cultura</a>
+    </nav>
+  </header>
+
+  <!-- ====================================== -->
+  <!-- INICIO DE TODA LA SECCIÓN ARQUITECTURA MODERNA -->
+  <section id="arquitectura-moderna" style="clear: both; display: block; width: 100%; max-width: 960px; margin: 36px auto 20px auto; padding: 0 15px; box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
+
+    <style>
+      #arquitectura-moderna .mod-fila-horizontal {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 6px 2px 14px 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      #arquitectura-moderna .mod-fila-horizontal::-webkit-scrollbar {
+        height: 6px;
+      }
+      #arquitectura-moderna .mod-fila-horizontal::-webkit-scrollbar-thumb {
+        background: rgba(87, 5, 238, 0.35);
+        border-radius: 10px;
+      }
+
+      #arquitectura-moderna .mod-bloque-h {
+        flex: 0 0 86%;
+        max-width: 340px;
+        scroll-snap-align: start;
+        background: #f8f6ff;
+        border: 1px solid #dfd7f7;
+        border-left: 4px solid rgb(87, 5, 238);
+        border-radius: 14px;
+        padding: 16px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      @media (min-width: 768px) {
+        #arquitectura-moderna .mod-bloque-h {
+          flex: 1 1 0;
+          max-width: none;
+        }
+      }
+
+      #arquitectura-moderna .cam-fotos-doble {
+        padding: 0;
+        overflow: hidden;
+        background: #ffffff;
+        justify-content: flex-start;
+      }
+      #arquitectura-moderna .cam-fotos-doble img {
+        width: 100%;
+        height: 165px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+      #arquitectura-moderna .cam-fotos-doble img + img {
+        border-top: 2px solid #ffffff;
+      }
+      #arquitectura-moderna .cam-pie-foto {
+        padding: 8px 12px;
+        background: #f8f6ff;
+        font-size: 0.78rem;
+        color: #4c1d95;
+        font-weight: 700;
+        text-align: center;
+        border-top: 1px solid #e7e0fc;
+      }
+
+      #arquitectura-moderna .cam-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+        padding-top: 10px;
+        border-top: 1px dashed #d8cef7;
+      }
+      #arquitectura-moderna .cam-chip {
+        background: #ffffff;
+        border: 1px solid #dcd0ff;
+        color: #3b0764;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      #arquitectura-moderna .cam-chip-verde {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #1b4332;
+      }
+
+      #arquitectura-moderna details.mod-desplegable {
+        margin-top: 10px;
+        background: #ffffff;
+        border: 1px solid #e2d9fa;
+        border-radius: 10px;
+        padding: 10px 14px;
+      }
+      #arquitectura-moderna details.mod-desplegable summary {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: rgb(87, 5, 238);
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #arquitectura-moderna details.mod-desplegable summary::-webkit-details-marker {
+        display: none;
+      }
+      #arquitectura-moderna details.mod-desplegable summary::after {
+        content: "+";
+        font-size: 1.2rem;
+        font-weight: 800;
+      }
+      #arquitectura-moderna details.mod-desplegable[open] summary::after {
+        content: "−";
+      }
+      #arquitectura-moderna details.mod-desplegable .mod-contenido {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #ece6fc;
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #334155;
+      }
+      #arquitectura-moderna details.mod-desplegable ul {
+        padding-left: 18px;
+        margin: 6px 0;
+      }
+      #arquitectura-moderna details.mod-desplegable li {
+        margin-bottom: 8px;
+      }
+
+      #arquitectura-moderna .mod-gal-h {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 4px 2px 10px 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+      #arquitectura-moderna .mod-gal-h img {
+        flex: 0 0 90%;
+        max-width: 420px;
+        height: 235px;
+        object-fit: cover;
+        border-radius: 12px;
+        scroll-snap-align: center;
+        display: block;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      @media (min-width: 768px) {
+        #arquitectura-moderna .mod-gal-h img {
+          flex: 0 0 380px;
+          max-width: 380px;
+          height: 250px;
+        }
+      }
+    </style>
+
+    <!-- BLOQUE 0: ENCABEZADO -->
+    <div class="tarjeta-tapalque" style="background-color: rgba(255, 255, 255, 0.96); padding: 30px; margin-bottom: 30px; text-align: center;">
+      <span style="display: inline-block; background-color: #f3efff; color: rgb(87, 5, 238); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; padding: 6px 14px; border-radius: 50px; margin-bottom: 10px;">
+        Edificios modernos &bull; Bienestar, cultura, sociedad
+      </span>
+      <h1 style="font-size: 2.1rem; color: #1b4332; margin: 0 0 14px 0; font-weight: 800;">
+        Arquitectura Moderna
+      </h1>
+      <p style="font-size: 1.02rem; color: #241546; margin: 0 auto 18px auto; max-width: 780px; font-style: italic; line-height: 1.6;">
+        "Espacios contemporáneos diseñados para el encuentro, el arte, el cuidado y el crecimiento cultural de nuestra comunidad."
+      </p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+        <a href="#complejo-adultos" style="text-decoration: none; background-color: #f3efff; color: rgb(87, 5, 238); font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #dcd0ff;">Complejo de Adultos Mayores</a>
+        <a href="#museo-conservatorio" style="text-decoration: none; background-color: #f3efff; color: rgb(87, 5, 238); font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #dcd0ff;">El Museo y Conservatorio</a>
+        <a href="#cine-cultura" style="text-decoration: none; background-color: #f3efff; color: rgb(87, 5, 238); font-size: 0.85rem; font-weight: 700; padding: 8px 16px; border-radius: 50px; border: 1px solid #dcd0ff;">Cine y Centro de Cultura</a>
+      </div>
+
+      <div class="buscador-rapido">
+        <input type="search" id="buscadorModerno" placeholder="Buscar en esta sección (ej: INCAA, Conservatorio, 264, Rehabilitación)..." oninput="buscarEnSeccion(this.value)">
+        <div class="resultado-busqueda" id="resultadoBusqueda"></div>
+      </div>
+    </div>
+
+    <!-- EDIFICIO 1: COMPLEJO DE ADULTOS MAYORES -->
+    <div id="complejo-adultos" class="tarjeta-tapalque ficha-edificio" style="overflow: hidden; margin-bottom: 32px;">
+      <div class="encabezado-ficha">
+        <div>
+          <span class="etiqueta-rubro">Bienestar y cuidado comunitario</span>
+          <h2>El Complejo de Adultos Mayores</h2>
+        </div>
+        <div class="acciones-ficha">
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('complejo-adultos', true)">Abrir todo</button>
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('complejo-adultos', false)">Cerrar todo</button>
+          <button type="button" class="btn-mini" onclick="copiarEnlace('complejo-adultos', this)">Compartir enlace</button>
+        </div>
+      </div>
+
+      <div class="mod-fila-horizontal">
+        <div class="mod-bloque-h cam-fotos-doble">
+          <img src="lugares de tapalque/cam/cam1.webp" alt="Vista principal 1 del complejo" loading="lazy">
+          <img src="lugares de tapalque/cam/cam3.webp" alt="Vista principal 2 del complejo" loading="lazy">
+          <div class="cam-pie-foto">Predio e ingreso al Complejo</div>
+        </div>
+
+        <div class="mod-bloque-h">
+          <div>
+            <strong style="color: rgb(87, 5, 238); display: block; margin-bottom: 8px; font-size: 1rem;">Predio y capacidad</strong>
+            <p style="margin: 0; font-size: 0.94rem; line-height: 1.65; color: #1f1635;">
+              El Complejo se encuentra en un predio de 3 hectáreas, cuenta con 27 viviendas tutelares con 54 camas, siendo estas casas completamente equipadas y atendidas desde el mismo Centro, desde el cual se cubren todos los servicios como limpieza, alimentación, atención sanitaria y seguridad las 24 hs.
+            </p>
+          </div>
+          <div class="cam-chips">
+            <span class="cam-chip">3 hectáreas</span>
+            <span class="cam-chip">27 viviendas · 54 camas</span>
+            <span class="cam-chip cam-chip-verde">24 hs</span>
+          </div>
+        </div>
+
+        <div class="mod-bloque-h">
+          <div>
+            <strong style="color: rgb(87, 5, 238); display: block; margin-bottom: 8px; font-size: 1rem;">Tres servicios principales</strong>
+            <p style="margin: 0 0 10px 0; font-size: 0.93rem; line-height: 1.6; color: #334155;">
+              En el Complejo para Adultos Mayores funcionan tres servicios que contribuyen a mejorar la calidad de vida de la población en general:
+            </p>
+            <ul style="margin: 0; padding-left: 18px; font-size: 0.9rem; line-height: 1.55; color: #1f1635;">
+              <li><strong>Viviendas Tuteladas</strong></li>
+              <li><strong>Rehabilitación</strong></li>
+              <li><strong>Centro de Día</strong></li>
+            </ul>
+          </div>
+          <p style="margin: 12px 0 0 0; font-size: 0.82rem; color: #5b21b6; font-weight: 600;">
+            Abrí los desplegables de abajo para leer el detalle y ver más fotos.
+          </p>
+        </div>
+      </div>
+
+      <details class="mod-desplegable">
+        <summary>Servicios del Complejo</summary>
+        <div class="mod-contenido">
+          <ul>
+            <li><strong style="color: rgb(87, 5, 238);">Servicio Plan Viviendas Tuteladas:</strong> Al presente Plan acceden adultos mayores que generalmente atraviesan dificultades habitacionales, sociales, de salud y/o económicas y que podrían vulnerar su situación vital y así consecuentemente sus derechos. Se aspira a poder brindar una vivienda que puede ser compartida con otro beneficiario del sistema como el Servicio del Centro de Día.</li>
+            <li><strong style="color: rgb(87, 5, 238);">Servicio de Rehabilitación:</strong> Funciona semanalmente, en el mismo se atiende a la población en general, que necesita de la atención de los profesionales para realizar una rehabilitación acorde al tratamiento indicado, contando con diferentes profesionales de la salud. El mismo servicio cuenta con una combi adaptada para el traslado de los pacientes que por razones físicas y/o económicas así lo requieran.</li>
+            <li><strong style="color: rgb(87, 5, 238);">Servicio de Centro de Día:</strong> Destinado a adultos mayores, funciona semanalmente. Quienes concurren reciben desayuno, almuerzo y merienda; participan de diversos talleres dictados por profesionales.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="mod-desplegable">
+        <summary>Galería horizontal del Complejo</summary>
+        <div class="mod-contenido">
+          <div class="mod-gal-h">
+            <img src="lugares de tapalque/cam/cam4.jpg" alt="Complejo de Adultos Mayores 4" loading="lazy">
+            <img src="lugares de tapalque/cam/cam5.jpg" alt="Complejo de Adultos Mayores 5" loading="lazy">
+            <img src="lugares de tapalque/cam/cam6.jpg" alt="Complejo de Adultos Mayores 6" loading="lazy">
+            <img src="lugares de tapalque/cam/cam7.jpg" alt="Complejo de Adultos Mayores 7" loading="lazy">
+            <img src="lugares de tapalque/cam/cam8.jpg" alt="Complejo de Adultos Mayores 8" loading="lazy">
+          </div>
+          <p style="text-align: center; color: #666; font-size: 0.82rem; margin: 6px 0 0 0;">
+            &harr; Deslizá las fotos hacia la izquierda o la derecha &harr;
+          </p>
+        </div>
+      </details>
+    </div>
+
+    <!-- EDIFICIO 2: MUSEO Y CONSERVATORIO -->
+    <div id="museo-conservatorio" class="tarjeta-tapalque ficha-edificio" style="overflow: hidden; margin-bottom: 32px;">
+      <div class="encabezado-ficha">
+        <h2>El Museo y Conservatorio Municipal</h2>
+        <div class="acciones-ficha">
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('museo-conservatorio', true)">Abrir todo</button>
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('museo-conservatorio', false)">Cerrar todo</button>
+          <button type="button" class="btn-mini" onclick="copiarEnlace('museo-conservatorio', this)">Compartir enlace</button>
+        </div>
+      </div>
+
+      <p style="text-align: center; font-size: 1rem; font-weight: 600; color: #1f1635; line-height: 1.55; max-width: 760px; margin: 0 auto 20px auto;">
+        Es un espacio cultural donde los y las integrantes de la comunidad construyen un autoconocimiento colectivo, propiciando la reflexión, la crítica y la creatividad.
+      </p>
+
+      <div style="margin-bottom: 20px;">
+        <div class="mod-gal-h">
+          <img src="lugares de tapalque/museo tqp/museo001.jpeg" alt="Museo Municipal" loading="lazy">
+          <img src="lugares de tapalque/museo tqp/museo002.jpg" alt="Interior del museo" loading="lazy">
+          <img src="lugares de tapalque/museo tqp/museo 003.jpg" alt="Sala del museo" loading="lazy">
+          <img src="lugares de tapalque/museo tqp/museo004.jpg" alt="Colecciones del museo" loading="lazy">
+          <img src="lugares de tapalque/museo tqp/portadamuseo2.jpg" alt="Exposición del museo" loading="lazy">
+        </div>
+        <p style="text-align: center; color: #666; font-size: 0.82rem; margin: 6px 0 0 0;">
+          &harr; Deslizá las fotos hacia la izquierda o la derecha para recorrer el Museo &harr;
+        </p>
+      </div>
+
+      <div class="mod-fila-horizontal" style="margin-bottom: 12px;">
+        <div class="mod-bloque-h">
+          <strong style="color: rgb(87, 5, 238); display: block; margin-bottom: 6px;">Horarios de atención</strong>
+          <ul style="margin: 0; padding-left: 18px; line-height: 1.6; color: #334155; font-size: 0.92rem;">
+            <li>9:00 a 12:00 hs</li>
+            <li>17:00 a 20:00 hs</li>
+          </ul>
+        </div>
+
+        <div class="mod-bloque-h">
+          <strong style="color: rgb(87, 5, 238); display: block; margin-bottom: 6px;">Ubicación</strong>
+          <p style="margin: 0 0 12px 0; font-size: 0.92rem; line-height: 1.55; color: #334155;">
+            <strong>Dirección:</strong> Av. Belgrano 227, Tapalqué, Provincia de Buenos Aires.
+          </p>
+          <a href="https://maps.app.goo.gl/jeiS5P9rGE1nccPi8" target="_blank" rel="noopener noreferrer" class="btn-promo btn-maps">
+            Cómo llegar al Museo (Google Maps)
+          </a>
+        </div>
+      </div>
+
+      <details class="mod-desplegable">
+        <summary>Historia, diseño y ejes del espacio (7 de noviembre de 1942)</summary>
+        <div class="mod-contenido">
+          <p style="margin: 0 0 10px 0; text-align: justify;">
+            Su arquitectura presenta un diseño moderno y minimalista. El museo fue creado el <strong>7 de noviembre de 1942</strong> y tiene como misión y objetivo preservar la memoria histórica y cultural del pueblo, base fundamental para construir su identidad y concientizar a la comunidad para que incremente su conocimiento sobre la propia historia, a través de bienes tangibles e intangibles, registrados, valorados y catalogados mediante ejes cronológicos, temáticos y didácticos.
+          </p>
+          <p style="margin: 0; text-align: justify;">
+            El trabajo del museo se organiza alrededor de cuatro ejes conceptuales: <strong>Respeto</strong> (reivindicación de derechos), <strong>Memoria</strong>, <strong>Comunidad</strong> (identidad y desarrollo local) y <strong>Género</strong> (visibilización de mujeres locales y figuras de trascendencia nacional). Además, en el mismo edificio funciona el <strong>Conservatorio Municipal</strong>, donde se dictan clases de sus diversas disciplinas junto con talleres, charlas, investigaciones y conferencias abiertas a la comunidad.
+          </p>
+        </div>
+      </details>
+
+      <details class="mod-desplegable">
+        <summary>Todas las salas y espacios del Museo</summary>
+        <div class="mod-contenido">
+          <ul>
+            <li>Una línea de tiempo sitúa en el contexto histórico.</li>
+            <li>A través de la <strong>Sala Pueblos Originarios</strong>, se revaloriza su cultura y los modos de vida de quienes habitaron esta región.</li>
+            <li>La <strong>Sala del Cantón Tapalqué</strong>, primer asentamiento, cuenta además con un soporte de realidad virtual que recrea la vida en él en tiempos de frontera.</li>
+            <li>La <strong>Sala del Gaucho y las Tradiciones</strong> invita a conocer la evolución de la figura del gaucho hasta llegar a la actualidad como personaje principal de nuestra tradición, incluyendo la recreación de una pulpería, trabajos, implementos, historias y costumbres del hombre de campo.</li>
+            <li>Reivindicamos y homenajeamos a personas de nuestra localidad que nos dejaron un legado que merece ser recordado, en dos espacios: la sala <strong>Tapalqué Enamora</strong> y la <strong>Sala Pasos de Mujeres</strong>, dedicada especialmente a valorar las luchas y los logros de mujeres cuyas historias quedaron plasmadas en el libro <em>Ellas en el Museo</em>.</li>
+            <li>El <strong>Laberinto de Objetos</strong>, con muestras temporarias temáticas y rotación de colecciones, es el escenario en el que se expone el rico y variado acervo museológico.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- EDIFICIO 3: CENTRO CULTURAL RICARDO ROMERA -->
+    <div id="cine-cultura" class="tarjeta-tapalque ficha-edificio" style="overflow: hidden; margin-bottom: 0;">
+      <div class="encabezado-ficha">
+        <h2>El Centro Cultural Ricardo Romera</h2>
+        <div class="acciones-ficha">
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('cine-cultura', true)">Abrir todo</button>
+          <button type="button" class="btn-mini" onclick="alternarDesplegables('cine-cultura', false)">Cerrar todo</button>
+          <button type="button" class="btn-mini" onclick="copiarEnlace('cine-cultura', this)">Compartir enlace</button>
+        </div>
+      </div>
+
+      <div style="background: linear-gradient(135deg, #f6f2ff 0%, #ede7ff 100%); border-left: 5px solid rgb(87, 5, 238); padding: 16px 20px; border-radius: 12px; margin: 0 auto 20px auto; box-shadow: 0 2px 8px rgba(87, 5, 238, 0.08);">
+        <p style="margin: 0; text-align: center; line-height: 1.6; font-size: 1rem; font-weight: 600; color: #1f1635;">
+          Eje artístico, cinematográfico, educativo y cultural de Tapalqué, concebido como espacio de encuentro y crecimiento para toda la comunidad.
+        </p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <div class="mod-gal-h">
+          <img src="lugares de tapalque/cine/cine.jpeg" alt="Centro Cultural Ricardo Romera" loading="lazy">
+          <img src="lugares de tapalque/cine/17.jpg" alt="Instalaciones Centro Cultural" loading="lazy">
+          <img src="lugares de tapalque/cine/cine7.jpg" alt="Evento cultural" loading="lazy">
+          <img src="lugares de tapalque/cine/15.jpg" alt="Detalle arquitectónico" loading="lazy">
+          <img src="lugares de tapalque/cine/cine15.jpg" alt="Escenario principal" loading="lazy">
+          <img src="lugares de tapalque/cine/14.jpg" alt="Centro Cultural Tapalqué" loading="lazy">
+        </div>
+        <p style="text-align: center; color: #666; font-size: 0.82rem; margin: 6px 0 0 0;">
+          &harr; Deslizá las fotos hacia la izquierda o la derecha para recorrer el Centro Cultural &harr;
+        </p>
+      </div>
+
+      <details class="mod-desplegable">
+        <summary>Funciones, horarios y ubicación</summary>
+        <div class="mod-contenido">
+          <p style="margin: 0 0 6px 0;"><strong>Días de función:</strong> Jueves, Viernes, Sábados y Domingos.</p>
+          <p style="margin: 0 0 6px 0;"><strong>Horarios habituales:</strong> 19:00 y 21:00 hs <em>(sujetos a programación semanal)</em>.</p>
+          <p style="margin: 0 0 14px 0;"><strong>Dirección:</strong> Av. 9 de Julio 552, Tapalqué, Provincia de Buenos Aires.</p>
+          <a href="https://maps.google.com/?q=Av.+9+de+Julio+552,+Tapalque,+Buenos+Aires" target="_blank" rel="noopener noreferrer" class="btn-promo btn-maps">
+            Cómo llegar al Centro Cultural (Google Maps)
+          </a>
+        </div>
+      </details>
+
+      <details class="mod-desplegable">
+        <summary>Arquitectura, equipamiento, Espacio INCAA y actividades</summary>
+        <div class="mod-contenido">
+          <p style="margin: 0 0 12px 0; text-align: justify;">
+            Su arquitectura destaca en el centro de la ciudad por responder a un <strong>diseño contemporáneo, funcional y de líneas netas</strong>, concebido específicamente como complejo cultural y comercial al momento de su construcción e inauguración el <strong>8 de agosto de 2003</strong>. Posee una innegable atracción edilicia y cuenta con una planta baja de seis locales comerciales.
+          </p>
+
+          <ul>
+            <li><strong>Caja escénica y acústica versátil:</strong> la sala, con capacidad para <strong>264 espectadores</strong>, fue resuelta con pendiente escalonada tipo auditorio moderno para asegurar buena visual desde todas las butacas, complementada con camarines independientes y cabinas técnicas adaptadas tanto para proyección cinematográfica como para artes escénicas en vivo.</li>
+            <li><strong>Equipamiento y accesibilidad:</strong> cuenta con moderna iluminación LED, consola de audio profesional, micrófonos de escenario, climatización y sistemas de proyección digital. Además, dispone de vestuarios, ascensor, entrada accesible, estacionamiento, rampa de acceso al escenario y baños inclusivos.</li>
+            <li><strong>Espacio INCAA:</strong> declarado como tal en <strong>2009</strong>, ofrece funciones semanales en las que se proyectan los films nacionales que distribuye el instituto, acercando el cine argentino a vecinos y visitantes.</li>
+            <li><strong>Impulso educativo, cultural y comunitario:</strong> es un pilar fundamental para el crecimiento educativo y artístico de Tapalqué. En su escenario se realizan obras teatrales, galas de música, danza, murga, muestras de talleres culturales municipales, capacitaciones educativas y empresariales, y certámenes juveniles como las instancias culturales de los <strong>Juegos Bonaerenses</strong>.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- CIERRE DE PÁGINA CON VOLVER A INICIO -->
+  <footer class="pie-seccion">
+    <div>
+      <strong style="color: #1f1635; font-size: 1rem; display: block;">Sentí TPQ | Arquitectura Moderna</strong>
+      <span style="color: #64748b; font-size: 0.88rem;">Espacios contemporáneos de bienestar, arte y cultura en Tapalqué.</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+      <a href="#arriba" class="btn-subir">↑ Subir arriba</a>
+      <a href="index.html" class="btn-volver-inicio">← Volver a inicio</a>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      const altoTotal = document.documentElement.scrollHeight - window.innerHeight;
+      const progreso = altoTotal > 0 ? (window.scrollY / altoTotal) * 100 : 0;
+      const barra = document.getElementById('barraProgreso');
+      if (barra) {
+        barra.style.width = Math.min(100, Math.max(0, progreso)) + '%';
+      }
+    });
+
+    function alternarDesplegables(seccionId, abrir) {
+      const seccion = document.getElementById(seccionId);
+      if (!seccion) return;
+      seccion.querySelectorAll('details.mod-desplegable').forEach(function (det) {
+        det.open = abrir;
+      });
+    }
+
+    function copiarEnlace(seccionId, boton) {
+      const urlBase = window.location.href.split('#')[0];
+      const enlace = urlBase + '#' + seccionId;
+      const textoOriginal = boton.textContent;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(enlace).then(function () {
+          boton.textContent = '¡Enlace copiado!';
+          setTimeout(function () {
+            boton.textContent = textoOriginal;
+          }, 1800);
+        });
+      }
+    }
+
+    function buscarEnSeccion(texto) {
+      const termino = texto.trim().toLowerCase();
+      const fichas = document.querySelectorAll('.ficha-edificio');
+      const salida = document.getElementById('resultadoBusqueda');
+
+      fichas.forEach(function (ficha) {
+        ficha.classList.remove('coincidencia-card');
+      });
+
+      if (!termino) {
+        if (salida) salida.textContent = '';
+        return;
+      }
+
+      const encontradas = [];
+      fichas.forEach(function (ficha) {
+        const contenido = ficha.innerText.toLowerCase();
+        if (contenido.includes(termino)) {
+          ficha.classList.add('coincidencia-card');
+          const titulo = ficha.querySelector('h2');
+          if (titulo) encontradas.push(titulo.textContent.trim());
+        }
+      });
+
+      if (salida) {
+        salida.textContent = encontradas.length
+          ? 'Encontrado en: ' + encontradas.join(' · ')
+          : 'No se encontraron coincidencias para "' + texto + '".';
+      }
+    }
+  </script>
+</body>
+</html>
