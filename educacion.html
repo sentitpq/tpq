@@ -273,11 +273,13 @@
     }
 
     .lista-carreras-destacadas {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 10px;
-    }
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+} 
 
     .item-carrera {
       background: #ffffff;
@@ -446,30 +448,43 @@
       font-weight: 600;
     }
 
-    @media (max-width: 600px) {
-      .encabezado {
-        justify-content: center;
-        text-align: center;
-      }
-      .menu {
-        justify-content: center;
-        width: 100%;
-      }
-      .panel-educacion {
-        padding: 22px 15px;
-      }
-      .card-institucion {
-        padding: 18px 15px;
-      }
-      .header-institucion {
-        align-items: center;
-        gap: 14px;
-      }
-      .logo-institucion-wrap {
-        width: 92px;
-        height: 104px;
-      }
-    }
+   
+@media (max-width: 600px) {
+
+  .encabezado {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .lista-carreras-destacadas {
+    grid-template-columns: 1fr;
+  }
+
+  .menu {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .panel-educacion {
+    padding: 22px 15px;
+  }
+
+  .card-institucion {
+    padding: 18px 15px;
+  }
+
+  .header-institucion {
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-institucion-wrap {
+    width: 92px;
+    height: 104px;
+  }
+
+}
+
   </style>
 </head>
 
@@ -602,11 +617,7 @@
               <strong>Profesorado de Educación Inicial</strong>
               <span>Formación Docente · Título oficial</span>
             </li>
-            <li class="item-carrera">
-              <strong>Profesorado de Educación Física</strong>
-              <span>Formación Docente · Título oficial</span>
-            </li>
-            <li class="item-carrera">
+              <li class="item-carrera">
               <strong>Tecnicatura Superior en Enfermería</strong>
               <span>Formación Técnica · Área Salud</span>
             </li>
@@ -616,9 +627,28 @@
             </li>
           </ul>
         </div>
+<div style="text-align: center; margin: 25px 0;">
 
+  <a href="https://preinscripciones.guarani.abc.gob.ar/"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="
+       display: inline-block;
+       background: #2d6a4f;
+       color: #ffffff;
+       padding: 14px 28px;
+       border-radius: 12px;
+       text-decoration: none;
+       font-size: 17px;
+       font-weight: bold;
+       box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+     ">
+    📚 PREINSCRIPCIÓN A TRAVÉS DE SIU GUARANÍ
+  </a>
+
+</div>
         <details class="desplegable-edu">
-          <summary>ℹ️ Historia de la institución, dirección e inscripción</summary>
+          <summary>ℹ️ Historia de la institución, y contacto</summary>
           <div class="contenido-desplegable">
             <p>
               El Instituto Superior de Formación Docente y Técnica N° 91 "Dr. René Favaloro" (Av. San Martín 97) ofrece alternativas públicas y gratuitas tanto en educación como en áreas técnicas y de salud.
@@ -634,10 +664,59 @@
               </p>
             </div>
 
-            <div class="caja-consulta">
-              <strong>Consultas e inscripción 2027:</strong> Acercate a la sede en <strong>Av. San Martín 97</strong> de lunes a viernes de 18:00 a 21:30 hs, comunicate al (02283) 42-0976 o consultá en el Instagram oficial <strong>@instituto91tapalque</strong>.
-            </div>
-          </div>
+            
+<!-- CONTACTO Y CONSULTAS ISFDyT N° 91 -->
+<div style="
+  background: #f1f6f2;
+  border: 1px solid #d8e8df;
+  border-left: 5px solid #2d6a4f;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-top: 20px;
+  color: #34422c;
+  line-height: 1.8;
+">
+
+  <h3 style="
+    color: #1b4332;
+    font-size: 1.1rem;
+    margin: 0 0 12px 0;
+  ">
+    📩 Consultas e información
+  </h3>
+
+  <p style="margin-bottom: 12px;">
+    Para obtener más información, podés acercarte a la sede del instituto:
+  </p>
+
+  <p style="margin-bottom: 10px;">
+    📍 <strong>Dirección:</strong> Av. San Martín 97.
+  </p>
+
+  <p style="margin-bottom: 10px;">
+    🕒 <strong>Atención:</strong> lunes a viernes, de 18:00 a 21:30 hs.
+  </p>
+
+  <p style="margin-bottom: 10px;">
+    ☎️ <strong>Teléfono fijo:</strong>
+    <a href="tel:2283420976"
+       style="color: #2d6a4f; font-weight: bold; text-decoration: none;">
+      (02283) 42-0976
+    </a>
+  </p>
+
+  <p style="margin: 0;">
+    📱 <strong>Instagram oficial:</strong>
+    <a href="https://www.instagram.com/instituto91tapalque/"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color: #2d6a4f; font-weight: bold; text-decoration: none;">
+      @instituto91tapalque ↗
+    </a>
+  </p>
+
+</div>
+
         </details>
       </article>
 
