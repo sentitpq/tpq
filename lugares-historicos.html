@@ -347,40 +347,36 @@
     line-height: 1.6;
     color: var(--color-texto-cuerpo);
   }
-
-  /* Carrusel Pulpería */
-  .carrusel-pulperia {
+/* CARRUSEL PULPERÍA */
+.carrusel-pulperia {
     display: flex;
     width: 100%;
-    height: 100%;
+    height: 350px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-  }
+}
 
-  .carrusel-pulperia::-webkit-scrollbar {
+.carrusel-pulperia::-webkit-scrollbar {
     display: none;
-  }
+}
 
-  .carrusel-slide {
+.carrusel-pulperia .carrusel-slide {
     flex: 0 0 100%;
     width: 100%;
     height: 100%;
     scroll-snap-align: start;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+}
 
-  .carrusel-slide img {
+.carrusel-pulperia .carrusel-slide img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
-  }
-
+    border-radius: 12px;
+}
   .btn-carrusel {
     position: absolute;
     top: 50%;
@@ -591,22 +587,35 @@
         <div class="ficha-foto">
           <button type="button" class="btn-carrusel prev" aria-label="Foto anterior" onclick="moverCarrusel(-1)">&#10094;</button>
 
-          <div class="carrusel-pulperia" id="carruselPulperia">
-            <div class="carrusel-slide">
-              <img src="lugares de tapalque/pulperia/pulperia1.webp" alt="Pulpería San Gervasio" loading="lazy">
-            </div>
-            <div class="carrusel-slide">
-              <img src="lugares de tapalque/pulperia/pulperia02.webp" alt="Pulpería 2" loading="lazy">
-            </div>
-            <div class="carrusel-slide">
-              <img src="lugares de tapalque/pulperia/pulperia 01.webp" alt="Pulpería 1" loading="lazy">
-            </div>
-            <div class="carrusel-slide">
-              <img src="lugares de tapalque/pulperia/pulperia3.webp" alt="Pulpería 4" loading="lazy">
-            </div>
-            <div class="carrusel-slide">
-              <img src="lugares de tapalque/pulperia/pulperia4.webp" alt="Pulpería 5" loading="lazy">
-            </div>
+          <div class="carrusel-pulperia" id="carruselPulperia"><!-- CARRUSEL PULPERÍA -->
+<div class="carrusel-pulperia" id="carruselPulperia">
+
+    <div class="carrusel-slide">
+        <img src="lugares de tapalque/pulperia/pulperia1.webp"
+             alt="Pulpería San Gervasio" loading="lazy">
+    </div>
+
+    <div class="carrusel-slide">
+        <img src="lugares de tapalque/pulperia/pulperia02.webp"
+             alt="Pulpería San Gervasio - interior" loading="lazy">
+    </div>
+
+    <div class="carrusel-slide">
+        <img src="lugares de tapalque/pulperia/pulperia 01.webp"
+             alt="Pulpería San Gervasio" loading="lazy">
+    </div>
+
+    <div class="carrusel-slide">
+        <img src="lugares de tapalque/pulperia/pulperia3.webp"
+             alt="Pulpería San Gervasio" loading="lazy">
+    </div>
+
+    <div class="carrusel-slide">
+        <img src="lugares de tapalque/pulperia/pulperia4.webp"
+             alt="Pulpería San Gervasio" loading="lazy">
+    </div>
+
+</div>
           </div>
 
           <button type="button" class="btn-carrusel next" aria-label="Foto siguiente" onclick="moverCarrusel(1)">&#10095;</button>
