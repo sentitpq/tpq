@@ -7,15 +7,19 @@ img, iframe, video, table, div, section, article, aside {
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
+
 .encabezado {
   display: flex;
   align-items: center;
-  justify-content: space-between; /* Logo a la izquierda, menú a la derecha */
-  background-color: rgb(249, 243, 247);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  background-color: rgb(34, 3, 124);
   width: 100%;
   box-sizing: border-box;
-  padding: 20px 5%;
+  padding: 8px 5%;
 }
+
 /* Esto pone el logo y el título uno al lado del otro y estira el bloque hacia el centro */
 .encabezado > nav:first-child {
   display: flex;
@@ -624,4 +628,155 @@ body {
   border-radius: 50%;    /* Convierte el cuadrado en círculo */
   object-fit: cover;     /* Evita que se estire o aplaste */
   border: 2px solid #ffffff; /* Borde blanco fino para que resalte sobre el violeta */
+}
+/* =========================================
+   FOOTER UNIFICADO - SENTÍ TPQ
+   ========================================= */
+
+/* Tarjeta blanca de navegación rápida */
+.paravolverainicio {
+  max-width: 1000px;
+  margin: 34px auto 40px auto;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2ece7;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(27, 67, 50, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.paravolverainicio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgb(34, 3, 124);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(34, 3, 124, 0.25);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.paravolverainicio-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+  color: #ffffff;
+}
+
+.paravolverainicio-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #1b4332;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.paravolverainicio-marca span {
+  font-size: 0.82rem;
+  color: #5c6b64;
+}
+
+.paravolverainicio-subir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f3efff;
+  color: rgb(87, 5, 238);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid #dcd0ff;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.paravolverainicio-subir:hover {
+  transform: translateY(-2px);
+  background: #e7dfff;
+  color: rgb(87, 5, 238);
+}
+
+/* Franja oscura institucional de cierre */
+.pie-pagina {
+  width: 100%;
+  background-color: rgb(25, 2, 92);
+  color: #ffffff;
+  text-align: center;
+  padding: 18px 16px;
+  margin-top: 20px;
+  font-size: 0.92rem;
+  box-sizing: border-box;
+}
+
+.pie-pagina p {
+  margin: 0;
+}
+
+.pie-pagina a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.pie-pagina a:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  .paravolverainicio {
+    margin: 20px 12px 30px 12px;
+    padding: 20px;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pie-pagina {
+    font-size: 0.85rem;
+    padding: 16px 12px;
+  }
+}
+/* HEADER INDIVIDUAL DE CADA LUGAR */
+.header-lugar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 2px solid var(--color-primario);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.header-lugar h3 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-texto-titulo);
+  text-transform: uppercase;
+}
+
+.tag-lugar {
+  display: inline-block;
+  background-color: #e0f7fc;
+  color: #006d84;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #bae6fd;
 }
