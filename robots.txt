@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sentitpq.github.io/tpq/sitemap.xml
