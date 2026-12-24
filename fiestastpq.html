@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fiestas Populares | Sentí TPQ - Turismo &amp; Info</title>
+  <title>Fiestas Populares y Grilla Fiesta de la Torta Negra en Tapalqué | Sentí TPQ</title>
+  <meta name="description" content="Viví las fiestas populares de Tapalqué: grilla oficial de los 15 años de la Fiesta de la Torta Negra (9 y 10 de enero), Día del Pueblo y Mujer Campesina.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://github.io">
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.io">
+  <meta property="og:title" content="Fiestas Populares en Tapalqué | Sentí TPQ">
+  <meta property="og:description" content="Conocé la grilla de los 15 años de la Fiesta de la Torta Negra (9 y 10 de enero), la Fiesta del Día del Pueblo y la Fiesta de la Mujer Campesina.">
+  <meta property="og:image" content="https://github.io">
+  <meta property="og:locale" content="es_AR">
 
   <link rel="stylesheet" href="estilotpq.css">
   <link rel="icon" type="image/png" href="iconotpq.png">
@@ -202,9 +213,110 @@
         font-size: 1.65rem;
       }
     }
+
+    /* Estilos para la grilla de eventos */
+    .grilla-evento {
+      background: linear-gradient(180deg, #f4fbf6 0%, #ffffff 100%);
+      border: 2px solid #2e7d32;
+      border-radius: 14px;
+      padding: 22px;
+      margin: 24px 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .grilla-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge-aniversario {
+      display: inline-block;
+      background-color: #2e7d32;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .grilla-header h4 {
+      font-size: 1.4rem;
+      color: #1b5e20;
+      margin: 6px 0;
+    }
+
+    .grilla-meta {
+      font-weight: 600;
+      color: #333;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .grilla-desc {
+      color: #555;
+      font-size: 0.95rem;
+      max-width: 720px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    .dias-grilla {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .dia-card {
+      background: #ffffff;
+      border: 1px solid #d8e6dc;
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .dia-card h5 {
+      font-size: 1.15rem;
+      color: #1b5e20;
+      border-bottom: 2px solid #e8f5e9;
+      padding-bottom: 8px;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .lista-artistas {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px 0;
+    }
+
+    .lista-artistas li {
+      padding: 6px 0;
+      border-bottom: 1px dashed #ececec;
+      color: #2c3e50;
+      font-size: 0.95rem;
+    }
+
+    .lista-artistas li:last-child {
+      border-bottom: none;
+    }
+
+    .cierre-show {
+      background-color: #e8f5e9;
+      color: #1b5e20;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      text-align: center;
+      border-left: 4px solid #2e7d32;
+    }
   </style>
 </head>
-
 <body>
   <header class="encabezado" id="arriba">
     <a href="index.html" class="marca-header">
@@ -328,6 +440,46 @@
         <p style="margin: 10px 0 6px 0;"><strong>Procedimiento:</strong></p>
         <p style="margin: 0; line-height: 1.6; color: #3a4c44;">Formar un volcán con la harina. Agregar sal, agua, levadura disuelta y amasar. Incorporar grasa. Estirar a 25 cm de diámetro. Humedecer la superficie y espolvorear mezcla de azúcar negra + blanca + harina. Hornear a 180º por 12 min.</p>
       </details>
+      <div class="grilla-evento">
+  <div class="grilla-header">
+    <span class="badge-aniversario">🎉 Edición 15° Aniversario</span>
+    <h4>Grilla Oficial · 9 y 10 de Enero</h4>
+    <p class="grilla-meta">📍 Balneario Municipal de Tapalqué &nbsp;|&nbsp; 🎟️ Entrada Libre y Gratuita</p>
+    <p class="grilla-desc">Dos días de música, encuentros y tradición con talleres, stands de panaderías, stand de Recreo, Cultura Rodante, patio gastronómico y feria de artesanos y emprendedores.</p>
+  </div>
+
+  <div class="dias-grilla">
+    <div class="dia-card">
+      <h5>🎤 Sábado 9 de enero</h5>
+      <ul class="lista-artistas">
+        <li>Danzas Nativas</li>
+        <li>Werkén</li>
+        <li>Tomy "El Camperito"</li>
+        <li>Pao Rojas "La Dueña"</li>
+        <li>Choco Trueba</li>
+      </ul>
+      <div class="cierre-show">
+        🎶 <strong>Cierre:</strong> La Bonita
+      </div>
+    </div>
+
+    <div class="dia-card">
+      <h5>🎤 Domingo 10 de enero</h5>
+      <ul class="lista-artistas">
+        <li>Esencia Nativa</li>
+        <li>Luz de Luna</li>
+        <li>Silvana Olmos</li>
+        <li>"El Javi" Navarro</li>
+        <li>Ensamble del Conservatorio Municipal</li>
+        <li>Xanso Band</li>
+      </ul>
+      <div class="cierre-show">
+        🎶 <strong>Cierre:</strong> Nico Mattioli
+      </div>
+    </div>
+  </div>
+</div>
+
     </article>
 
     <!-- SECCIÓN 4: FERIA Y ENCUENTRO DE EMPRENDEDORES -->
