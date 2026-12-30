@@ -242,32 +242,24 @@
       box-shadow: 0 10px 22px rgba(27, 67, 50, 0.11);
     }
 
-    /* IMAGEN / BANDA DE CADA LOCAL */
-    .foto-marco {
-      padding: 18px 18px 0;
-    }
+  /* IMAGEN / BANDA DE CADA LOCAL */
+.foto-marco {
+  padding: 10px 10px 0; /* Menos margen para darle más ancho a la foto */
+}
 
-    .foto-caja {
-      width: 100%;
-      min-height: 150px;
-      height: auto;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #e8f3ee;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-    }
+.foto-caja {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e8f3ee;
+  padding: 0; /* Sacamos el segundo padding */
+}
 
-    .foto-caja img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      border-radius: 8px;
-    }
-
+.foto-caja img {
+  width: 100%;
+  height: auto;       /* Respeta la proporción real del banner */
+  display: block;
+}
     .foto-caja img.foto-banda {
       width: 100% !important;
       height: auto !important;
@@ -586,7 +578,55 @@
             </div>
           </div>
         </article>
+        <!-- TARJETA 3: RESTAURANTE LOS GALLEGUITOS -->
+        <article class="tarjeta-local">
+          <div class="foto-marco">
+            <div class="foto-caja">
+              <img src="actividades/gastronomia/galleguitos.jpg" alt="Imagen de Los Galleguitos restaurante">
+            </div>
+          </div>
 
+          <div class="cuerpo-local">
+            <span class="rubro-tag"> Restaurante &amp; eventos </span>
+            <h3 class="nombre-local">Los Galleguitos</h3>
+
+            <a href="https://maps.app.goo.gl/MVZsThzUmsqGEZ6S6"
+               target="_blank" rel="noopener noreferrer" class="direccion-link">
+              📍 Ubicado en  Almafuerte 519, Tapalqué (Ver en mapa)
+            </a>
+
+            <p class="descripcion-local">Restaurante con opciones como:</p>
+
+            <div class="chips-menu">
+              <span class="chip">Pizzas</span>
+              <span class="chip">Empanadas</span>
+              <span class="chip">Milanesas especiales</span>
+              <span class="chip">Asados: pollo, cordero, cerdo y ternera</span>
+              <span class="chip">Hamburguesas de carne y veggie</span>
+              <span class="chip">Papas fritas y ensaladas</span>
+              <span class="chip">Tartas y tortillas</span>
+              <span class="chip">Pastas</span>
+              <span class="chip">Menúes a elección para eventos</span>
+            </div>
+<!-- DESPLEGABLE CON LAS FOTOS DEL MENÚ -->
+    <details class="menu-desplegable">
+      <summary class="btn-menu">📋 Ver carta y precios</summary>
+      <div class="galeria-menu">
+        <a href="actividades/gastronomia/galleguitos-milanesas.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="actividades/gastronomia/galleguitos-milanesas.jpg" alt="Menú de milanesas especiales de Los Galleguitos" loading="lazy">
+        </a>
+        <a href="actividades/gastronomia/galleguitos-menu.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="actividades/gastronomia/galleguitos-menu.jpg" alt="Menú de empanadas, pizzas y burgers de Los Galleguitos" loading="lazy">
+        </a>
+      </div>
+    </details>
+            
+            <div class="pie-local">
+              <a href="tel:2281320026" class="tel-link">📞 Delivery y reservas: 2281320026</a>
+              
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
